@@ -538,6 +538,7 @@
     "headerToUnlock": "{{stars}}/{{target}}★ zum Freischalten",
     "balance_one": "Du hast {{value}} Münze",
     "balance_other": "Du hast {{value}} Münzen",
-    "vipDiscount": "VIP −{{percent}} %"
+    "vipDiscount": "VIP −{{percent}} %",
+    "coinsAfterLevel": "Nach Level {{level}} kannst du es auch mit Münzen freischalten."
   }
 }

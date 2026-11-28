@@ -187,6 +187,28 @@ describe('chapter gate dialog', () => {
     expect(screen.queryByText('Chapter 2 is locked')).toBeNull();
     expect(useProgressStore.getState().coins).toBe(100);
   });
+
+  it('before the player reaches the gate it offers no coin unlock, only when it will', async () => {
+    // Level 3 next: chapter 1 is not finished, so buying chapter 2 would open nothing playable.
+    setGated({ level: 3 });
+    await renderGate();
+    expect(screen.queryByTestId('chapter-gate-unlock')).toBeNull();
+    expect(screen.queryByTestId('chapter-gate-balance')).toBeNull();
+    expect(screen.getByText('After level 20, you can also unlock it with coins.')).toBeTruthy();
+    expect(screen.getByTestId('chapter-gate-replay')).toBeTruthy();
+  });
+});
+
+describe('Levels screen: a chapter ahead of the player', () => {
+  it('its gate opened from the header has no coin unlock', async () => {
+    // Chapter 2 open by stars, player on level 23: chapter 3's gate is ahead of them.
+    setGated({ level: 23, stars: starsFor(1, 20, 3), coins: 1000 });
+    await render(<LevelsScreen />);
+    await fireEvent.press(screen.getByTestId('chapter-41'));
+    expect(screen.getByTestId('chapter-gate')).toBeTruthy();
+    expect(screen.queryByTestId('chapter-gate-unlock')).toBeNull();
+    expect(screen.getByText('After level 40, you can also unlock it with coins.')).toBeTruthy();
+  });
 });
 
 describe('Home main button', () => {

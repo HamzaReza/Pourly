@@ -508,6 +508,7 @@
     "locked": "잠김",
     "headerToUnlock": "열기까지 {{stars}}/{{target}}★",
     "balance_other": "보유 코인: {{value}}개",
-    "vipDiscount": "VIP −{{percent}}%"
+    "vipDiscount": "VIP −{{percent}}%",
+    "coinsAfterLevel": "레벨 {{level}} 이후에는 코인으로도 열 수 있어요."
   }
 }

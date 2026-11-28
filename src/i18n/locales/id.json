@@ -508,6 +508,7 @@
     "locked": "Terkunci",
     "headerToUnlock": "{{stars}}/{{target}}★ untuk membuka",
     "balance_other": "Kamu punya {{value}} koin",
-    "vipDiscount": "VIP −{{percent}}%"
+    "vipDiscount": "VIP −{{percent}}%",
+    "coinsAfterLevel": "Setelah level {{level}}, kamu juga bisa membukanya dengan koin."
   }
 }

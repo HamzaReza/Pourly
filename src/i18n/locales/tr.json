@@ -538,6 +538,7 @@
     "headerToUnlock": "Açmak için {{stars}}/{{target}}★",
     "balance_one": "{{value}} altının var",
     "balance_other": "{{value}} altının var",
-    "vipDiscount": "VIP −%{{percent}}"
+    "vipDiscount": "VIP −%{{percent}}",
+    "coinsAfterLevel": "{{level}}. seviyeden sonra jetonla da açabilirsin."
   }
 }

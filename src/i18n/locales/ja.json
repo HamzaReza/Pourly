@@ -508,6 +508,7 @@
     "locked": "ロック中",
     "headerToUnlock": "解放まで {{stars}}/{{target}}★",
     "balance_other": "所持コイン：{{value}}",
-    "vipDiscount": "VIP −{{percent}}%"
+    "vipDiscount": "VIP −{{percent}}%",
+    "coinsAfterLevel": "レベル{{level}}をクリアすると、コインでも解放できます。"
   }
 }

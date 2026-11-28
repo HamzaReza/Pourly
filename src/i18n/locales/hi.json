@@ -538,6 +538,7 @@
     "headerToUnlock": "अनलॉक के लिए {{stars}}/{{target}}★",
     "balance_one": "आपके पास {{value}} सिक्का है",
     "balance_other": "आपके पास {{value}} सिक्के हैं",
-    "vipDiscount": "VIP −{{percent}}%"
+    "vipDiscount": "VIP −{{percent}}%",
+    "coinsAfterLevel": "लेवल {{level}} के बाद आप इसे सिक्कों से भी अनलॉक कर सकते हैं।"
   }
 }

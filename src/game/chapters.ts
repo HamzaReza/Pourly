@@ -28,6 +28,14 @@ export const firstLevelOf = (chapter: number): number => (chapter - 1) * ECONOMY
 /** Last level of `chapter`. */
 export const lastLevelOf = (chapter: number): number => chapter * ECONOMY.chapterSize;
 
+/**
+ * Whether the player (next level `level`) has reached `chapter`'s gate: they finished the chapter
+ * before it. Only then is a coin unlock offered — buying earlier would open nothing playable,
+ * since levels are still played in order.
+ */
+export const reachedChapter = (level: number, chapter: number): boolean =>
+  level >= firstLevelOf(chapter);
+
 /** Best stars collected in `chapter`. */
 export const starsInChapter = (
   stars: Readonly<Record<number, StarCount>>,

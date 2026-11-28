@@ -658,6 +658,7 @@
     "balance_few": "لديك {{value}} عملات",
     "balance_many": "لديك {{value}} عملة",
     "balance_other": "لديك {{value}} عملة",
-    "vipDiscount": "VIP −{{percent}}٪"
+    "vipDiscount": "VIP −{{percent}}٪",
+    "coinsAfterLevel": "بعد المستوى {{level}}، يمكنك أيضًا فتحه بالعملات."
   }
 }

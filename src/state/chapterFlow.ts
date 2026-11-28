@@ -7,6 +7,7 @@ import {
   gateOf,
   isChapterUnlocked,
   progressionGate,
+  reachedChapter,
   type ChapterGate,
 } from '@/game/chapters';
 import { track } from '@/services/analytics';
@@ -34,6 +35,8 @@ export type ChapterUnlockResult =
   | { readonly kind: 'unlocked'; readonly coins: number }
   /** Already open (stars arrived meanwhile): nothing was spent. */
   | { readonly kind: 'open' }
+  /** The player has not finished the chapter before it yet: nothing was spent. */
+  | { readonly kind: 'notReached' }
   | { readonly kind: 'notEnoughCoins'; readonly price: number };
 
 /** Buys `chapter` at its current price. Only call after the player confirmed the spend. */
@@ -43,6 +46,7 @@ export const unlockChapterWithCoins = (
 ): ChapterUnlockResult => {
   const gate = chapterGate(chapter);
   if (gate === null) return { kind: 'open' };
+  if (!reachedChapter(progress().level, chapter)) return { kind: 'notReached' };
   if (!progress().unlockChapter(chapter, gate.price, now)) {
     return { kind: 'notEnoughCoins', price: gate.price };
   }

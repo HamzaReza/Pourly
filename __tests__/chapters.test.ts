@@ -7,6 +7,7 @@ import {
   isChapterUnlocked,
   lastLevelOf,
   progressionGate,
+  reachedChapter,
   starsInChapter,
 } from '@/game/chapters';
 import { track } from '@/services/analytics';
@@ -61,6 +62,15 @@ beforeEach(() => {
 });
 
 describe('chapter rules', () => {
+  it('a chapter is reached once the chapter before it is finished', () => {
+    expect([reachedChapter(23, 3), reachedChapter(40, 3), reachedChapter(41, 3)]).toEqual([
+      false,
+      false,
+      true,
+    ]);
+    expect(reachedChapter(1, 1)).toBe(true);
+  });
+
   it('groups levels in chapters of 20, past the precomputed levels too', () => {
     expect(ECONOMY.chapterSize).toBe(20);
     expect([chapterOf(1), chapterOf(20), chapterOf(21), chapterOf(40), chapterOf(301)]).toEqual([
@@ -202,6 +212,13 @@ describe('unlockChapterWithCoins', () => {
     useProgressStore.setState({ ...createDefaultProgress(NOW), level: 21, coins: 10 });
     expect(unlockChapterWithCoins(2, NOW)).toEqual({ kind: 'notEnoughCoins', price: 300 });
     expect(useProgressStore.getState()).toMatchObject({ coins: 10, paidChapters: [] });
+    expect(trackMock).not.toHaveBeenCalled();
+  });
+
+  it('refuses before the player reaches the gate and spends nothing', () => {
+    useProgressStore.setState({ ...createDefaultProgress(NOW), level: 23, coins: 500 });
+    expect(unlockChapterWithCoins(3, NOW)).toEqual({ kind: 'notReached' });
+    expect(useProgressStore.getState()).toMatchObject({ coins: 500, paidChapters: [] });
     expect(trackMock).not.toHaveBeenCalled();
   });
 

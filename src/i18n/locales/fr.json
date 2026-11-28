@@ -568,6 +568,7 @@
     "balance_one": "Vous avez {{value}} pièce",
     "balance_many": "Vous avez {{value}} de pièces",
     "balance_other": "Vous avez {{value}} pièces",
-    "vipDiscount": "VIP −{{percent}} %"
+    "vipDiscount": "VIP −{{percent}} %",
+    "coinsAfterLevel": "Après le niveau {{level}}, vous pourrez aussi le déverrouiller avec des pièces."
   }
 }

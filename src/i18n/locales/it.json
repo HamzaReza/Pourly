@@ -568,6 +568,7 @@
     "balance_one": "Hai {{value}} moneta",
     "balance_many": "Hai {{value}} di monete",
     "balance_other": "Hai {{value}} monete",
-    "vipDiscount": "VIP −{{percent}}%"
+    "vipDiscount": "VIP −{{percent}}%",
+    "coinsAfterLevel": "Dopo il livello {{level}}, puoi anche sbloccarlo con le monete."
   }
 }

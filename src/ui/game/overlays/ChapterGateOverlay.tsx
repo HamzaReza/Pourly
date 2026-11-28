@@ -2,7 +2,7 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { gateOf } from '@/game/chapters';
+import { gateOf, lastLevelOf, reachedChapter } from '@/game/chapters';
 import { formatNumber } from '@/i18n/format';
 import type { ThemeUi } from '@/render/themes';
 import { reportGateShown, unlockChapterWithCoins } from '@/state/chapterFlow';
@@ -54,6 +54,7 @@ const ChapterGateOverlayComponent = ({
   const stars = useProgressStore((state) => state.stars);
   const paidChapters = useProgressStore((state) => state.paidChapters);
   const vip = useProgressStore((state) => state.entitlements.vip);
+  const level = useProgressStore((state) => state.level);
   const gate = gateOf({ stars, paidChapters, entitlements: { vip } }, chapter);
   const reported = useRef(false);
 
@@ -82,6 +83,10 @@ const ChapterGateOverlayComponent = ({
     const result = unlockChapterWithCoins(chapter);
     if (result.kind === 'notEnoughCoins') {
       setStep('notEnough');
+      return;
+    }
+    if (result.kind === 'notReached') {
+      setStep('gate');
       return;
     }
     if (result.kind === 'unlocked') showToast('chapters.unlocked', { n });
@@ -132,6 +137,11 @@ const ChapterGateOverlayComponent = ({
   const progress = gate.target > 0 ? Math.min(1, gate.stars / gate.target) : 0;
   /** Short on coins: the unlock still opens Not-enough-coins, but looks secondary. */
   const affordable = coins >= gate.price;
+  /**
+   * Coins are offered only at the gate itself: before the player finishes the previous chapter,
+   * buying would open nothing playable (levels are still played in order).
+   */
+  const canBuy = reachedChapter(level, chapter);
   return (
     <Overlay
       title={t('chapters.gateTitle', { n })}
@@ -179,33 +189,41 @@ const ChapterGateOverlayComponent = ({
         ui={ui}
         testID="chapter-gate-replay"
       />
-      <Button
-        size="md"
-        label={t('chapters.unlockCoins', { count: gate.price, value: price })}
-        onPress={onUnlockPressed}
-        leading={<CoinGlyph size={16} />}
-        ui={ui}
-        style={affordable ? undefined : styles.short}
-        testID="chapter-gate-unlock"
-      />
-      {gate.vipDiscount ? (
-        <View style={styles.discount} testID="chapter-gate-vip-discount">
-          <Tag
+      {canBuy ? (
+        <>
+          <Button
+            size="md"
+            label={t('chapters.unlockCoins', { count: gate.price, value: price })}
+            onPress={onUnlockPressed}
+            leading={<CoinGlyph size={16} />}
             ui={ui}
-            tone="gold"
-            icon="diamond"
-            label={t('chapters.vipDiscount', {
-              percent: formatNumber(Math.round(ECONOMY.vipChapterUnlockDiscount * 100)),
-            })}
+            style={affordable ? undefined : styles.short}
+            testID="chapter-gate-unlock"
           />
-          <Text style={[styles.fullPrice, { color: ui.textMuted }]}>
-            {formatNumber(gate.fullPrice)}
-          </Text>
-        </View>
-      ) : null}
-      {affordable ? null : (
-        <Text style={[styles.balance, { color: ui.textMuted }]} testID="chapter-gate-balance">
-          {t('chapters.balance', { count: coins, value: formatNumber(coins) })}
+          {gate.vipDiscount ? (
+            <View style={styles.discount} testID="chapter-gate-vip-discount">
+              <Tag
+                ui={ui}
+                tone="gold"
+                icon="diamond"
+                label={t('chapters.vipDiscount', {
+                  percent: formatNumber(Math.round(ECONOMY.vipChapterUnlockDiscount * 100)),
+                })}
+              />
+              <Text style={[styles.fullPrice, { color: ui.textMuted }]}>
+                {formatNumber(gate.fullPrice)}
+              </Text>
+            </View>
+          ) : null}
+          {affordable ? null : (
+            <Text style={[styles.balance, { color: ui.textMuted }]} testID="chapter-gate-balance">
+              {t('chapters.balance', { count: coins, value: formatNumber(coins) })}
+            </Text>
+          )}
+        </>
+      ) : (
+        <Text style={[styles.balance, { color: ui.textMuted }]} testID="chapter-gate-coins-later">
+          {t('chapters.coinsAfterLevel', { level: formatNumber(lastLevelOf(previous)) })}
         </Text>
       )}
       <Button variant="ghost" label={t('common.notNow')} onPress={onClose} ui={ui} />

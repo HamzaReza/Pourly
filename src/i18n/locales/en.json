@@ -538,6 +538,7 @@
     "headerToUnlock": "{{stars}}/{{target}}★ to unlock",
     "balance_one": "You have {{value}} coin",
     "balance_other": "You have {{value}} coins",
-    "vipDiscount": "VIP −{{percent}}%"
+    "vipDiscount": "VIP −{{percent}}%",
+    "coinsAfterLevel": "After level {{level}}, you can also unlock it with coins."
   }
 }

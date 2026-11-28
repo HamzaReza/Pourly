@@ -598,6 +598,7 @@
     "balance_few": "У вас {{value}} монеты",
     "balance_many": "У вас {{value}} монет",
     "balance_other": "У вас {{value}} монеты",
-    "vipDiscount": "VIP −{{percent}}%"
+    "vipDiscount": "VIP −{{percent}}%",
+    "coinsAfterLevel": "После уровня {{level}} её также можно открыть за монеты."
   }
 }
