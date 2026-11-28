@@ -82,6 +82,7 @@
     "skipA11y": "Dieses Level mit einem Werbevideo überspringen",
     "actionA11y": "{{action}}, {{detail}}",
     "noHint": "Kein Tipp für dieses Spielfeld gefunden",
+    "boardDead": "Von hier aus nicht lösbar. Mach einen Zug zurück, füge ein Glas hinzu oder starte neu.",
     "rewardSaved": "Das Spielfeld hat sich geändert, deine Belohnung wurde für später aufbewahrt",
     "costFree": "noch {{count}} gratis",
     "costOwned": "noch {{count}}",

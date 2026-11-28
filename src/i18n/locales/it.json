@@ -83,6 +83,7 @@
     "skipA11y": "Salta il livello guardando un video",
     "actionA11y": "{{action}}, {{detail}}",
     "noHint": "Nessun aiuto trovato per questo schema",
+    "boardDead": "Da qui non si può risolvere. Annulla, aggiungi un tubo o ricomincia.",
     "rewardSaved": "Lo schema è cambiato: la ricompensa è salvata per dopo",
     "costFree": "Ancora {{count}} gratis",
     "costOwned": "Restano {{count}}",

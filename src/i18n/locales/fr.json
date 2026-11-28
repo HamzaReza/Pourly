@@ -83,6 +83,7 @@
     "skipA11y": "Passer ce niveau en regardant une pub",
     "actionA11y": "{{action}}, {{detail}}",
     "noHint": "Aucun indice trouvé pour ce plateau",
+    "boardDead": "Impossible à résoudre à partir d'ici. Annulez, ajoutez un tube ou recommencez.",
     "rewardSaved": "Le plateau a changé, ta récompense est gardée pour plus tard",
     "costFree": "gratuit : encore {{count}}",
     "costOwned": "encore {{count}}",

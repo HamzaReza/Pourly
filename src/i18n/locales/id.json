@@ -81,6 +81,7 @@
     "skipA11y": "Lewati level ini dengan menonton iklan",
     "actionA11y": "{{action}}, {{detail}}",
     "noHint": "Tidak ada petunjuk untuk papan ini",
+    "boardDead": "Tidak bisa diselesaikan dari sini. Mundur, tambah tabung, atau ulangi.",
     "rewardSaved": "Papan berubah, jadi hadiahmu disimpan untuk nanti",
     "costFree": "Sisa {{count}} gratis",
     "costOwned": "Sisa {{count}}",

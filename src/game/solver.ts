@@ -255,10 +255,35 @@ export const improveSolution = (
   budget: number = IMPROVE_NODE_BUDGET,
 ): ImproveResult => runWork(improveWork(board, initial, budget));
 
+/**
+ * What a hint search found: the next pour of a solution, a board proven unsolvable (the search
+ * ran out of positions, not out of budget), or nothing (won, cancelled, or the cap was hit).
+ */
+export type HintResult =
+  | { readonly kind: 'move'; readonly move: Move }
+  | { readonly kind: 'dead' }
+  | { readonly kind: 'none' };
+
+export const NO_HINT: HintResult = { kind: 'none' };
+
+/** Cooperative hint search that also tells a dead board from one that is just too hard. */
+export function* hintResultWork(board: Board, nodeCap: number = HINT_NODE_CAP): Work<HintResult> {
+  if (isWon(board)) return NO_HINT;
+  const result = yield* solveWork(board, { nodeCap });
+  const move = result.moves[0];
+  if (move !== undefined) return { kind: 'move', move };
+  return result.capped ? NO_HINT : { kind: 'dead' };
+}
+
+export const createHintResultTask = (
+  board: Board,
+  nodeCap: number = HINT_NODE_CAP,
+): Task<HintResult> => createTask(hintResultWork(board, nodeCap));
+
 /** Cooperative form of `getHint`. */
 export function* hintWork(board: Board, nodeCap: number = HINT_NODE_CAP): Work<Move | null> {
-  const result = yield* solveWork(board, { nodeCap });
-  return result.moves[0] ?? null;
+  const result = yield* hintResultWork(board, nodeCap);
+  return result.kind === 'move' ? result.move : null;
 }
 
 /**

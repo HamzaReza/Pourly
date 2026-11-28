@@ -82,6 +82,7 @@
     "skipA11y": "Reklam izleyerek bu seviyeyi geç",
     "actionA11y": "{{action}}, {{detail}}",
     "noHint": "Bu tahta için ipucu bulunamadı",
+    "boardDead": "Buradan çözülemez. Geri al, tüp ekle ya da yeniden başla.",
     "rewardSaved": "Tahta değişti, ödülün sonraya saklandı",
     "costFree": "Ücretsiz: {{count}}",
     "costOwned": "Kalan: {{count}}",

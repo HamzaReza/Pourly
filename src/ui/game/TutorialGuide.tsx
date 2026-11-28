@@ -110,7 +110,8 @@ const TutorialGuideComponent = ({
       if (timer.current !== null) clearTimeout(timer.current);
       timer.current = setTimeout(() => {
         timer.current = null;
-        requestHint().then((move) => {
+        requestHint().then((result) => {
+          const move = result.kind === 'move' ? result.move : null;
           if (alive) dispatch({ type: 'suggest', move, selected: selectedRef.current });
         });
       }, delayMs);

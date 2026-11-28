@@ -2,8 +2,9 @@ import { act, renderHook } from '@testing-library/react-native';
 
 import { getLevel } from '@/game/generator';
 import { canPour } from '@/game/rules';
+import type { HintResult } from '@/game/solver';
 import type { Board, Move, Tube } from '@/game/types';
-import { findHintChunked, useHintSearch } from '@/render/useHint';
+import { findHintChunked, findHintResultChunked, useHintSearch } from '@/render/useHint';
 
 const tube = (...colors: number[]): Tube => colors.map((color) => ({ color, hidden: false }));
 
@@ -26,27 +27,46 @@ describe('findHintChunked', () => {
   });
 });
 
+describe('findHintResultChunked', () => {
+  it('returns the move on a solvable board', async () => {
+    const result = await findHintResultChunked(solvable);
+    expect(result.kind).toBe('move');
+  });
+
+  it('calls a board with no way to finish dead', async () => {
+    const stuck: Board = { capacity: 3, tubes: [tube(0, 1, 2), tube(1, 2, 0), tube(2, 0, 1)] };
+    await expect(findHintResultChunked(stuck)).resolves.toEqual({ kind: 'dead' });
+  });
+
+  it('says nothing for a won board or a cancelled search', async () => {
+    await expect(findHintResultChunked(won)).resolves.toEqual({ kind: 'none' });
+    await expect(findHintResultChunked(solvable, { isCancelled: () => true })).resolves.toEqual({
+      kind: 'none',
+    });
+  });
+});
+
 describe('useHintSearch', () => {
   it('resolves a hint for the current board', async () => {
     const { result } = await renderHook(() => useHintSearch(solvable));
-    let move: Move | null = null;
+    let found: HintResult = { kind: 'none' };
     await act(async () => {
-      move = await result.current();
+      found = await result.current();
     });
-    expect(move).not.toBeNull();
+    expect(found.kind).toBe('move');
   });
 
   it('cancels an older request when a newer one starts', async () => {
     const { result } = await renderHook(() => useHintSearch(solvable));
-    let first: Move | null = { from: -1, to: -1 };
-    let second: Move | null = null;
+    let first: HintResult = { kind: 'dead' };
+    let second: HintResult = { kind: 'none' };
     await act(async () => {
       const older = result.current();
       const newer = result.current();
       [first, second] = await Promise.all([older, newer]);
     });
-    expect(first).toBeNull();
-    expect(second).not.toBeNull();
+    expect(first.kind).toBe('none');
+    expect(second.kind).toBe('move');
   });
 
   it('cancels a running search when the board changes', async () => {
@@ -61,13 +81,13 @@ describe('useHintSearch', () => {
         initialProps: { board: hard },
       },
     );
-    let pending: Promise<Move | null> = Promise.resolve({ from: -1, to: -1 });
+    let pending: Promise<HintResult> = Promise.resolve({ kind: 'dead' });
     await act(() => {
       pending = result.current();
     });
     await rerender({ board: { ...hard } });
-    const move = await pending;
+    const outcome = await pending;
     now.mockRestore();
-    expect(move).toBeNull();
+    expect(outcome).toEqual({ kind: 'none' });
   });
 });

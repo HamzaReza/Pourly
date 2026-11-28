@@ -5,11 +5,12 @@ import {
   canonicalHash,
   createSolveTask,
   getHint,
+  hintResultWork,
   improveSolution,
   solve,
   solveChunked,
 } from '@/game/solver';
-import { createTask, runTaskChunked, type Work } from '@/game/task';
+import { createTask, runTaskChunked, runWork, type Work } from '@/game/task';
 import type { Board, LevelConfig, Move, Segment, Tube } from '@/game/types';
 
 const tube = (code: string): Tube =>
@@ -141,6 +142,14 @@ describe('solver', () => {
     expect(solve(applyPour(start, hint).board).solvable).toBe(true);
     expect(getHint(board(4, 'aaaa', ''))).toBeNull();
     expect(getHint(board(3, 'abc', 'bca', 'cab'))).toBeNull();
+  });
+
+  it('a hint search tells a dead board from one that hit the cap', () => {
+    const dead = board(3, 'abc', 'bca', 'cab');
+    expect(runWork(hintResultWork(dead))).toEqual({ kind: 'dead' });
+    const hard = buildCandidate(smallConfig(12, 2, 0.35), 21);
+    expect(runWork(hintResultWork(hard, 1))).toEqual({ kind: 'none' });
+    expect(runWork(hintResultWork(board(4, 'aaaa', '')))).toEqual({ kind: 'none' });
   });
 
   it('solveChunked gives the same result as solve', async () => {

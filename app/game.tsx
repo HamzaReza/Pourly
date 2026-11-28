@@ -18,6 +18,7 @@ import type { RewardBundle } from '@/config/economy';
 import { dailyLevelId } from '@/game/daily';
 import { resolveExtraTubeCost, type PowerUp } from '@/game/economy';
 import { isTutorialLevel } from '@/game/tutorial';
+import type { HintResult } from '@/game/solver';
 import type { Board, Move } from '@/game/types';
 import { BoardView } from '@/render/Board';
 import type { Rect } from '@/render/layout';
@@ -86,7 +87,7 @@ const TOP_BAR_HEIGHT = MIN_TOUCH_TARGET + spacing.md;
 /** Height reserved for the bottom action bar (undo, hint, restart, +tube). */
 const BOTTOM_BAR_HEIGHT = MIN_TOUCH_TARGET + spacing.xxl;
 
-type HintSearch = () => Promise<Move | null>;
+type HintSearch = () => Promise<HintResult>;
 
 /** How the player leaves the Win overlay (`levels`: back to the Levels screen after a replay). */
 type WinExit = 'next' | 'home' | 'levels';
@@ -472,13 +473,14 @@ export default function GameScreen() {
     const board = game().session?.history.current ?? null;
     hintPending.current = true;
     search()
-      .then((move) => {
+      .then((result) => {
         if (game().session?.history.current !== board) return;
-        if (move === null) {
-          showToast('game.noHint');
+        if (result.kind !== 'move') {
+          // A dead board gets a way out instead of a shrug; nothing is charged either way.
+          showToast(result.kind === 'dead' ? 'game.boardDead' : 'game.noHint');
           return;
         }
-        handleResult(activatePowerUp('hint', move), move, board);
+        handleResult(activatePowerUp('hint', result.move), result.move, board);
       })
       .finally(() => {
         hintPending.current = false;

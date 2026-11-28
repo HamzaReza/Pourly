@@ -83,6 +83,7 @@
     "skipA11y": "Pule este nível assistindo a um anúncio",
     "actionA11y": "{{action}}, {{detail}}",
     "noHint": "Nenhuma dica para este tabuleiro",
+    "boardDead": "Não dá para resolver a partir daqui. Desfaça, adicione um tubo ou recomece.",
     "rewardSaved": "O tabuleiro mudou, então sua recompensa foi guardada para depois",
     "costFree": "restam {{count}} grátis",
     "costOwned": "restam {{count}}",

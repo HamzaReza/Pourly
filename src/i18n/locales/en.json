@@ -82,6 +82,7 @@
     "skipA11y": "Skip this level by watching an ad",
     "actionA11y": "{{action}}, {{detail}}",
     "noHint": "No hint found for this board",
+    "boardDead": "Can't be solved from here. Undo, add a tube or restart.",
     "rewardSaved": "The board changed, so your reward was saved for later",
     "costFree": "{{count}} free left",
     "costOwned": "{{count}} left",

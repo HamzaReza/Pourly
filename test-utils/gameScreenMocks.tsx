@@ -49,10 +49,17 @@ export const safeAreaModule = () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 });
 
-/** What the stubbed hint search resolves to. */
+/** What the stubbed hint search resolves to (null: no move; `hintDead` says whether it is dead). */
 export const hintResult: { current: { from: number; to: number } | null } = { current: null };
+export const hintDead: { current: boolean } = { current: false };
+
+const stubbedHintResult = () =>
+  hintResult.current !== null
+    ? { kind: 'move' as const, move: hintResult.current }
+    : { kind: hintDead.current ? ('dead' as const) : ('none' as const) };
 
 export const hintModule = () => ({
-  useHintSearch: () => () => Promise.resolve(hintResult.current),
+  useHintSearch: () => () => Promise.resolve(stubbedHintResult()),
   findHintChunked: () => Promise.resolve(hintResult.current),
+  findHintResultChunked: () => Promise.resolve(stubbedHintResult()),
 });

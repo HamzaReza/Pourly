@@ -81,6 +81,7 @@
     "skipA11y": "광고를 보고 이 레벨 건너뛰기",
     "actionA11y": "{{action}}, {{detail}}",
     "noHint": "이 보드에 맞는 힌트를 찾지 못했어요",
+    "boardDead": "여기서는 풀 수 없어요. 되돌리거나 튜브를 추가하거나 다시 시작하세요.",
     "rewardSaved": "보드가 바뀌어서 보상은 나중을 위해 저장했어요",
     "costFree": "무료 {{count}}회 남음",
     "costOwned": "{{count}}개 남음",

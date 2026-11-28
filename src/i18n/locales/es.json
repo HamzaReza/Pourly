@@ -83,6 +83,7 @@
     "skipA11y": "Salta este nivel viendo un anuncio",
     "actionA11y": "{{action}}, {{detail}}",
     "noHint": "No hay pistas para este tablero",
+    "boardDead": "No se puede resolver desde aquí. Deshaz, añade un tubo o reinicia.",
     "rewardSaved": "El tablero cambió, así que guardamos tu recompensa para después",
     "costFree": "quedan {{count}} gratis",
     "costOwned": "quedan {{count}}",

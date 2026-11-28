@@ -8,11 +8,11 @@ import { ads } from '@/services/ads';
 import { useGameStore } from '@/state/gameStore';
 import { createDefaultProgress, type ProgressState } from '@/state/progressModel';
 import { useProgressStore } from '@/state/progressStore';
-import { currentToast } from '@/ui/toastQueue';
+import { currentToast, dismissToast } from '@/ui/toastQueue';
 import { logger } from '@/utils/logger';
 
 import { almostWon, levelOf, revealBoard, stuckBoard } from '../test-utils/boards';
-import { boardProps, hintResult } from '../test-utils/gameScreenMocks';
+import { boardProps, hintDead, hintResult } from '../test-utils/gameScreenMocks';
 
 jest.mock('react-native-reanimated', () => jest.requireActual('../test-utils/reanimatedStub'));
 jest.mock('@/render/Board', () =>
@@ -77,6 +77,8 @@ beforeEach(() => {
     return { remove: jest.fn() };
   });
   hintResult.current = null;
+  hintDead.current = false;
+  for (let toast = currentToast(); toast !== null; toast = currentToast()) dismissToast(toast.id);
   boardProps.current = null;
   useGameStore.setState({ session: null, hint: null });
   setProgress({ level: 4 });
@@ -161,6 +163,17 @@ describe('game screen', () => {
     expect(useProgressStore.getState().hints).toBe(2);
     expect(useGameStore.getState().hint).toBeNull();
     expect(currentToast()?.key).toBe('game.noHint');
+  });
+
+  it('a hint on a board that can no longer be solved says how to get out, free', async () => {
+    setProgress({ level: 5, hints: 2 });
+    useGameStore.getState().loadLevel(levelOf(5, revealBoard()), 'level', NOW);
+    hintDead.current = true;
+    await mount();
+    await fireEvent.press(screen.getByLabelText('Hint, 2 left'));
+    expect(useProgressStore.getState().hints).toBe(2);
+    expect(useGameStore.getState().session?.moves).toBe(0);
+    expect(currentToast()?.key).toBe('game.boardDead');
   });
 
   it('restart asks for confirmation only after a paid item; the extra tube is kept', async () => {

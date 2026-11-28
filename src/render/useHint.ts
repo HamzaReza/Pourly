@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
 
-import { createHintTask } from '@/game/solver';
+import { createHintResultTask, createHintTask, NO_HINT, type HintResult } from '@/game/solver';
 import { DEFAULT_SLICE_MS, runTaskChunked } from '@/game/task';
 import type { Board, Move } from '@/game/types';
 
@@ -31,11 +31,23 @@ export const findHintChunked = (
     isCancelled: options.isCancelled,
   });
 
+/** Like `findHintChunked`, but says whether the board is proven unsolvable (`dead`). */
+export const findHintResultChunked = (
+  board: Board,
+  options: HintSearchOptions = {},
+): Promise<HintResult> =>
+  runTaskChunked(createHintResultTask(board), {
+    sliceMs: options.sliceMs ?? DEFAULT_SLICE_MS,
+    now: () => performance.now(),
+    yieldFn: nextMacrotask,
+    isCancelled: options.isCancelled,
+  }).then((result) => result ?? NO_HINT);
+
 /**
  * Returns `requestHint()`, which searches the current `board` in slices. A search is cancelled
- * (resolves to null) when the board changes, the component unmounts, or a newer request starts.
+ * (resolves to `none`) when the board changes, the component unmounts, or a newer request starts.
  */
-export const useHintSearch = (board: Board): (() => Promise<Move | null>) => {
+export const useHintSearch = (board: Board): (() => Promise<HintResult>) => {
   const generation = useRef(0);
   const boardRef = useRef(board);
 
@@ -49,8 +61,8 @@ export const useHintSearch = (board: Board): (() => Promise<Move | null>) => {
   return useCallback(() => {
     generation.current += 1;
     const mine = generation.current;
-    return findHintChunked(boardRef.current, {
+    return findHintResultChunked(boardRef.current, {
       isCancelled: () => generation.current !== mine,
-    }).then((move) => (generation.current === mine ? move : null));
+    }).then((result) => (generation.current === mine ? result : NO_HINT));
   }, []);
 };
