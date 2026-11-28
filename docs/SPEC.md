@@ -148,7 +148,7 @@ Every 10th level: `hard = true`, `emptyTubes = 1`. Smooth monotonic ramp inside 
 - Script `gen:levels`. A test must re-verify all precomputed levels with the solver.
 
 ### 7.5 Stars (`stars.ts`)
-`par` = best known solution length. 3★ if `moves ≤ ceil(par × 1.4)`, 2★ if `moves ≤ ceil(par × 2.0)`, else 1★. Hints do not affect stars.
+`par` = best known solution length. 3★ if `moves ≤ ceil(par × 1.3)`, 2★ if `moves ≤ ceil(par × 1.8)`, else 1★. `moves` counts every pour, plus one per undo (the undone pour stays counted) and one per hint.
 
 ### 7.6 Daily challenge (`daily.ts`)
 Seed = hash of the player's LOCAL date string `YYYY-MM-DD` plus a constant salt. Difficulty mid-high (colors 8–10, mystery on). Generated and validated at runtime off the critical path. One reward per calendar day. Guard against clock rollback (if `now < lastSeenAt`, grant nothing and keep state).

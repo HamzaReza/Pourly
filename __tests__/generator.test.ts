@@ -146,12 +146,14 @@ describe('levelCodec', () => {
 });
 
 describe('stars', () => {
-  it('uses ceil(par × 1.4) and ceil(par × 2) thresholds', () => {
-    expect(computeStars(14, 10)).toBe(3);
-    expect(computeStars(15, 10)).toBe(2);
-    expect(computeStars(20, 10)).toBe(2);
-    expect(computeStars(21, 10)).toBe(1);
-    expect(computeStars(5, 3)).toBe(3);
+  it('uses ceil(par × 1.3) and ceil(par × 1.8) thresholds', () => {
+    expect(computeStars(13, 10)).toBe(3);
+    expect(computeStars(14, 10)).toBe(2);
+    expect(computeStars(18, 10)).toBe(2);
+    expect(computeStars(19, 10)).toBe(1);
+    expect(computeStars(4, 3)).toBe(3);
+    expect(computeStars(5, 3)).toBe(2);
     expect(computeStars(6, 3)).toBe(2);
+    expect(computeStars(7, 3)).toBe(1);
   });
 });

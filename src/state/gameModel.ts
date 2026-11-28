@@ -162,7 +162,10 @@ export const reducePour = (session: GameSession, move: Move, now: number): PourS
   return { session: { ...moved, status: boardStatus(outcome.board) }, outcome };
 };
 
-/** Takes back the last pour (reveal state included). Null when there is nothing to undo. */
+/**
+ * Takes back the last pour (reveal state included). Null when there is nothing to undo. The undone
+ * pour stays counted and the undo counts as a pour too, so mistakes cost stars.
+ */
 export const reduceUndo = (session: GameSession, paid: boolean): GameSession | null => {
   if (!isActive(session.status)) return null;
   const history = undoHistory(session.history);
@@ -170,7 +173,7 @@ export const reduceUndo = (session: GameSession, paid: boolean): GameSession | n
   return {
     ...session,
     history,
-    moves: Math.max(0, session.moves - 1),
+    moves: session.moves + 1,
     undosUsed: session.undosUsed + 1,
     paidResourceUsedThisAttempt: session.paidResourceUsedThisAttempt || paid,
     status: boardStatus(history.current),
@@ -227,9 +230,10 @@ export const reduceAddTube = (session: GameSession, viaAd = false): GameSession 
 export const reduceMarkAdTubeUsed = (session: GameSession): GameSession | null =>
   session.adTubeUsed ? null : { ...session, adTubeUsed: true };
 
-/** A hint was shown (always a paid resource). */
+/** A hint was shown (always a paid resource). It counts as a pour for stars. */
 export const reduceHintUsed = (session: GameSession): GameSession => ({
   ...session,
+  moves: session.moves + 1,
   hintsUsed: session.hintsUsed + 1,
   paidResourceUsedThisAttempt: true,
 });

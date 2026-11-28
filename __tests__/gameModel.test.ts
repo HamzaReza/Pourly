@@ -57,15 +57,24 @@ describe('session reducers', () => {
     expect(reducePour(won, { from: 0, to: 3 }, T0)).toBeNull();
   });
 
-  it('undo restores the exact previous board, takes a move back and counts the undo', () => {
+  it('undo restores the exact previous board and counts as a pour (the undone one stays)', () => {
     const start = fresh();
     const after = pour(start, 0, 2);
     const undone = reduceUndo(after, false);
     expect(undone?.history.current).toBe(start.history.current);
     expect(undone?.history.current.tubes[0]?.[1]?.hidden).toBe(true);
-    expect(undone).toMatchObject({ moves: 0, undosUsed: 1, paidResourceUsedThisAttempt: false });
+    expect(undone).toMatchObject({ moves: 2, undosUsed: 1, paidResourceUsedThisAttempt: false });
     expect(reduceUndo(after, true)?.paidResourceUsedThisAttempt).toBe(true);
     expect(reduceUndo(start, false)).toBeNull();
+  });
+
+  it('a hint counts as a pour', () => {
+    const after = pour(fresh(), 0, 2);
+    expect(reduceHintUsed(after)).toMatchObject({
+      moves: 2,
+      hintsUsed: 1,
+      paidResourceUsedThisAttempt: true,
+    });
   });
 
   it('adds extra tubes up to the level cap, through all of history, so undo keeps them', () => {
