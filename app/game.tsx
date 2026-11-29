@@ -20,6 +20,7 @@ import { resolveExtraTubeCost, type PowerUp } from '@/game/economy';
 import { isTutorialLevel } from '@/game/tutorial';
 import type { HintResult } from '@/game/solver';
 import type { Board, Move } from '@/game/types';
+import { POUR_STREAM_START_MS, REDUCED_MOTION_SCALE } from '@/render/anim/timing';
 import { BoardView } from '@/render/Board';
 import type { Rect } from '@/render/layout';
 import type { CanvasSize } from '@/render/scene';
@@ -108,9 +109,17 @@ type ModalState =
   | { readonly kind: 'reward'; readonly reward: RewardBundle }
   | null;
 
-const onPourStart = (): void => {
-  play('pour');
+/**
+ * The pour sound starts with the stream, not with the tube's move: `onPourStart` fires when the
+ * source tube starts travelling, and the liquid only flows `POUR_STREAM_START_MS` later (scaled by
+ * reduced motion). The haptic stays on the tap, as feedback that the pour was accepted.
+ */
+const pourSoundDelayMs = (reducedMotion: boolean): number =>
+  POUR_STREAM_START_MS * (reducedMotion ? REDUCED_MOTION_SCALE : 1);
+
+const startPourFeedback = (reducedMotion: boolean): void => {
   hapticPourStart();
+  setTimeout(() => play('pour'), pourSoundDelayMs(reducedMotion));
 };
 
 const onPourLand = (): void => play('drop');
@@ -181,6 +190,7 @@ const GameBoardComponent = ({
   }, [events]);
 
   const onSettled = useCallback(() => events.emit({ type: 'settled' }), [events]);
+  const onPourStart = useCallback(() => startPourFeedback(reducedMotion), [reducedMotion]);
 
   return (
     <BoardView

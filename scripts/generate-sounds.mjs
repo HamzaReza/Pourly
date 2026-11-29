@@ -84,11 +84,24 @@ const render = (ms, voice) => {
   return samples;
 };
 
-/** Scales the peak to `peak` (0..1) of full scale. */
-const normalize = (samples, peak) => {
+/** Highest allowed peak (0..1 of full scale) after loudness matching. */
+const PEAK_CEILING = 0.9;
+
+/**
+ * Scales a sound to a loudness (RMS, in dBFS) rather than to a peak, so effects sound equally
+ * loud next to each other: a dense buzz and a short click with the same peak differ by ~12 dB in
+ * perceived level. The gain is capped so the peak never exceeds `PEAK_CEILING`.
+ */
+const normalize = (samples, rmsDb) => {
   let max = 0;
-  for (const value of samples) max = Math.max(max, Math.abs(value));
-  const gain = max > 0 ? peak / max : 0;
+  let sumSquares = 0;
+  for (const value of samples) {
+    max = Math.max(max, Math.abs(value));
+    sumSquares += value * value;
+  }
+  const rms = Math.sqrt(sumSquares / Math.max(1, samples.length));
+  if (rms === 0 || max === 0) return samples.map(() => 0);
+  const gain = Math.min(10 ** (rmsDb / 20) / rms, PEAK_CEILING / max);
   return samples.map((value) => value * gain);
 };
 
@@ -225,20 +238,32 @@ const coin = () => {
   });
 };
 
+/** [name, builder, target loudness in dBFS RMS]: one level, the error buzz and UI tap a bit softer. */
 const SOUNDS = [
-  ['select', select, 0.7],
-  ['pour', pour, 0.75],
-  ['drop', drop, 0.8],
-  ['complete', complete, 0.75],
-  ['win', win, 0.8],
-  ['error', error, 0.7],
-  ['tap', tap, 0.6],
-  ['coin', coin, 0.7],
+  ['select', select, -16],
+  ['pour', pour, -16],
+  ['drop', drop, -16],
+  ['complete', complete, -15],
+  ['win', win, -15],
+  ['error', error, -19],
+  // The 30 ms click is padded with silence to 60 ms: react-native-audio-api's decoder rejects WAVs
+  // this short ("unsupported or invalid audio format"); 60 ms (like select) decodes fine.
+  ['tap', tap, -18, 60],
+  ['coin', coin, -16],
 ];
 
 mkdirSync(OUT_DIR, { recursive: true });
-for (const [name, build, peak] of SOUNDS) {
-  const bytes = encodeWav(normalize(build(), peak));
+/** Appends silence up to `ms` (after loudness matching, so the padding does not change the level). */
+const padTo = (samples, ms) => {
+  const total = sampleCount(ms);
+  if (ms === undefined || samples.length >= total) return samples;
+  const out = new Float64Array(total);
+  out.set(samples);
+  return out;
+};
+
+for (const [name, build, peak, minMs] of SOUNDS) {
+  const bytes = encodeWav(padTo(normalize(build(), peak), minMs));
   if (bytes.length >= MAX_BYTES) {
     throw new Error(`${name}.wav is ${bytes.length} bytes (limit ${MAX_BYTES})`);
   }

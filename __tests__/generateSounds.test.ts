@@ -14,7 +14,7 @@ const DURATIONS: Record<string, number> = {
   complete: 250,
   win: 600,
   error: 120,
-  tap: 30,
+  tap: 60,
   coin: 420,
 };
 

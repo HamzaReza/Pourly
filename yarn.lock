@@ -4713,11 +4713,6 @@ expo-asset@~58.0.21:
     "@expo/image-utils" "^0.12.7"
     expo-constants "~58.0.16"
 
-expo-audio@~58.0.12:
-  version "58.0.12"
-  resolved "https://registry.yarnpkg.com/expo-audio/-/expo-audio-58.0.12.tgz#6f0f192eacce31b900d4358b39fac880d8613914"
-  integrity sha512-PNVqGyxZET+hSQ/JfX29VPzdj+W5qo7zRSQabN4T/0+EmnnMvyPf5u6FbaGWQuerXKMvKIy7RwSc13ldaye1RA==
-
 expo-build-properties@~58.0.12:
   version "58.0.12"
   resolved "https://registry.yarnpkg.com/expo-build-properties/-/expo-build-properties-58.0.12.tgz#f22c76da740fb2246c0272d9d90f2787c885ea16"
@@ -7842,6 +7837,13 @@ react-is@^19.1.0:
   version "19.3.1"
   resolved "https://registry.yarnpkg.com/react-is/-/react-is-19.3.1.tgz#81f7f7e431fc9b5bd9781b0a9f19997f08dee51b"
   integrity sha512-RRieF6IyxQBkcK6pP8xOHprLTPW6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q==
+
+react-native-audio-api@^1.0.1:
+  version "1.0.1"
+  resolved "https://registry.yarnpkg.com/react-native-audio-api/-/react-native-audio-api-1.0.1.tgz#3f905b768155453ce2dd2f3b619e5365c6e07e9f"
+  integrity sha512-/yywxzYTndzJEVDmAfcdFlpVaolzDLdJ/DfymBu0DiGxpA5tdckxbFy6yMyLeDoIwbFf0jQlstXGgjzdNspTnQ==
+  dependencies:
+    semver "^7.7.3"
 
 react-native-drawer-layout@^4.2.12:
   version "4.2.13"

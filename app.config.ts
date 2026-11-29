@@ -64,11 +64,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
     'expo-localization',
     [
-      'expo-audio',
+      // Sound effects only (src/services/audio.ts): no background playback, so none of the
+      // plugin's defaults are wanted — no foreground service, no FOREGROUND_SERVICE* permissions,
+      // no iOS background mode. FFmpeg stays off (plain WAV decodes without it).
+      'react-native-audio-api',
       {
-        recordAudioAndroid: false,
-        enableBackgroundPlayback: false,
-        enableBackgroundRecording: false,
+        iosBackgroundMode: false,
+        androidForegroundService: false,
+        androidPermissions: [],
       },
     ],
     'expo-status-bar',
