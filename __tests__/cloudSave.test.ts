@@ -106,6 +106,20 @@ describe('first sync at sign-in', () => {
     expect(firestore.docs.get(SAVE)).not.toHaveProperty('entitlements');
   });
 
+  it('labels the save with the signed-in account’s email, and only that account’s', async () => {
+    const withUser = (user: { uid: string; email: string | null } | null) =>
+      ({ ...fakeServices(firestore), auth: { currentUser: user } }) as ReturnType<
+        typeof fakeServices
+      >;
+    await startCloudSession(UID, withUser({ uid: UID, email: 'me@example.com' }));
+    expect(firestore.docs.get(SAVE)).toMatchObject({ email: 'me@example.com', level: 4 });
+    stopCloudSessionNow();
+    firestore.docs.delete(SAVE);
+    await startCloudSession(UID, withUser({ uid: 'someone-else', email: 'x@example.com' }));
+    expect(firestore.docs.get(SAVE)).not.toHaveProperty('email');
+    expect(progress()).not.toHaveProperty('email');
+  });
+
   it('uploads the device copy for a new account', async () => {
     await startCloudSession(UID, fakeServices(firestore));
     expect(firestore.docs.get(SAVE)).toMatchObject({ level: 4, coins: 300 });

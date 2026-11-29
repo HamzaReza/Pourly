@@ -153,6 +153,22 @@ describe('users/{uid} cloud save', () => {
     await assertFails(setDoc(doc(alice(), 'users/alice'), progress(overrides)));
   });
 
+  it('accepts the account’s own email as a label, and only that email', async () => {
+    const aliceWithEmail = () =>
+      env.authenticatedContext('alice', { email: 'alice@example.com' }).firestore();
+    await assertSucceeds(
+      setDoc(doc(aliceWithEmail(), 'users/alice'), progress({ email: 'alice@example.com' })),
+    );
+    await assertFails(
+      setDoc(doc(aliceWithEmail(), 'users/alice'), progress({ email: 'bob@example.com' })),
+    );
+    // No email on the token (e.g. a provider without one): the field must be absent.
+    await assertFails(
+      setDoc(doc(alice(), 'users/alice'), progress({ email: 'alice@example.com' })),
+    );
+    await assertSucceeds(setDoc(doc(alice(), 'users/alice'), progress()));
+  });
+
   it('rejects a save with a missing field', async () => {
     const { coins: _coins, ...withoutCoins } = progress();
     await assertFails(setDoc(doc(alice(), 'users/alice'), withoutCoins));

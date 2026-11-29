@@ -41,8 +41,10 @@ service cloud.firestore {
     }
 
     // Optional fields: newer clients write them, older documents may lack them.
+    // `email` only labels the document for the owner in the console; it must be the signed-in
+    // account's own verified email, so it can never be spoofed.
     function optionalProgressFields() {
-      return ['paidChapters'];
+      return ['paidChapters', 'email'];
     }
 
     function isValidProgress(data) {
@@ -67,6 +69,9 @@ service cloud.firestore {
         && data.starterPackPurchased is bool
         && (!('paidChapters' in data)
           || (data.paidChapters is list && data.paidChapters.size() <= 500))
+        && (!('email' in data)
+          || (data.email is string && request.auth.token.email is string
+            && data.email == request.auth.token.email))
         && data.updatedAt == request.time
         && isShortString(data.lastWriterInstall, 64);
     }

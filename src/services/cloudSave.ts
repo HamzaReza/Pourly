@@ -60,16 +60,31 @@ const cloud = () => useCloudStore.getState();
 
 const currentCloudProgress = (): CloudProgress => pickCloudProgress(progress());
 
+/**
+ * The signed-in account's email, written next to the save so the document can be identified in
+ * the Firebase console (the rules only accept the account's own email). Not part of the progress.
+ */
+const ownerEmail = (uid: string, services: FirebaseServices): string | null => {
+  const user = services.auth?.currentUser;
+  if (user === null || user === undefined || user.uid !== uid) return null;
+  return typeof user.email === 'string' && user.email !== '' ? user.email : null;
+};
+
 /** The Firestore document written for a snapshot. */
 const toDocument = (
   snapshot: CloudProgress,
+  uid: string,
   services: FirebaseServices,
-): Record<string, unknown> => ({
-  schemaVersion: CLOUD_SCHEMA_VERSION,
-  ...snapshot,
-  updatedAt: services.sdk.firestore.serverTimestamp(),
-  lastWriterInstall: cloud().installId,
-});
+): Record<string, unknown> => {
+  const email = ownerEmail(uid, services);
+  return {
+    schemaVersion: CLOUD_SCHEMA_VERSION,
+    ...snapshot,
+    ...(email !== null ? { email } : {}),
+    updatedAt: services.sdk.firestore.serverTimestamp(),
+    lastWriterInstall: cloud().installId,
+  };
+};
 
 const logDecisions = (result: MergeResult): void => {
   if (!__DEV__) return;
@@ -96,7 +111,7 @@ const runSync = async (active: Session): Promise<SyncResult> => {
       if (isNewerCloudSchema(data)) throw new Error('The cloud save needs a newer app version');
       const remote = parseCloudSnapshot(data);
       const result = mergeProgress(before, remote, baseline);
-      transaction.set(ref, toDocument(result.progress, services));
+      transaction.set(ref, toDocument(result.progress, uid, services));
       return result;
     });
   } catch (error: unknown) {
