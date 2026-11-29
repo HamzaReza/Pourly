@@ -36,7 +36,6 @@ import {
   isActive,
   isDailyResumable,
   isResumable,
-  selectTubeAdUnavailable,
   useGameStore,
   type DailyWinInfo,
   type GameMode,
@@ -47,17 +46,18 @@ import { levelNow, prepareLevel, readyLevel } from './levelLoader';
 import type { StarCount } from './progressModel';
 import { useProgressStore } from './progressStore';
 
-export const PLACEMENT_FOR: Readonly<Record<PowerUp, RewardedPlacement>> = {
+/** The power-ups a rewarded ad can pay for (the +Tube has no ad). */
+export type AdPowerUp = Exclude<PowerUp, 'extraTube'>;
+
+export const PLACEMENT_FOR: Readonly<Record<AdPowerUp, RewardedPlacement>> = {
   undo: REWARDED_PLACEMENTS.UNDO,
   hint: REWARDED_PLACEMENTS.HINT,
-  extraTube: REWARDED_PLACEMENTS.EXTRA_TUBE,
 };
 
 /** What one unit of a power-up is worth when it is granted instead of used. */
-const UNIT_OF: Readonly<Record<PowerUp, RewardBundle>> = {
+const UNIT_OF: Readonly<Record<AdPowerUp, RewardBundle>> = {
   undo: { undos: 1 },
   hint: { hints: 1 },
-  extraTube: { extraTubes: 1 },
 };
 
 const game = () => useGameStore.getState();
@@ -276,10 +276,7 @@ export const commitPlayerPour = (
 // Power-ups
 // ---------------------------------------------------------------------------------------------
 
-/**
- * How `powerUp` would be paid right now. After the level's free +Tube ad could not be shown, the
- * +Tube is priced as if the ad were used (coins, then Shop) without marking it used.
- */
+/** How `powerUp` would be paid right now. */
 export const costOf = (powerUp: PowerUp): CostDecision => {
   const session = game().session;
   const owner = progress();
@@ -295,7 +292,7 @@ export const costOf = (powerUp: PowerUp): CostDecision => {
     case 'extraTube':
       return resolveExtraTubeCost({
         tubesAdded: session?.extraTubesAdded ?? 0,
-        adTubeUsed: (session?.adTubeUsed ?? false) || selectTubeAdUnavailable(game()),
+        adTubeUsed: session?.adTubeUsed ?? false,
         inventory: owner.extraTubes,
         coins: owner.coins,
         isVip: owner.entitlements.vip,
@@ -321,9 +318,7 @@ export type PowerUpResult =
   | { readonly kind: 'applied'; readonly source: PaymentSource }
   /** Neither inventory nor coins cover it: offer a rewarded ad or the Shop. */
   | { readonly kind: 'needsPayment'; readonly powerUp: PowerUp; readonly cost: number }
-  /** Paid by the level's one rewarded ad (+Tube): show it straight away with `buyPowerUpWithAd`. */
-  | { readonly kind: 'needsAd'; readonly powerUp: PowerUp }
-  /** Coins are short and no ad is left (+Tube): offer the Shop only. */
+  /** Coins are short and there is no ad (+Tube): offer the Shop only. */
   | { readonly kind: 'needsShop'; readonly powerUp: PowerUp; readonly cost: number }
   | { readonly kind: 'unavailable' };
 
@@ -337,7 +332,6 @@ const pay = (decision: CostDecision, now: number): PaymentSource | null => {
       return progress().spendCoins(decision.cost, now) ? 'coins' : null;
     case 'vipTube':
       return 'vip';
-    case 'ad':
     case 'adOrShop':
     case 'shop':
     case 'unavailable':
@@ -353,8 +347,8 @@ const apply = (powerUp: PowerUp, source: PaymentSource, move: Move | null): bool
       track('undo_used', { level, source });
       return true;
     case 'extraTube':
-      // The VIP tube is the level's ad tube, granted without the ad: it is counted as such.
-      if (!game().addTube(source === 'ad' || source === 'vip')) return false;
+      // VIP's free tube spends the level's one free tube.
+      if (!game().addTube(source === 'vip')) return false;
       track('extra_tube_used', { level, source });
       return true;
     case 'hint':
@@ -366,8 +360,8 @@ const apply = (powerUp: PowerUp, source: PaymentSource, move: Move | null): bool
 };
 
 /**
- * Uses a power-up, paying with a free undo, inventory or coins in that order (the extra tube
- * tries its one ad per level before coins). `move` is the hint already found by the solver (hints
+ * Uses a power-up, paying with a free undo, inventory or coins in that order (VIP's free tube
+ * comes before coins for the extra tube). `move` is the hint already found by the solver (hints
  * are only charged once a move exists).
  */
 export const activatePowerUp = (
@@ -379,12 +373,11 @@ export const activatePowerUp = (
   const decision = costOf(powerUp);
   if (decision.kind === 'unavailable') return { kind: 'unavailable' };
   if (decision.kind === 'adOrShop') return { kind: 'needsPayment', powerUp, cost: decision.cost };
-  if (decision.kind === 'ad') return { kind: 'needsAd', powerUp };
   if (decision.kind === 'shop') return { kind: 'needsShop', powerUp, cost: decision.cost };
   const source = pay(decision, now);
   if (source === null) {
     const cost = decision.kind === 'coins' ? decision.cost : 0;
-    // The +Tube has no second ad: a failed payment sends the player to the Shop only.
+    // The +Tube has no ad: a failed payment sends the player to the Shop only.
     return powerUp === 'extraTube'
       ? { kind: 'needsShop', powerUp, cost }
       : { kind: 'needsPayment', powerUp, cost };
@@ -397,34 +390,21 @@ export type PowerUpAdResult =
   | { readonly kind: 'applied' }
   /** Earned, but the board changed meanwhile: the unit went to the inventory. */
   | { readonly kind: 'granted'; readonly reward: RewardBundle }
-  /** The ad could not be shown (not ready, no fill, offline, error); nothing was spent. */
-  | { readonly kind: 'adUnavailable' }
+  /** Not earned: dismissed early, or the ad could not be shown (the ad service says so). */
   | { readonly kind: 'none' };
 
 /**
- * Pays for a power-up with a rewarded ad. Applied only on `earned`; if the board changed while
- * the ad was up (so it no longer applies), the unit goes to the inventory instead. The extra tube
- * has one ad per level: it is not shown again once used, and an earned one is spent on the level
- * even when its unit was banked. When the +Tube ad cannot be shown (`adUnavailable`, told apart
- * from `none` = dismissed early or not offered), the generic "ad not ready" toast is skipped (the
- * screen shows a +Tube one) and the level's +Tube switches to coins without spending the ad.
+ * Pays for an undo or hint with a rewarded ad (the +Tube has no ad). Applied only on `earned`; if
+ * the board changed while the ad was up (so it no longer applies), the unit goes to the inventory
+ * instead.
  */
 export const buyPowerUpWithAd = async (
-  powerUp: PowerUp,
+  powerUp: AdPowerUp,
   move: Move | null,
   board: Board | null,
 ): Promise<PowerUpAdResult> => {
   const before = game().session;
-  const tube = powerUp === 'extraTube';
-  if (tube && (before === null || before.adTubeUsed)) return { kind: 'none' };
-  const placement = PLACEMENT_FOR[powerUp];
-  const result = await (tube
-    ? ads.showRewarded(placement, { quietUnavailable: true })
-    : ads.showRewarded(placement));
-  if (result === 'unavailable') {
-    if (tube && game().session?.levelId === before?.levelId) game().markTubeAdUnavailable();
-    return { kind: 'adUnavailable' };
-  }
+  const result = await ads.showRewarded(PLACEMENT_FOR[powerUp]);
   if (result !== 'earned') return { kind: 'none' };
   const sameLevel = before !== null && game().session?.levelId === before.levelId;
   const sameBoard = board === null || game().session?.history.current === board;
@@ -433,7 +413,6 @@ export const buyPowerUpWithAd = async (
   }
   const reward = UNIT_OF[powerUp];
   progress().grant(reward);
-  if (powerUp === 'extraTube' && sameLevel) game().markAdTubeUsed();
   return { kind: 'granted', reward };
 };
 

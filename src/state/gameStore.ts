@@ -24,7 +24,6 @@ import {
   migrateGamePersisted,
   reduceAddTube,
   reduceHintUsed,
-  reduceMarkAdTubeUsed,
   reduceMarkWon,
   reducePause,
   reducePour,
@@ -62,12 +61,6 @@ export interface GameState {
   stashed: SessionSlots | null;
   /** Suggested move shown on the board; cleared by the next pour, undo or restart. */
   hint: Move | null;
-  /**
-   * `tubeAdKey` of the session whose free +Tube ad could not be shown: its +Tube is priced in
-   * coins instead (the ad tube itself stays unused). Transient, never persisted; it lapses when
-   * another session (level, daily date or fresh start) becomes active.
-   */
-  tubeAdUnavailableFor: string | null;
 }
 
 export interface GameActions {
@@ -85,14 +78,8 @@ export interface GameActions {
   /** Takes back the last pour; `paid` when it cost inventory, coins or an ad. */
   undo: (paid: boolean) => boolean;
   restart: (now?: number) => boolean;
-  /** Adds an extra tube (up to the level's cap); `viaAd` also spends the level's ad tube. */
-  addTube: (viaAd?: boolean) => boolean;
-  /** Spends the level's ad tube without adding one (the earned unit was banked instead). */
-  markAdTubeUsed: () => boolean;
-  /** The active session's +Tube ad could not be shown: price its +Tube in coins from now on. */
-  markTubeAdUnavailable: () => void;
-  /** Forgets `markTubeAdUnavailable` (the player left the game screen). */
-  clearTubeAdUnavailable: () => void;
+  /** Adds an extra tube (up to the level's cap); `freeTube` also spends VIP's free tube. */
+  addTube: (freeTube?: boolean) => boolean;
   /** Shows a hint and counts it as a used (paid) resource. */
   applyHint: (move: Move) => void;
   clearHint: () => void;
@@ -139,7 +126,6 @@ export const useGameStore = create<GameStore>()(
         parked: null,
         stashed: null,
         hint: null,
-        tubeAdUnavailableFor: null,
         loadLevel: (level, mode, now = Date.now()) => {
           const session = createSession(level, mode, now);
           if (mode === 'replay') {
@@ -180,15 +166,7 @@ export const useGameStore = create<GameStore>()(
         undo: (paid) => update((session) => reduceUndo(session, paid), { hint: null }),
         restart: (now = Date.now()) =>
           update((session) => reduceRestart(session, now), { hint: null }),
-        addTube: (viaAd = false) => update((session) => reduceAddTube(session, viaAd)),
-        markAdTubeUsed: () => update(reduceMarkAdTubeUsed),
-        markTubeAdUnavailable: () => {
-          const { session } = get();
-          if (session !== null) set({ tubeAdUnavailableFor: tubeAdKey(session) });
-        },
-        clearTubeAdUnavailable: () => {
-          if (get().tubeAdUnavailableFor !== null) set({ tubeAdUnavailableFor: null });
-        },
+        addTube: (freeTube = false) => update((session) => reduceAddTube(session, freeTube)),
         applyHint: (move) => {
           update(reduceHintUsed, { hint: move });
         },
@@ -239,7 +217,6 @@ export const useGameStore = create<GameStore>()(
             parked: null,
             stashed: null,
             hint: null,
-            tubeAdUnavailableFor: null,
           }),
       };
     },
@@ -253,14 +230,6 @@ export const useGameStore = create<GameStore>()(
     },
   ),
 );
-
-/** Identifies one play of a level (restarts and resumes keep it; a fresh start changes it). */
-export const tubeAdKey = (session: GameSession): string =>
-  `${session.levelId}@${session.startedAt}`;
-
-/** True when the active session's free +Tube ad could not be shown, so coins are offered instead. */
-export const selectTubeAdUnavailable = (state: GameState): boolean =>
-  state.session !== null && state.tubeAdUnavailableFor === tubeAdKey(state.session);
 
 /** Narrow selector helpers. */
 export const selectBoard = (state: GameStore) => state.session?.history.current ?? null;

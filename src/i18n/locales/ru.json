@@ -97,7 +97,6 @@
     "dailyTitle": "Испытание · {{date}}",
     "dailyTitleA11y": "Испытание дня, {{date}}",
     "costTubeLimit": "лимит на этом уровне исчерпан",
-    "tubeAdUnavailable": "Сейчас реклама недоступна. Колбу можно получить за монеты.",
     "replayTitle": "Переигровка · Уровень {{n}}",
     "costVip": "бесплатно с VIP"
   },
@@ -157,8 +156,6 @@
     "tubeUse_few": "Взять +Колбу (осталось {{count}})",
     "tubeUse_many": "Взять +Колбу (осталось {{count}})",
     "tubeUse_other": "Взять +Колбу (осталось {{count}})",
-    "tubeAd": "Реклама: +1 колба",
-    "tubeAdA11y": "Посмотреть рекламу и добавить пустую колбу",
     "tubeCoins_one": "+1 колба · {{count}} монета",
     "tubeCoins_few": "+1 колба · {{count}} монеты",
     "tubeCoins_many": "+1 колба · {{count}} монет",

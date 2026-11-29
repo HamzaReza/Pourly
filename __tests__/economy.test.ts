@@ -76,21 +76,22 @@ describe('resolveHintCost', () => {
 });
 
 describe('resolveExtraTubeCost', () => {
-  it('is unavailable at the cap, otherwise inventory, the one ad, coins, then the Shop', () => {
+  it('is unavailable at the cap, otherwise inventory, coins, then the Shop (never an ad)', () => {
     const input = { tubesAdded: 0, adTubeUsed: false, inventory: 0, coins: 0 };
     expect(resolveExtraTubeCost({ ...input, tubesAdded: 2, inventory: 5, coins: 999 })).toEqual({
       kind: 'unavailable',
     });
     expect(resolveExtraTubeCost({ ...input, inventory: 1 }).kind).toBe('inventory');
-    expect(resolveExtraTubeCost({ ...input, coins: 999 })).toEqual({ kind: 'ad' });
-    expect(resolveExtraTubeCost({ ...input, adTubeUsed: true, coins: 40 })).toEqual({
-      kind: 'coins',
-      cost: 40,
-    });
-    expect(resolveExtraTubeCost({ ...input, adTubeUsed: true, coins: 39 })).toEqual({
-      kind: 'shop',
-      cost: 40,
-    });
+    for (const adTubeUsed of [false, true]) {
+      expect(resolveExtraTubeCost({ ...input, adTubeUsed, coins: 40 })).toEqual({
+        kind: 'coins',
+        cost: 40,
+      });
+      expect(resolveExtraTubeCost({ ...input, adTubeUsed, coins: 39 })).toEqual({
+        kind: 'shop',
+        cost: 40,
+      });
+    }
   });
 });
 

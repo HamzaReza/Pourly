@@ -70,7 +70,7 @@ describe('phase 6 overlay variants', () => {
       <StuckOverlay
         ui={ui}
         canUndo
-        tubeCost={{ kind: 'ad' }}
+        tubeCost={{ kind: 'coins', cost: 40 }}
         busy={false}
         onUndo={jest.fn()}
         onAddTube={jest.fn()}

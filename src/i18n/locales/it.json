@@ -95,7 +95,6 @@
     "dailyTitle": "Sfida · {{date}}",
     "dailyTitleA11y": "Sfida giornaliera, {{date}}",
     "costTubeLimit": "limite raggiunto in questo livello",
-    "tubeAdUnavailable": "Al momento non ci sono video disponibili. Puoi prendere il tubo con le monete.",
     "replayTitle": "Rigioca · Livello {{n}}",
     "costVip": "gratis con VIP"
   },
@@ -150,8 +149,6 @@
     "tubeUse_one": "Usa +Tubo (ne resta {{count}})",
     "tubeUse_many": "Usa +Tubo (ne restano {{count}})",
     "tubeUse_other": "Usa +Tubo (ne restano {{count}})",
-    "tubeAd": "Guarda video: +1 tubo",
-    "tubeAdA11y": "Guarda un video per aggiungere un tubo vuoto",
     "tubeCoins_one": "+1 tubo · {{count}} moneta",
     "tubeCoins_many": "+1 tubo · {{count}} monete",
     "tubeCoins_other": "+1 tubo · {{count}} monete",

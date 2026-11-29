@@ -10,7 +10,7 @@ import {
   type CostDecision,
 } from '@/game/economy';
 import type { ThemeUi } from '@/render/themes';
-import { isActive, selectTubeAdUnavailable, useGameStore } from '@/state/gameStore';
+import { isActive, useGameStore } from '@/state/gameStore';
 import { useProgressStore } from '@/state/progressStore';
 import { CountBadge } from '@/ui/CountBadge';
 import { surfaceColors } from '@/ui/theme';
@@ -51,7 +51,6 @@ const CostBadge = ({ decision, ui }: { decision: CostDecision | null; ui: ThemeU
     case 'coins':
     case 'shop':
       return <CountBadge ui={ui} count={decision.cost} coin />;
-    case 'ad':
     case 'adOrShop':
       return <CountBadge ui={ui} icon="play" />;
     case 'vipTube':
@@ -111,8 +110,6 @@ const ActionBarComponent = ({ ui, onUndo, onHint, onRestart, onAddTube }: Action
   const undosUsed = useGameStore((state) => state.session?.undosUsed ?? 0);
   const tubesAdded = useGameStore((state) => state.session?.extraTubesAdded ?? 0);
   const adTubeUsed = useGameStore((state) => state.session?.adTubeUsed ?? false);
-  /** The level's free ad could not be shown: the +Tube is offered for coins instead. */
-  const tubeAdUnavailable = useGameStore(selectTubeAdUnavailable);
   const hintShown = useGameStore((state) => state.hint !== null);
   const coins = useProgressStore((state) => state.coins);
   const isVip = useProgressStore((state) => state.entitlements.vip);
@@ -124,7 +121,7 @@ const ActionBarComponent = ({ ui, onUndo, onHint, onRestart, onAddTube }: Action
   const hintCost = resolveHintCost({ inventory: hints, coins });
   const tubeCost = resolveExtraTubeCost({
     tubesAdded,
-    adTubeUsed: adTubeUsed || tubeAdUnavailable,
+    adTubeUsed,
     inventory: extraTubes,
     coins,
     isVip,
@@ -139,7 +136,6 @@ const ActionBarComponent = ({ ui, onUndo, onHint, onRestart, onAddTube }: Action
       case 'coins':
       case 'shop':
         return t('game.costCoins', { count: decision.cost });
-      case 'ad':
       case 'adOrShop':
         return t('game.costAd');
       case 'vipTube':

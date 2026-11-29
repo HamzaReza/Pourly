@@ -47,6 +47,7 @@ import {
   restartLevel,
   restartNeedsConfirm,
   skipWithAd,
+  type AdPowerUp,
   type PowerUpResult,
 } from '@/state/gameFlow';
 import {
@@ -56,7 +57,6 @@ import {
   selectBoard,
   selectCanUndo,
   selectStatus,
-  selectTubeAdUnavailable,
   useGameStore,
   type GameMode,
 } from '@/state/gameStore';
@@ -100,7 +100,7 @@ type ModalState =
       readonly cost: number;
       readonly move: Move | null;
       readonly board: Board | null;
-      /** False for the +Tube once the level's ad tube is used: the Shop only. */
+      /** False for the +Tube (it has no ad): the Shop only. */
       readonly adOffered: boolean;
     }
   | { readonly kind: 'confirmRestart' }
@@ -314,7 +314,6 @@ export default function GameScreen() {
   const canUndo = useGameStore(selectCanUndo);
   const tubesAdded = useGameStore((state) => state.session?.extraTubesAdded ?? 0);
   const adTubeUsed = useGameStore((state) => state.session?.adTubeUsed ?? false);
-  const tubeAdUnavailable = useGameStore(selectTubeAdUnavailable);
   const coins = useProgressStore((state) => state.coins);
   const isVip = useProgressStore((state) => state.entitlements.vip);
   const extraTubes = useProgressStore((state) => state.extraTubes);
@@ -322,12 +321,12 @@ export default function GameScreen() {
     () =>
       resolveExtraTubeCost({
         tubesAdded,
-        adTubeUsed: adTubeUsed || tubeAdUnavailable,
+        adTubeUsed,
         inventory: extraTubes,
         coins,
         isVip,
       }),
-    [tubesAdded, adTubeUsed, tubeAdUnavailable, extraTubes, coins, isVip],
+    [tubesAdded, adTubeUsed, extraTubes, coins, isVip],
   );
   const tutorialDone = useProgressStore((state) => state.tutorialDone);
 
@@ -351,8 +350,6 @@ export default function GameScreen() {
       mounted.current = false;
       // Leaving a replay discards it and brings the player's real slots back.
       if (routeMode === 'replay') game().exitReplay();
-      // The +Tube's switch to coins after a failed ad lasts only while the player stays here.
-      game().clearTubeAdUnavailable();
     };
   }, [routeMode, today, replayLevel, gatedAtMount]);
 
@@ -403,21 +400,15 @@ export default function GameScreen() {
     }
   }, []);
 
-  /**
-   * Pays for `powerUp` with a rewarded ad; an earned unit that no longer applies is banked. When
-   * the +Tube ad cannot be shown, a single toast says so and the +Tube controls switch to coins
-   * (the flow marks it; the level's ad tube stays unused).
-   */
+  /** Pays for `powerUp` with a rewarded ad; an earned unit that no longer applies is banked. */
   const runAd = useCallback(
-    (powerUp: PowerUp, move: Move | null, board: Board | null) => {
+    (powerUp: AdPowerUp, move: Move | null, board: Board | null) => {
       void withAd(() => buyPowerUpWithAd(powerUp, move, board)).then((outcome) => {
         if (outcome.kind === 'applied') {
           setModal(null);
           play('tap');
         } else if (outcome.kind === 'granted') {
           setModal({ kind: 'reward', reward: outcome.reward });
-        } else if (outcome.kind === 'adUnavailable' && powerUp === 'extraTube') {
-          showToast('game.tubeAdUnavailable');
         }
       });
     },
@@ -435,20 +426,18 @@ export default function GameScreen() {
           board,
           adOffered: outcome.kind === 'needsPayment',
         });
-      } else if (outcome.kind === 'needsAd') {
-        runAd(outcome.powerUp, move, board);
       } else if (outcome.kind === 'applied') {
         play('tap');
       }
     },
-    [runAd],
+    [],
   );
 
   const onUndo = useCallback(() => handleResult(activatePowerUp('undo')), [handleResult]);
 
   /**
-   * +Tube: an inventory +Tube or coins are spent only after a confirmation; the level's ad tube
-   * plays the ad straight away; no coins and no ad left opens the Shop prompt.
+   * +Tube: an inventory +Tube or coins are spent only after a confirmation; VIP's free tube is
+   * added straight away; not enough coins opens the Shop prompt (the +Tube has no ad).
    */
   const onAddTube = useCallback(() => {
     if (!canUse('extraTube')) return;
@@ -500,7 +489,7 @@ export default function GameScreen() {
   const closeModal = useCallback(() => setModal(null), []);
 
   const onWatchAd = useCallback(() => {
-    if (modal === null || modal.kind !== 'notEnough') return;
+    if (modal === null || modal.kind !== 'notEnough' || modal.powerUp === 'extraTube') return;
     runAd(modal.powerUp, modal.move, modal.board);
   }, [modal, runAd]);
 

@@ -3,7 +3,7 @@ import { act, renderHook } from '@testing-library/react-native';
 import { getLevel } from '@/game/generator';
 import { canPour } from '@/game/rules';
 import type { HintResult } from '@/game/solver';
-import type { Board, Move, Tube } from '@/game/types';
+import type { Board, Tube } from '@/game/types';
 import { findHintChunked, findHintResultChunked, useHintSearch } from '@/render/useHint';
 
 const tube = (...colors: number[]): Tube => colors.map((color) => ({ color, hidden: false }));

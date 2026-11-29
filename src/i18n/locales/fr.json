@@ -95,7 +95,6 @@
     "dailyTitle": "Défi · {{date}}",
     "dailyTitleA11y": "Défi du jour, {{date}}",
     "costTubeLimit": "limite atteinte pour ce niveau",
-    "tubeAdUnavailable": "Aucune pub disponible pour l'instant. Tu peux obtenir le tube avec des pièces.",
     "replayTitle": "Rejouer · Niveau {{n}}",
     "costVip": "gratuit avec VIP"
   },
@@ -150,8 +149,6 @@
     "tubeUse_one": "Utiliser +Tube ({{count}} restant)",
     "tubeUse_many": "Utiliser +Tube ({{count}} restants)",
     "tubeUse_other": "Utiliser +Tube ({{count}} restants)",
-    "tubeAd": "Voir une pub : +1 tube",
-    "tubeAdA11y": "Regarder une pub pour ajouter un tube vide",
     "tubeCoins_one": "+1 tube · {{count}} pièce",
     "tubeCoins_many": "+1 tube · {{count}} pièces",
     "tubeCoins_other": "+1 tube · {{count}} pièces",

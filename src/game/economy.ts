@@ -95,17 +95,16 @@ export type PowerUp = 'undo' | 'hint' | 'extraTube';
  * How a power-up would be paid for right now, in priority order:
  * - `free`: one of the level's free undos (undo only);
  * - `inventory`: one item from the player's inventory;
- * - `ad`: the level's one rewarded-ad +Tube (extra tube only, before coins);
+ * - `vipTube`: VIP's one free +Tube per level (extra tube only, before coins);
  * - `coins`: the coin price, which the player can afford;
  * - `adOrShop`: nothing else works; offer a rewarded ad or the Shop;
- * - `shop`: coins are short and no ad is left (extra tube only); offer the Shop;
+ * - `shop`: coins are short and the extra tube has no ad; offer the Shop only;
  * - `unavailable`: cannot be used at all (the level's extra-tube cap is reached).
  */
 export type CostDecision =
   | { readonly kind: 'free'; readonly freeLeft: number }
   | { readonly kind: 'inventory'; readonly item: InventoryItem; readonly owned: number }
-  | { readonly kind: 'ad' }
-  /** VIP: the level's one ad +Tube, granted without the ad (P12.8). */
+  /** VIP: one free +Tube per level, no ad (P12.8). */
   | { readonly kind: 'vipTube' }
   | { readonly kind: 'coins'; readonly cost: number }
   | { readonly kind: 'adOrShop'; readonly cost: number }
@@ -154,12 +153,12 @@ export const resolveHintCost = ({ inventory, coins }: HintCostInput): CostDecisi
 export interface ExtraTubeCostInput {
   /** Extra tubes already added on this level (across restarts and resumes). */
   readonly tubesAdded: number;
-  /** The level's one rewarded-ad +Tube was already earned. */
+  /** The level's one free VIP +Tube was already used. */
   readonly adTubeUsed: boolean;
   /** `progress.extraTubes`. */
   readonly inventory: number;
   readonly coins: number;
-  /** VIP gets the level's ad tube without the ad (P12.8). */
+  /** VIP gets one free tube per level (P12.8). */
   readonly isVip?: boolean;
 }
 
@@ -168,8 +167,9 @@ export const extraTubesLeft = (tubesAdded: number): number =>
   Math.max(0, ECONOMY.maxExtraTubesPerLevel - wholeCount(tubesAdded));
 
 /**
- * Up to `maxExtraTubesPerLevel` per level: inventory extra tubes first, then the level's one
- * rewarded ad, then `extraTubeCost` coins, then the Shop (no second ad).
+ * Up to `maxExtraTubesPerLevel` per level: inventory extra tubes first, then VIP's one free tube
+ * per level, then `extraTubeCost` coins, then the Shop. There is no rewarded-ad tube: a free
+ * tube on every level made levels too easy.
  */
 export const resolveExtraTubeCost = ({
   tubesAdded,
@@ -180,7 +180,7 @@ export const resolveExtraTubeCost = ({
 }: ExtraTubeCostInput): CostDecision => {
   if (extraTubesLeft(tubesAdded) <= 0) return { kind: 'unavailable' };
   if (inventory > 0) return { kind: 'inventory', item: 'extraTubes', owned: inventory };
-  if (!adTubeUsed) return isVip ? { kind: 'vipTube' } : { kind: 'ad' };
+  if (isVip && !adTubeUsed) return { kind: 'vipTube' };
   if (canAfford(coins, ECONOMY.extraTubeCost))
     return { kind: 'coins', cost: ECONOMY.extraTubeCost };
   return { kind: 'shop', cost: ECONOMY.extraTubeCost };

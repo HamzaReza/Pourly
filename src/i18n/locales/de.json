@@ -93,7 +93,6 @@
     "dailyTitle": "Täglich · {{date}}",
     "dailyTitleA11y": "Tagesrätsel, {{date}}",
     "costTubeLimit": "Limit für dieses Level erreicht",
-    "tubeAdUnavailable": "Gerade ist keine Werbung verfügbar. Du kannst das Glas stattdessen mit Münzen holen.",
     "replayTitle": "Wiederholen · Level {{n}}",
     "costVip": "gratis mit VIP"
   },
@@ -143,8 +142,6 @@
     "undo": "Zurück",
     "tubeUse_one": "+Glas nutzen (noch {{count}})",
     "tubeUse_other": "+Glas nutzen (noch {{count}})",
-    "tubeAd": "Werbung ansehen: +1 Glas",
-    "tubeAdA11y": "Werbevideo ansehen, um ein leeres Glas hinzuzufügen",
     "tubeCoins_one": "+1 Glas · {{count}} Münze",
     "tubeCoins_other": "+1 Glas · {{count}} Münzen",
     "tubeLimit": "Glas-Limit für dieses Level erreicht",

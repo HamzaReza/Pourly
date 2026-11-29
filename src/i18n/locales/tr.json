@@ -93,7 +93,6 @@
     "dailyTitle": "Günlük · {{date}}",
     "dailyTitleA11y": "Günlük görev, {{date}}",
     "costTubeLimit": "bu seviyede sınıra ulaşıldı",
-    "tubeAdUnavailable": "Şu anda reklam yok. Tüpü jetonla alabilirsin.",
     "replayTitle": "Tekrar · {{n}}. bölüm",
     "costVip": "VIP ile ücretsiz"
   },
@@ -143,8 +142,6 @@
     "undo": "Geri al",
     "tubeUse_one": "+Tüp kullan ({{count}} kaldı)",
     "tubeUse_other": "+Tüp kullan ({{count}} kaldı)",
-    "tubeAd": "Reklam izle: +1 tüp",
-    "tubeAdA11y": "Boş bir tüp eklemek için reklam izle",
     "tubeCoins_one": "+1 tüp · {{count}} jeton",
     "tubeCoins_other": "+1 tüp · {{count}} jeton",
     "tubeLimit": "Bu seviyede tüp sınırına ulaşıldı",

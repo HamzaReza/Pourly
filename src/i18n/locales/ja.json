@@ -91,7 +91,6 @@
     "dailyTitle": "デイリー · {{date}}",
     "dailyTitleA11y": "デイリーチャレンジ、{{date}}",
     "costTubeLimit": "このレベルの上限に達しました",
-    "tubeAdUnavailable": "今は広告を表示できません。代わりにコインでチューブを入手できます。",
     "replayTitle": "リプレイ · レベル{{n}}",
     "costVip": "VIPなら無料"
   },
@@ -136,8 +135,6 @@
     "messageNoSkip": "1手戻す、チューブを追加、またはやり直しましょう。",
     "undo": "戻す",
     "tubeUse_other": "+チューブを使う(残り{{count}})",
-    "tubeAd": "広告を見る:+1チューブ",
-    "tubeAdA11y": "広告を見て空のチューブを追加",
     "tubeCoins_other": "+1チューブ・{{count}}コイン",
     "tubeLimit": "このレベルのチューブ上限に達しました",
     "restart": "やり直す",

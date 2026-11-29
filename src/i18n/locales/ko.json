@@ -91,7 +91,6 @@
     "dailyTitle": "일일 · {{date}}",
     "dailyTitleA11y": "일일 챌린지, {{date}}",
     "costTubeLimit": "이 레벨의 한도에 도달함",
-    "tubeAdUnavailable": "지금은 볼 수 있는 광고가 없어요. 대신 코인으로 튜브를 받을 수 있어요.",
     "replayTitle": "다시 하기 · 레벨 {{n}}",
     "costVip": "VIP는 무료"
   },
@@ -136,8 +135,6 @@
     "messageNoSkip": "한 수 되돌리기, 튜브 추가 또는 재시작하세요.",
     "undo": "되돌리기",
     "tubeUse_other": "+튜브 사용 ({{count}}개 남음)",
-    "tubeAd": "광고 보기: +1 튜브",
-    "tubeAdA11y": "광고를 보고 빈 튜브 추가하기",
     "tubeCoins_other": "+1 튜브 · {{count}}코인",
     "tubeLimit": "이 레벨의 튜브 한도에 도달했어요",
     "restart": "재시작",

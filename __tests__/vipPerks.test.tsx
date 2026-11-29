@@ -68,9 +68,12 @@ beforeEach(() => {
 describe('VIP free +Tube (no ad)', () => {
   const base = { tubesAdded: 0, adTubeUsed: false, inventory: 0, coins: 500 };
 
-  it('the level ad tube becomes a VIP tube; stock still comes first and the order is unchanged', () => {
+  it('a VIP gets one free tube per level after stock and before coins; a non-VIP pays coins', () => {
     expect(resolveExtraTubeCost({ ...base, isVip: true })).toEqual({ kind: 'vipTube' });
-    expect(resolveExtraTubeCost({ ...base, isVip: false })).toEqual({ kind: 'ad' });
+    expect(resolveExtraTubeCost({ ...base, isVip: false })).toEqual({
+      kind: 'coins',
+      cost: ECONOMY.extraTubeCost,
+    });
     expect(resolveExtraTubeCost({ ...base, inventory: 2, isVip: true }).kind).toBe('inventory');
     expect(resolveExtraTubeCost({ ...base, adTubeUsed: true, isVip: true })).toEqual({
       kind: 'coins',
@@ -79,7 +82,7 @@ describe('VIP free +Tube (no ad)', () => {
     expect(resolveExtraTubeCost({ ...base, tubesAdded: 2, isVip: true }).kind).toBe('unavailable');
   });
 
-  it('a VIP gets the tube at once, without an ad, counted as the level ad tube', () => {
+  it('a VIP gets the tube at once, without an ad, and spends the level free tube', () => {
     setVip(true);
     useGameStore.getState().loadLevel(levelOf(5, almostWon()), 'level', NOW);
     expect(costOf('extraTube')).toEqual({ kind: 'vipTube' });
@@ -92,23 +95,27 @@ describe('VIP free +Tube (no ad)', () => {
     expect(costOf('extraTube')).toEqual({ kind: 'coins', cost: ECONOMY.extraTubeCost });
   });
 
-  it('a non-VIP still needs the ad', () => {
+  it('a non-VIP pays coins, never an ad', () => {
     setVip(false);
     useGameStore.getState().loadLevel(levelOf(5, almostWon()), 'level', NOW);
-    expect(activatePowerUp('extraTube', null, NOW)).toEqual({
-      kind: 'needsAd',
-      powerUp: 'extraTube',
+    expect(costOf('extraTube')).toEqual({ kind: 'coins', cost: ECONOMY.extraTubeCost });
+    expect(activatePowerUp('extraTube', null, NOW)).toEqual({ kind: 'applied', source: 'coins' });
+    expect(showRewarded).not.toHaveBeenCalled();
+    expect(useGameStore.getState().session).toMatchObject({
+      extraTubesAdded: 1,
+      adTubeUsed: false,
     });
-    expect(useGameStore.getState().session?.extraTubesAdded).toBe(0);
+    expect(useProgressStore.getState().coins).toBe(500 - ECONOMY.extraTubeCost);
   });
 
-  it('VIP expiring mid-level falls back to the ad', () => {
+  it('VIP expiring mid-level falls back to coins', () => {
     setVip(true);
     useGameStore.getState().loadLevel(levelOf(5, almostWon()), 'level', NOW);
     expect(costOf('extraTube').kind).toBe('vipTube');
     useProgressStore.setState({ entitlements: { noAds: false, vip: false } });
-    expect(costOf('extraTube').kind).toBe('ad');
-    expect(activatePowerUp('extraTube', null, NOW).kind).toBe('needsAd');
+    expect(costOf('extraTube')).toEqual({ kind: 'coins', cost: ECONOMY.extraTubeCost });
+    expect(activatePowerUp('extraTube', null, NOW)).toEqual({ kind: 'applied', source: 'coins' });
+    expect(showRewarded).not.toHaveBeenCalled();
   });
 
   it('the action bar describes the +Tube as free with VIP', async () => {

@@ -27,15 +27,14 @@ export interface StuckOverlayProps {
 interface TubeButtonProps {
   ui: ThemeUi;
   decision: CostDecision;
-  busy: boolean;
   onPress: () => void;
 }
 
 /**
- * The +1 Tube action. Its label says how it will be paid: inventory, the level's ad, or coins.
+ * The +1 Tube action. Its label says how it will be paid: inventory, VIP's free tube, or coins.
  * Once the level's cap is reached it stays visible but disabled, with the reason as its label.
  */
-const TubeButton = ({ ui, decision, busy, onPress }: TubeButtonProps) => {
+const TubeButton = ({ ui, decision, onPress }: TubeButtonProps) => {
   const { t } = useTranslation();
   switch (decision.kind) {
     case 'inventory':
@@ -44,20 +43,6 @@ const TubeButton = ({ ui, decision, busy, onPress }: TubeButtonProps) => {
           variant="primary"
           label={t('stuck.tubeUse', { count: decision.owned })}
           onPress={onPress}
-          ui={ui}
-          testID="stuck-add-tube"
-        />
-      );
-    case 'ad':
-    case 'adOrShop':
-      return (
-        <Button
-          variant="primary"
-          label={t('stuck.tubeAd')}
-          accessibilityLabel={t('stuck.tubeAdA11y')}
-          onPress={onPress}
-          disabled={busy}
-          icon="play"
           ui={ui}
           testID="stuck-add-tube"
         />
@@ -75,6 +60,8 @@ const TubeButton = ({ ui, decision, busy, onPress }: TubeButtonProps) => {
       );
     case 'coins':
     case 'shop':
+    // Not produced for the +Tube (it has no ad); priced like `shop` if it ever were.
+    case 'adOrShop':
       return (
         <Button
           variant="primary"
@@ -122,9 +109,7 @@ const StuckOverlayComponent = ({
       icon="hourglass-outline"
       testID="stuck-overlay"
     >
-      {tubeAvailable ? (
-        <TubeButton ui={ui} decision={tubeCost} busy={busy} onPress={onAddTube} />
-      ) : null}
+      {tubeAvailable ? <TubeButton ui={ui} decision={tubeCost} onPress={onAddTube} /> : null}
       <View style={styles.row}>
         {canUndo ? (
           <Button
@@ -144,9 +129,7 @@ const StuckOverlayComponent = ({
           style={styles.rowItem}
         />
       </View>
-      {tubeAvailable ? null : (
-        <TubeButton ui={ui} decision={tubeCost} busy={busy} onPress={onAddTube} />
-      )}
+      {tubeAvailable ? null : <TubeButton ui={ui} decision={tubeCost} onPress={onAddTube} />}
       {onSkip !== undefined ? (
         <Button
           size="md"

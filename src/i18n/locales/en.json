@@ -93,7 +93,6 @@
     "dailyTitle": "Daily · {{date}}",
     "dailyTitleA11y": "Daily challenge, {{date}}",
     "costTubeLimit": "limit reached for this level",
-    "tubeAdUnavailable": "No ad available right now. You can get the tube with coins instead.",
     "replayTitle": "Replay · Level {{n}}",
     "costVip": "free with VIP"
   },
@@ -143,8 +142,6 @@
     "undo": "Undo",
     "tubeUse_one": "Use +Tube ({{count}} left)",
     "tubeUse_other": "Use +Tube ({{count}} left)",
-    "tubeAd": "Watch ad: +1 Tube",
-    "tubeAdA11y": "Watch an ad to add an empty tube",
     "tubeCoins_one": "+1 Tube · {{count}} coin",
     "tubeCoins_other": "+1 Tube · {{count}} coins",
     "tubeLimit": "Tube limit reached for this level",

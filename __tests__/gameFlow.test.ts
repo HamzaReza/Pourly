@@ -164,13 +164,17 @@ describe('power-ups', () => {
     expect(activatePowerUp('hint', move).kind).toBe('needsPayment');
   });
 
-  it('extra tube: inventory first, then the level ad; a restart keeps the tube', () => {
+  it('extra tube: inventory first, then coins (no ad); a restart keeps the tube', () => {
     setProgress({ extraTubes: 1, coins: 0 });
     load(4);
     const tubes = session().history.current.tubes.length;
     expect(costOf('extraTube').kind).toBe('inventory');
     expect(activatePowerUp('extraTube')).toEqual({ kind: 'applied', source: 'inventory' });
-    expect(activatePowerUp('extraTube')).toEqual({ kind: 'needsAd', powerUp: 'extraTube' });
+    expect(activatePowerUp('extraTube')).toEqual({
+      kind: 'needsShop',
+      powerUp: 'extraTube',
+      cost: ECONOMY.extraTubeCost,
+    });
     expect(restartNeedsConfirm()).toBe(false);
     expect(restartLevel(NOW)).toBe(true);
     expect(track).toHaveBeenCalledWith('level_restart', { level: 4, restarts: 1 });
@@ -182,8 +186,10 @@ describe('power-ups', () => {
     load(4);
     const board = session().history.current;
     adResult('dismissed');
-    await expect(buyPowerUpWithAd('extraTube', null, null)).resolves.toEqual({ kind: 'none' });
-    expect(session().extraTubesAdded).toBe(0);
+    await expect(buyPowerUpWithAd('hint', { from: 0, to: 2 }, board)).resolves.toEqual({
+      kind: 'none',
+    });
+    expect(useGameStore.getState().hint).toBeNull();
     adResult('earned');
     await expect(buyPowerUpWithAd('hint', { from: 0, to: 2 }, board)).resolves.toEqual({
       kind: 'applied',

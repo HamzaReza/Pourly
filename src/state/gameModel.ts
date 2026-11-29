@@ -83,7 +83,10 @@ export interface GameSession {
    * attempt: kept across restarts and resumes, reset only when another level starts.
    */
   readonly extraTubesAdded: number;
-  /** The level's one rewarded-ad +Tube was earned (used or banked). Per level, like the count. */
+  /**
+   * VIP's one free +Tube was used on this level. Per level, like the count. The name is kept from
+   * the retired rewarded-ad +Tube so saved sessions need no migration.
+   */
   readonly adTubeUsed: boolean;
   readonly restartsThisLevel: number;
   /** Inventory, coins or an ad were spent this attempt (restart then asks for confirmation). */
@@ -211,24 +214,20 @@ export const reduceRestart = (session: GameSession, now: number): GameSession | 
 
 /**
  * Adds an extra empty tube to the current board and to every earlier snapshot, so an undo never
- * removes it. At most `maxExtraTubesPerLevel` per level; `viaAd` also spends the level's ad tube.
+ * removes it. At most `maxExtraTubesPerLevel` per level; `freeTube` also spends VIP's free tube.
  * Not a paid resource for the restart confirmation: a restart keeps the tube.
  */
-export const reduceAddTube = (session: GameSession, viaAd = false): GameSession | null => {
+export const reduceAddTube = (session: GameSession, freeTube = false): GameSession | null => {
   if (!isActive(session.status) || extraTubesLeft(session.extraTubesAdded) <= 0) return null;
   const current = addEmptyTube(session.history.current);
   return {
     ...session,
     history: { current, past: session.history.past.map(addEmptyTube) },
     extraTubesAdded: session.extraTubesAdded + 1,
-    adTubeUsed: session.adTubeUsed || viaAd,
+    adTubeUsed: session.adTubeUsed || freeTube,
     status: boardStatus(current),
   };
 };
-
-/** Spends the level's ad tube without adding one (the earned unit went to the inventory). */
-export const reduceMarkAdTubeUsed = (session: GameSession): GameSession | null =>
-  session.adTubeUsed ? null : { ...session, adTubeUsed: true };
 
 /** A hint was shown (always a paid resource). It counts as a pour for stars. */
 export const reduceHintUsed = (session: GameSession): GameSession => ({
@@ -290,7 +289,10 @@ export const isResumable = (
 // Resume snapshot
 // ---------------------------------------------------------------------------------------------
 
-/** Version 2 replaced the per-attempt `extraTubeUsed` flag with the per-level tube count and ad flag. */
+/**
+ * Version 2 replaced the per-attempt `extraTubeUsed` flag with the per-level tube count and the
+ * `adTubeUsed` flag (now: VIP's free tube was used).
+ */
 export const SNAPSHOT_VERSION = 2;
 
 /** Largest capacity, board, extra tubes and history the decoder accepts (guards against corrupt data). */

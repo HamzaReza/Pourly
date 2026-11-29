@@ -101,7 +101,6 @@
     "dailyTitle": "اليومي · {{date}}",
     "dailyTitleA11y": "التحدي اليومي، {{date}}",
     "costTubeLimit": "تم بلوغ الحد في هذا المستوى",
-    "tubeAdUnavailable": "لا يتوفر إعلان الآن. يمكنك الحصول على الأنبوب بالعملات بدلًا من ذلك.",
     "replayTitle": "إعادة · المستوى {{n}}",
     "costVip": "مجاني مع VIP"
   },
@@ -171,8 +170,6 @@
     "tubeUse_few": "استخدم +أنبوب (المتبقي: {{count}})",
     "tubeUse_many": "استخدم +أنبوب (المتبقي: {{count}})",
     "tubeUse_other": "استخدم +أنبوب (المتبقي: {{count}})",
-    "tubeAd": "شاهد إعلانًا: +1 أنبوب",
-    "tubeAdA11y": "شاهد إعلانًا لإضافة أنبوب فارغ",
     "tubeCoins_zero": "+1 أنبوب · {{count}} عملة",
     "tubeCoins_one": "+1 أنبوب · عملة واحدة",
     "tubeCoins_two": "+1 أنبوب · عملتان",

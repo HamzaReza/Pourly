@@ -91,7 +91,6 @@
     "dailyTitle": "Harian · {{date}}",
     "dailyTitleA11y": "Tantangan harian, {{date}}",
     "costTubeLimit": "batas tercapai di level ini",
-    "tubeAdUnavailable": "Saat ini tidak ada iklan. Kamu bisa mendapatkan tabung dengan koin.",
     "replayTitle": "Main lagi · Level {{n}}",
     "costVip": "gratis dengan VIP"
   },
@@ -136,8 +135,6 @@
     "messageNoSkip": "Mundur satu langkah, tambah tabung, atau ulangi.",
     "undo": "Mundur",
     "tubeUse_other": "Pakai +Tabung (sisa {{count}})",
-    "tubeAd": "Tonton iklan: +1 tabung",
-    "tubeAdA11y": "Tonton iklan untuk menambah tabung kosong",
     "tubeCoins_other": "+1 tabung · {{count}} koin",
     "tubeLimit": "Batas tabung di level ini tercapai",
     "restart": "Ulangi",

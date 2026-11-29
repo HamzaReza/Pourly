@@ -95,7 +95,6 @@
     "dailyTitle": "Diário · {{date}}",
     "dailyTitleA11y": "Desafio diário, {{date}}",
     "costTubeLimit": "limite atingido neste nível",
-    "tubeAdUnavailable": "Nenhum anúncio disponível agora. Você pode pegar o tubo com moedas.",
     "replayTitle": "Rejogar · Nível {{n}}",
     "costVip": "grátis com VIP"
   },
@@ -150,8 +149,6 @@
     "tubeUse_one": "Usar +Tubo (resta {{count}})",
     "tubeUse_many": "Usar +Tubo (restam {{count}})",
     "tubeUse_other": "Usar +Tubo (restam {{count}})",
-    "tubeAd": "Ver anúncio: +1 tubo",
-    "tubeAdA11y": "Assista a um anúncio para adicionar um tubo vazio",
     "tubeCoins_one": "+1 tubo · {{count}} moeda",
     "tubeCoins_many": "+1 tubo · {{count}} moedas",
     "tubeCoins_other": "+1 tubo · {{count}} moedas",
