@@ -52,7 +52,7 @@
 - **Development build required** (`expo-dev-client`). Expo Go only for quick UI checks.
 
 **Dependencies:**
-- Runtime: `expo-router`, `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`, `react-native-safe-area-context`, `react-native-screens`, `@shopify/react-native-skia`, `expo-haptics`, `expo-audio`, `expo-notifications`, `expo-localization`, `expo-dev-client`, `expo-build-properties`, `expo-splash-screen`, `expo-status-bar`, `expo-system-ui`, `expo-store-review`, `expo-linking`, `expo-constants`, `expo-application`, `@expo/vector-icons`, `@react-native-async-storage/async-storage`, `zustand`, `i18next`, `react-i18next`, `react-native-purchases`, `react-native-google-mobile-ads`. Plus section 26 packages (see DECISIONS.md: `firebase` JS SDK + `@react-native-google-signin/google-signin`).
+- Runtime: `expo-router`, `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`, `react-native-safe-area-context`, `react-native-screens`, `@shopify/react-native-skia`, `expo-haptics`, `react-native-audio-api` (replaced `expo-audio`, DECISIONS P12.14), `expo-notifications`, `expo-localization`, `expo-dev-client`, `expo-build-properties`, `expo-splash-screen`, `expo-status-bar`, `expo-system-ui`, `expo-store-review`, `expo-linking`, `expo-constants`, `expo-application`, `@expo/vector-icons`, `@react-native-async-storage/async-storage`, `zustand`, `i18next`, `react-i18next`, `react-native-purchases`, `react-native-google-mobile-ads`. Plus section 26 packages (see DECISIONS.md: `firebase` JS SDK + `@react-native-google-signin/google-signin`).
 - Dev: `typescript`, `jest`, `jest-expo`, `@testing-library/react-native`, `eslint`, `eslint-config-expo`, `prettier`, `tsx`, `sharp`, `@types/jest`.
 
 ---
@@ -111,7 +111,7 @@ app.config.ts eas.json tsconfig.json jest.config.js eslint.config.js .env.exampl
 - **Stuck:** no legal pour exists other than pointless moves (moving a uniform tube onto an empty tube). When stuck, show the "No moves" overlay (offers Undo, +Tube, Restart, Skip via ad).
 - **Undo:** reverts the last pour (including hidden-segment reveal state). 3 free undos per level, then costs coins or a rewarded ad.
 - **Hint:** computes the next move with the solver and highlights source and destination with a pulsing glow. Consumes 1 hint from inventory.
-- **+Tube:** adds one extra empty tube, once per level (coins or rewarded ad).
+- **+Tube:** adds one extra empty tube, at most 2 per level: owned tubes first, then VIP's free tube, then coins. No rewarded-ad tube.
 - **Restart:** resets the level instantly, no confirmation unless the player has used a paid resource this attempt.
 - **Hard levels:** every 10th level has `emptyTubes = 1`, a crown badge, 2× coin reward, and mandatory-solvable validation.
 
@@ -216,7 +216,7 @@ All screens use theme tokens and dark/light status bar per theme. All text throu
 1. **Home:** animated title; large Play button ("Level N"); small Skia hero animation of three tubes pouring in a loop; Daily Challenge card (flame + streak; "Play" or "Done ✓"); Daily Gift button (pulses when claimable); Starter Pack banner with persisted 72-hour countdown (after level 8 if not purchased and not expired); bottom row: Shop, Themes, Settings; coin badge top right (→ Shop). Resume banner if a level is in progress. Sign-in card (section 26.2).
 2. **Game:** top bar (pause, "Level N" with crown for hard levels, coin badge), board, bottom action bar: Undo (count badge), Hint (count badge), Restart, +Tube (ad icon when it would use a rewarded ad). Overlays (components, not routes): Pause, Win, Stuck, Reward, Notification soft-prompt, Not-enough-coins (offers ad or Shop).
 3. **Daily:** month calendar with completed days, current streak, longest streak, today's Play button, Day-7 chest progress.
-4. **Shop:** coin packs (3), Remove Ads, Starter Pack, VIP (weekly/monthly) with benefits list, "Free coins ▶" rewarded ad (cooldown 5 min, max 5/day), Restore Purchases, Manage Subscription link, Terms and Privacy links. Prices from the store (`priceString`).
+4. **Shop:** coin packs (3), Remove Ads, Starter Pack, VIP (weekly/monthly) with benefits list, "Free coins ▶" rewarded ad (cooldown 5 min, max 5/day), Power-ups (bundles of 3 hints / 3 +Tubes / 3 undos bought with coins, P12.13), Restore Purchases, Manage Subscription link, Terms and Privacy links. Prices from the store (`priceString`).
 5. **Themes:** preview cards; owned/locked; unlock with coins; VIP-exclusive theme; applying updates the board instantly.
 6. **Settings:** Sound; Haptics; Notifications (daily, streak); Language (System + 13); Color-blind symbols; Reduced motion (System/On/Off); Performance mode (Auto/High/Low); Account (section 26.2); Restore Purchases; Manage Subscription; Ad privacy options (only when UMP says required); Privacy Policy and Terms; Contact support (mailto); Reset progress (double confirm); version/build.
 
@@ -265,7 +265,7 @@ export const ECONOMY = {
 
 - Abstraction in `ads.ts`, mock in `ads.mock.ts` (full-screen "TEST AD (mock)" overlay, 3-second countdown, reward callback). Real ads use `TestIds` when `__DEV__`, production unit IDs from env otherwise. If production IDs are missing in a release build, disable ads and log a warning.
 - **Formats:** Rewarded and Interstitial only. No banners.
-- **Rewarded placements:** `HINT`, `UNDO`, `EXTRA_TUBE`, `DOUBLE_COINS`, `DAILY_GIFT_X2`, `FREE_COINS`, `SKIP_LEVEL`. Grant ONLY on earned-reward event. `SKIP_LEVEL` appears when stuck, after 3 restarts of the same level, or after 2 minutes on one level; counts as completed with 1 star and no coins.
+- **Rewarded placements:** `HINT`, `UNDO`, `DOUBLE_COINS`, `DAILY_GIFT_X2`, `FREE_COINS`, `SKIP_LEVEL`. Grant ONLY on earned-reward event. `SKIP_LEVEL` appears when stuck, after 3 restarts of the same level, or after 2 minutes on one level; counts as completed with 1 star and no coins.
 - **Interstitial rules (`adScheduler.ts`, pure, injected clock):** only on Next; never before level 6; every 3rd completed level; ≥ 120 s since last interstitial; ≥ 60 s since last rewarded; never in first 5 minutes of the very first session; never for VIP or `no_ads`; never in the stuck flow.
 - **Preloading:** one rewarded + one interstitial; reload after each show; exponential backoff on failure (cap 60 s). If none ready, localized "Ad not ready, try again soon" toast; never block.
 - **Audio:** pause game sounds while an ad shows.
@@ -291,7 +291,7 @@ export const ECONOMY = {
 
 ## 15. AUDIO AND HAPTICS
 
-- **Audio (`expo-audio`):** preload a pool (2 per effect). Sounds: `select`, `pour`, `drop`, `complete`, `win`, `error`, `tap`, `coin`. Mix with other apps, respect silent mode. No music. Dispose on unmount and background.
+- **Audio (`react-native-audio-api`, DECISIONS P12.14):** one `AudioContext` for the session; each effect decoded once into a buffer, every play is a new buffer source on the shared output. Sounds: `select`, `pour`, `drop`, `complete`, `win`, `error`, `tap`, `coin`. Mix with other apps (no audio focus), follow media volume, play on silent/vibrate (P12.5). No music. Suspend in the background and during full-screen ads; close on unmount.
 - **`scripts/generate-sounds.mjs`** (pure Node): 16-bit PCM mono 44.1 kHz WAVs — select (880 Hz blip 60 ms), pour (band-limited noise with rising bubbly pitch ~300 ms, fades), drop (440→330 Hz thud 120 ms), complete (C–E–G arpeggio ~250 ms), win (rising fanfare ~600 ms), error (low buzz 120 ms), tap (30 ms click), coin (high ping with decay). Each < 80 KB.
 - **Haptics (`expo-haptics`):** selection on select, light impact at pour start, success on tube complete and win, error on invalid move, medium on button presses (sparingly). Behind Settings toggle.
 
