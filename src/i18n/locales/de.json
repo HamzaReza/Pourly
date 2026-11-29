@@ -241,7 +241,8 @@
       "coins": "Münzen",
       "removeAds": "Werbefrei",
       "vip": "VIP",
-      "purchases": "Deine Käufe"
+      "purchases": "Deine Käufe",
+      "powerUps": "Power-ups"
     },
     "coinsAmount_one": "{{value}} Münze",
     "coinsAmount_other": "{{value}} Münzen",
@@ -271,6 +272,28 @@
       "capped": "Das war's für heute. Komm morgen wieder!",
       "granted_one": "+{{value}} Münze",
       "granted_other": "+{{value}} Münzen"
+    },
+    "powerUps": {
+      "titles": {
+        "hints_one": "{{value}} Tipp",
+        "hints_other": "{{value}} Tipps",
+        "extraTubes_one": "{{value}} +Glas",
+        "extraTubes_other": "{{value}} +Gläser",
+        "undos_one": "{{value}} Rückgängig",
+        "undos_other": "{{value}} Rückgängig"
+      },
+      "names": {
+        "hints_one": "{{value}} Tipp",
+        "hints_other": "{{value}} Tipps",
+        "extraTubes_one": "{{value}} +Glas",
+        "extraTubes_other": "{{value}} +Gläser",
+        "undos_one": "{{value}} Rückgängig",
+        "undos_other": "{{value}} Rückgängig"
+      },
+      "pack": "Ein Paket mit {{name}}",
+      "owned": "Du hast {{value}}",
+      "confirmTitle": "{{name}} für {{price}} kaufen?",
+      "confirm": "Kaufen"
     },
     "removeAds": {
       "description": "Keine Werbung mehr zwischen den Levels. Belohnungsvideos bleiben freiwillig für Boni."

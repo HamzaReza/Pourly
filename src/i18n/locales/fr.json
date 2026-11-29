@@ -258,7 +258,8 @@
       "coins": "Pièces",
       "removeAds": "Sans pub",
       "vip": "VIP",
-      "purchases": "Tes achats"
+      "purchases": "Tes achats",
+      "powerUps": "Bonus"
     },
     "coinsAmount_one": "{{value}} pièce",
     "coinsAmount_many": "{{value}} de pièces",
@@ -293,6 +294,34 @@
       "granted_one": "+{{value}} pièce",
       "granted_many": "+{{value}} de pièces",
       "granted_other": "+{{value}} pièces"
+    },
+    "powerUps": {
+      "titles": {
+        "hints_one": "{{value}} indice",
+        "hints_many": "{{value}} d'indices",
+        "hints_other": "{{value}} indices",
+        "extraTubes_one": "{{value}} +Tube",
+        "extraTubes_many": "{{value}} de +Tubes",
+        "extraTubes_other": "{{value}} +Tubes",
+        "undos_one": "{{value}} annulation",
+        "undos_many": "{{value}} d'annulations",
+        "undos_other": "{{value}} annulations"
+      },
+      "names": {
+        "hints_one": "{{value}} indice",
+        "hints_many": "{{value}} d'indices",
+        "hints_other": "{{value}} indices",
+        "extraTubes_one": "{{value}} +Tube",
+        "extraTubes_many": "{{value}} de +Tubes",
+        "extraTubes_other": "{{value}} +Tubes",
+        "undos_one": "{{value}} annulation",
+        "undos_many": "{{value}} d'annulations",
+        "undos_other": "{{value}} annulations"
+      },
+      "pack": "Un lot de {{name}}",
+      "owned": "Tu en as {{value}}",
+      "confirmTitle": "Acheter {{name}} pour {{price}} ?",
+      "confirm": "Acheter"
     },
     "removeAds": {
       "description": "Plus de pubs entre les niveaux. Les pubs avec récompense restent facultatives pour les bonus."

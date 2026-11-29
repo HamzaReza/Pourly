@@ -9,7 +9,7 @@ import { logger } from '@/utils/logger';
 export type GameModeParam = 'level' | 'daily' | 'replay';
 
 /** How a power-up was paid for. */
-/** `vip`: the VIP's free ad +Tube (P12.8). */
+/** `vip`: the VIP's free +Tube (P12.8). `ad`: a rewarded ad (undo and hint only). */
 export type PaymentSource = 'free' | 'inventory' | 'coins' | 'ad' | 'vip';
 
 /** Why a sign-in did not complete (`sign_in_failed`). */
@@ -61,6 +61,8 @@ export interface AnalyticsEvents {
   daily_completed: { date: string; stars: number; moves: number };
   streak_extended: { streak: number };
   theme_unlocked: { themeId: string; via: string };
+  /** A Shop power-up bundle bought with coins (P12.13). */
+  power_up_bundle_bought: { item: string; count: number; coins: number };
   setting_changed: { setting: string; value: string };
   tutorial_step: { level: number; step: number };
   sign_in_success: { method: 'google' };

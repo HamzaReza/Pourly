@@ -26,6 +26,7 @@ import {
   type ProgressState,
 } from './progressModel';
 import {
+  applyBuyItems,
   applyClaimFreeCoins,
   applyClaimGift,
   applyClaimVipBonus,
@@ -87,6 +88,8 @@ export interface ProgressActions {
   /** Returns false (and changes nothing) when the balance is too low. */
   spendCoins: (amount: number, now?: number) => boolean;
   grant: (bundle: RewardBundle, now?: number) => void;
+  /** Spends `coins` and adds `count` of `item` in one update; false (no change) when short. */
+  buyItems: (item: ConsumableItem, count: number, coins: number, now?: number) => boolean;
   /** Uses one inventory item; returns false when none is left. */
   consume: (item: ConsumableItem, now?: number) => boolean;
   markTutorialDone: (now?: number) => void;
@@ -194,6 +197,7 @@ const pickProgress = (state: ProgressStore): ProgressState => {
     skipLevel: _skipLevel,
     spendCoins: _spendCoins,
     grant: _grant,
+    buyItems: _buyItems,
     consume: _consume,
     markTutorialDone: _markTutorialDone,
     recordRewardedAd: _recordRewardedAd,
@@ -251,6 +255,12 @@ export const useProgressStore = create<ProgressStore>()(
       },
       grant: (bundle, now = Date.now()) =>
         set((state) => applyGrant(pickProgress(state), bundle, now)),
+      buyItems: (item, count, coins, now = Date.now()) => {
+        const next = applyBuyItems(pickProgress(get()), item, count, coins, now);
+        if (next === null) return false;
+        set(next);
+        return true;
+      },
       consume: (item, now = Date.now()) => {
         const next = applyConsume(pickProgress(get()), item, now);
         if (next === null) return false;

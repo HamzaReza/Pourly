@@ -241,7 +241,8 @@
       "coins": "Coins",
       "removeAds": "No ads",
       "vip": "VIP",
-      "purchases": "Your purchases"
+      "purchases": "Your purchases",
+      "powerUps": "Power-ups"
     },
     "coinsAmount_one": "{{value}} coin",
     "coinsAmount_other": "{{value}} coins",
@@ -271,6 +272,28 @@
       "capped": "That's all for today. Come back tomorrow!",
       "granted_one": "+{{value}} coin",
       "granted_other": "+{{value}} coins"
+    },
+    "powerUps": {
+      "titles": {
+        "hints_one": "{{value}} Hint",
+        "hints_other": "{{value}} Hints",
+        "extraTubes_one": "{{value}} +Tube",
+        "extraTubes_other": "{{value}} +Tubes",
+        "undos_one": "{{value}} Undo",
+        "undos_other": "{{value}} Undos"
+      },
+      "names": {
+        "hints_one": "{{value}} hint",
+        "hints_other": "{{value}} hints",
+        "extraTubes_one": "{{value}} +Tube",
+        "extraTubes_other": "{{value}} +Tubes",
+        "undos_one": "{{value}} undo",
+        "undos_other": "{{value}} undos"
+      },
+      "pack": "A pack of {{name}}",
+      "owned": "You have {{value}}",
+      "confirmTitle": "Buy {{name}} for {{price}}?",
+      "confirm": "Buy"
     },
     "removeAds": {
       "description": "No more ads between levels. Rewarded ads stay optional for bonuses."

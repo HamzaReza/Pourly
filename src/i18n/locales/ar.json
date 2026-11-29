@@ -309,7 +309,8 @@
       "coins": "العملات",
       "removeAds": "بلا إعلانات",
       "vip": "VIP",
-      "purchases": "مشترياتك"
+      "purchases": "مشترياتك",
+      "powerUps": "المعززات"
     },
     "coinsAmount_zero": "{{value}} عملة",
     "coinsAmount_one": "{{value}} عملة",
@@ -359,6 +360,52 @@
       "granted_few": "+{{value}} عملات",
       "granted_many": "+{{value}} عملة",
       "granted_other": "+{{value}} عملة"
+    },
+    "powerUps": {
+      "titles": {
+        "hints_zero": "{{value}} تلميح",
+        "hints_one": "{{value}} تلميح",
+        "hints_two": "{{value}} تلميحان",
+        "hints_few": "{{value}} تلميحات",
+        "hints_many": "{{value}} تلميحًا",
+        "hints_other": "{{value}} تلميح",
+        "extraTubes_zero": "{{value}} +أنبوب",
+        "extraTubes_one": "{{value}} +أنبوب",
+        "extraTubes_two": "{{value}} +أنبوبان",
+        "extraTubes_few": "{{value}} +أنابيب",
+        "extraTubes_many": "{{value}} +أنبوبًا",
+        "extraTubes_other": "{{value}} +أنبوب",
+        "undos_zero": "{{value}} تراجع",
+        "undos_one": "{{value}} تراجع",
+        "undos_two": "{{value}} تراجع",
+        "undos_few": "{{value}} تراجع",
+        "undos_many": "{{value}} تراجع",
+        "undos_other": "{{value}} تراجع"
+      },
+      "names": {
+        "hints_zero": "{{value}} تلميح",
+        "hints_one": "{{value}} تلميح",
+        "hints_two": "{{value}} تلميحان",
+        "hints_few": "{{value}} تلميحات",
+        "hints_many": "{{value}} تلميحًا",
+        "hints_other": "{{value}} تلميح",
+        "extraTubes_zero": "{{value}} +أنبوب",
+        "extraTubes_one": "{{value}} +أنبوب",
+        "extraTubes_two": "{{value}} +أنبوبان",
+        "extraTubes_few": "{{value}} +أنابيب",
+        "extraTubes_many": "{{value}} +أنبوبًا",
+        "extraTubes_other": "{{value}} +أنبوب",
+        "undos_zero": "{{value}} تراجع",
+        "undos_one": "{{value}} تراجع",
+        "undos_two": "{{value}} تراجع",
+        "undos_few": "{{value}} تراجع",
+        "undos_many": "{{value}} تراجع",
+        "undos_other": "{{value}} تراجع"
+      },
+      "pack": "حزمة {{name}}",
+      "owned": "لديك {{value}}",
+      "confirmTitle": "شراء {{name}} مقابل {{price}}؟",
+      "confirm": "شراء"
     },
     "removeAds": {
       "description": "لا مزيد من الإعلانات بين المستويات. تبقى الإعلانات بمكافأة اختيارية للحصول على المكافآت."

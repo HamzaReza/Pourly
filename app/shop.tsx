@@ -4,7 +4,7 @@ import { Linking, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { MANAGE_SUBSCRIPTIONS_URL, PRIVACY_URL, TERMS_URL } from '@/config/constants';
-import type { RewardBundle } from '@/config/economy';
+import { ECONOMY, type PowerUpBundleId, type RewardBundle } from '@/config/economy';
 import { COIN_PACK_IDS, PRODUCTS, PRODUCT_IDS, type ProductId } from '@/config/products';
 import { formatNumber } from '@/i18n/format';
 import {
@@ -14,15 +14,18 @@ import {
   restorePurchases,
 } from '@/services/fulfillment';
 import type { StoreProduct } from '@/services/iapTypes';
+import { buyPowerUpBundle } from '@/state/metaFlow';
 import { useProgressStore } from '@/state/progressStore';
 import { Button } from '@/ui/Button';
 import { CoinBadge } from '@/ui/CoinBadge';
+import { NotEnoughCoinsOverlay } from '@/ui/game/overlays/NotEnoughCoinsOverlay';
 import { RewardOverlay } from '@/ui/game/overlays/RewardOverlay';
 import { Overlay } from '@/ui/Overlay';
 import { Screen } from '@/ui/Screen';
 import { hairline, ListSection, SectionTitle } from '@/ui/List';
 import { CoinPackTile } from '@/ui/shop/CoinPackTile';
 import { FreeCoinsCard } from '@/ui/shop/FreeCoinsCard';
+import { PowerUpsSection } from '@/ui/shop/PowerUpsSection';
 import { PriceButton, type PriceState } from '@/ui/shop/PriceButton';
 import { ProductRow } from '@/ui/shop/ProductRow';
 import { StarterPackCard } from '@/ui/shop/StarterPackCard';
@@ -45,6 +48,10 @@ type Catalog =
 type ShopOverlay =
   | { readonly kind: 'thanks'; readonly reward: RewardBundle }
   | { readonly kind: 'alreadyOwned' }
+  /** "Buy 3 hints for 60 coins?" before a power-up bundle is bought. */
+  | { readonly kind: 'powerUpConfirm'; readonly id: PowerUpBundleId }
+  /** The bundle costs more than the balance. */
+  | { readonly kind: 'powerUpShort'; readonly id: PowerUpBundleId }
   | null;
 
 const openLink = (url: string): void => {
@@ -62,6 +69,7 @@ export default function ShopScreen() {
   const ui = useThemeUi();
   const noAds = useProgressStore((state) => state.entitlements.noAds);
   const vip = useProgressStore((state) => state.entitlements.vip);
+  const coins = useProgressStore((state) => state.coins);
   const [catalog, setCatalog] = useState<Catalog>(initialCatalog);
   const [busy, setBusy] = useState(false);
   const [restoring, setRestoring] = useState(false);
@@ -136,10 +144,67 @@ export default function ShopScreen() {
   const openTerms = useCallback(() => openLink(TERMS_URL), []);
   const openPrivacy = useCallback(() => openLink(PRIVACY_URL), []);
 
+  const selectPowerUp = useCallback((id: PowerUpBundleId) => {
+    const enough = useProgressStore.getState().coins >= ECONOMY.powerUpBundles[id].coins;
+    setOverlay({ kind: enough ? 'powerUpConfirm' : 'powerUpShort', id });
+  }, []);
+
+  const confirmPowerUp = (id: PowerUpBundleId): void => {
+    const result = buyPowerUpBundle(id);
+    if (result.kind === 'notEnoughCoins') {
+      setOverlay({ kind: 'powerUpShort', id });
+      return;
+    }
+    setOverlay(null);
+    showToast(`reward.${id}`, { count: result.count });
+  };
+
   const removeAdsName = t('shop.names.remove_ads');
 
+  /** "3 hints" for the bundle `id`. */
+  const bundleName = (id: PowerUpBundleId): string => {
+    const { count } = ECONOMY.powerUpBundles[id];
+    return t(`shop.powerUps.names.${id}`, { count, value: formatNumber(count) });
+  };
+
+  const bundlePrice = (id: PowerUpBundleId): string => {
+    const price = ECONOMY.powerUpBundles[id].coins;
+    return t('shop.coinsAmount', { count: price, value: formatNumber(price) });
+  };
+
   const shopOverlay =
-    overlay === null ? null : overlay.kind === 'thanks' ? (
+    overlay === null ? null : overlay.kind === 'powerUpConfirm' ? (
+      <Overlay
+        title={t('shop.powerUps.confirmTitle', {
+          name: bundleName(overlay.id),
+          price: bundlePrice(overlay.id),
+        })}
+        message={t('coins.balanceA11y', { count: coins })}
+        onBackdropPress={closeOverlay}
+        icon="cart-outline"
+        iconTone="gold"
+        testID="power-up-confirm"
+      >
+        <Button
+          variant="primary"
+          label={t('shop.powerUps.confirm')}
+          onPress={() => confirmPowerUp(overlay.id)}
+          ui={ui}
+          testID="power-up-confirm-button"
+        />
+        <Button variant="ghost" label={t('common.cancel')} onPress={closeOverlay} ui={ui} />
+      </Overlay>
+    ) : overlay.kind === 'powerUpShort' ? (
+      // Already on the Shop: "Shop" closes the dialog, the coin packs are just above.
+      <NotEnoughCoinsOverlay
+        ui={ui}
+        itemName={t('shop.powerUps.pack', { name: bundleName(overlay.id) })}
+        cost={ECONOMY.powerUpBundles[overlay.id].coins}
+        coins={coins}
+        busy={false}
+        onClose={closeOverlay}
+      />
+    ) : overlay.kind === 'thanks' ? (
       <RewardOverlay
         ui={ui}
         title={t('shop.thanksTitle')}
@@ -233,6 +298,7 @@ export default function ShopScreen() {
           })}
         </View>
       </View>
+      <PowerUpsSection ui={ui} onSelect={selectPowerUp} />
       <VipCard
         ui={ui}
         active={vip}

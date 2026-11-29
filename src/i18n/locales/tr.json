@@ -241,7 +241,8 @@
       "coins": "Jetonlar",
       "removeAds": "Reklamsız",
       "vip": "VIP",
-      "purchases": "Satın alımların"
+      "purchases": "Satın alımların",
+      "powerUps": "Güçlendirmeler"
     },
     "coinsAmount_one": "{{value}} jeton",
     "coinsAmount_other": "{{value}} jeton",
@@ -271,6 +272,28 @@
       "capped": "Bugünlük bu kadar. Yarın tekrar gel!",
       "granted_one": "+{{value}} jeton",
       "granted_other": "+{{value}} jeton"
+    },
+    "powerUps": {
+      "titles": {
+        "hints_one": "{{value}} ipucu",
+        "hints_other": "{{value}} ipucu",
+        "extraTubes_one": "{{value}} +Tüp",
+        "extraTubes_other": "{{value}} +Tüp",
+        "undos_one": "{{value}} geri alma",
+        "undos_other": "{{value}} geri alma"
+      },
+      "names": {
+        "hints_one": "{{value}} ipucu",
+        "hints_other": "{{value}} ipucu",
+        "extraTubes_one": "{{value}} +Tüp",
+        "extraTubes_other": "{{value}} +Tüp",
+        "undos_one": "{{value}} geri alma",
+        "undos_other": "{{value}} geri alma"
+      },
+      "pack": "{{name}} paketi",
+      "owned": "Sende {{value}} var",
+      "confirmTitle": "{{name}}, {{price}} karşılığında alınsın mı?",
+      "confirm": "Satın al"
     },
     "removeAds": {
       "description": "Seviyeler arasında artık reklam yok. Bonus veren ödüllü reklamlar isteğe bağlı kalır."

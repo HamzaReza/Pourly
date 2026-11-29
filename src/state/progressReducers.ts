@@ -140,6 +140,23 @@ export const applyConsume = (
   return { ...state, [item]: state[item] - 1, updatedAt: now };
 };
 
+/**
+ * Buys `count` of an inventory item for `coins` in one update; null when coins are short or the
+ * numbers are invalid.
+ */
+export const applyBuyItems = (
+  state: ProgressState,
+  item: ConsumableItem,
+  count: number,
+  coins: number,
+  now: number,
+): ProgressState | null => {
+  if (!Number.isInteger(count) || count <= 0) return null;
+  const paid = applySpendCoins(state, coins, now);
+  if (paid === null) return null;
+  return { ...paid, [item]: paid[item] + count };
+};
+
 export const applyMarkTutorialDone = (state: ProgressState, now: number): ProgressState =>
   state.tutorialDone ? state : { ...state, tutorialDone: true, updatedAt: now };
 

@@ -241,7 +241,8 @@
       "coins": "सिक्के",
       "removeAds": "ऐड-फ़्री",
       "vip": "VIP",
-      "purchases": "आपकी खरीदारी"
+      "purchases": "आपकी खरीदारी",
+      "powerUps": "पावर-अप"
     },
     "coinsAmount_one": "{{value}} सिक्का",
     "coinsAmount_other": "{{value}} सिक्के",
@@ -271,6 +272,28 @@
       "capped": "आज के लिए इतना ही। कल फिर आइए!",
       "granted_one": "+{{value}} सिक्का",
       "granted_other": "+{{value}} सिक्के"
+    },
+    "powerUps": {
+      "titles": {
+        "hints_one": "{{value}} हिंट",
+        "hints_other": "{{value}} हिंट",
+        "extraTubes_one": "{{value}} +ट्यूब",
+        "extraTubes_other": "{{value}} +ट्यूब",
+        "undos_one": "{{value}} अनडू",
+        "undos_other": "{{value}} अनडू"
+      },
+      "names": {
+        "hints_one": "{{value}} हिंट",
+        "hints_other": "{{value}} हिंट",
+        "extraTubes_one": "{{value}} +ट्यूब",
+        "extraTubes_other": "{{value}} +ट्यूब",
+        "undos_one": "{{value}} अनडू",
+        "undos_other": "{{value}} अनडू"
+      },
+      "pack": "{{name}} का पैक",
+      "owned": "आपके पास {{value}}",
+      "confirmTitle": "{{name}} को {{price}} में खरीदें?",
+      "confirm": "खरीदें"
     },
     "removeAds": {
       "description": "लेवल के बीच अब कोई विज्ञापन नहीं। बोनस के लिए इनाम वाले विज्ञापन वैकल्पिक रहेंगे।"

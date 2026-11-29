@@ -32,6 +32,12 @@ export const ECONOMY = {
   freeCoinsAdDailyMax: 5,
   doubleCoinsOnWin: true,
   themePrices: { ember: 300, sunset: 400, forest: 500, candy: 700, neon: 1000 },
+  /** Shop power-up bundles bought with coins (P12.13). */
+  powerUpBundles: {
+    hints: { count: 3, coins: 60 },
+    extraTubes: { count: 3, coins: 100 },
+    undos: { count: 3, coins: 25 },
+  },
   /** Levels per chapter (P12.7). */
   chapterSize: 20,
   /** Best stars needed in chapter k (max 60) to open chapter k + 1. */
@@ -55,6 +61,9 @@ export interface RewardBundle {
 }
 
 export type DailyGift = Economy['dailyGiftCycle'][number];
+
+/** An inventory item sold in a Shop power-up bundle. */
+export type PowerUpBundleId = keyof Economy['powerUpBundles'];
 
 export type PurchasableThemeId = keyof Economy['themePrices'];
 

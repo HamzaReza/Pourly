@@ -224,7 +224,8 @@
       "coins": "Koin",
       "removeAds": "Tanpa iklan",
       "vip": "VIP",
-      "purchases": "Pembelianmu"
+      "purchases": "Pembelianmu",
+      "powerUps": "Power-up"
     },
     "coinsAmount_other": "{{value}} koin",
     "loading": "Memuat harga…",
@@ -249,6 +250,22 @@
       "cooldownA11y": "Koin gratis tersedia lagi dalam {{minutes}} menit {{seconds}} detik",
       "capped": "Sudah habis untuk hari ini. Kembali lagi besok!",
       "granted_other": "+{{value}} koin"
+    },
+    "powerUps": {
+      "titles": {
+        "hints_other": "{{value}} petunjuk",
+        "extraTubes_other": "{{value}} +Tabung",
+        "undos_other": "{{value}} langkah mundur"
+      },
+      "names": {
+        "hints_other": "{{value}} petunjuk",
+        "extraTubes_other": "{{value}} +Tabung",
+        "undos_other": "{{value}} langkah mundur"
+      },
+      "pack": "Paket {{name}}",
+      "owned": "Kamu punya {{value}}",
+      "confirmTitle": "Beli {{name}} seharga {{price}}?",
+      "confirm": "Beli"
     },
     "removeAds": {
       "description": "Tak ada lagi iklan di antara level. Iklan berhadiah tetap opsional untuk bonus."

@@ -224,7 +224,8 @@
       "coins": "コイン",
       "removeAds": "広告なし",
       "vip": "VIP",
-      "purchases": "購入履歴"
+      "purchases": "購入履歴",
+      "powerUps": "パワーアップ"
     },
     "coinsAmount_other": "{{value}}コイン",
     "loading": "価格を読み込み中…",
@@ -249,6 +250,22 @@
       "cooldownA11y": "無料コインはあと{{minutes}}分{{seconds}}秒でもらえます",
       "capped": "今日の分は終わりです。また明日！",
       "granted_other": "+{{value}}コイン"
+    },
+    "powerUps": {
+      "titles": {
+        "hints_other": "ヒント{{value}}個",
+        "extraTubes_other": "+チューブ{{value}}個",
+        "undos_other": "元に戻す{{value}}回"
+      },
+      "names": {
+        "hints_other": "ヒント{{value}}個",
+        "extraTubes_other": "+チューブ{{value}}個",
+        "undos_other": "元に戻す{{value}}回"
+      },
+      "pack": "{{name}}のセット",
+      "owned": "所持数: {{value}}",
+      "confirmTitle": "{{name}}を{{price}}で購入しますか？",
+      "confirm": "購入する"
     },
     "removeAds": {
       "description": "レベル間の広告がなくなります。ボーナス用のリワード広告は任意で見られます。"

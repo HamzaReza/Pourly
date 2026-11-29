@@ -258,7 +258,8 @@
       "coins": "Monete",
       "removeAds": "Senza annunci",
       "vip": "VIP",
-      "purchases": "I tuoi acquisti"
+      "purchases": "I tuoi acquisti",
+      "powerUps": "Potenziamenti"
     },
     "coinsAmount_one": "{{value}} moneta",
     "coinsAmount_many": "{{value}} monete",
@@ -293,6 +294,34 @@
       "granted_one": "+{{value}} moneta",
       "granted_many": "+{{value}} monete",
       "granted_other": "+{{value}} monete"
+    },
+    "powerUps": {
+      "titles": {
+        "hints_one": "{{value}} aiuto",
+        "hints_many": "{{value}} aiuti",
+        "hints_other": "{{value}} aiuti",
+        "extraTubes_one": "{{value}} +Tubo",
+        "extraTubes_many": "{{value}} +Tubi",
+        "extraTubes_other": "{{value}} +Tubi",
+        "undos_one": "{{value}} annullamento",
+        "undos_many": "{{value}} annullamenti",
+        "undos_other": "{{value}} annullamenti"
+      },
+      "names": {
+        "hints_one": "{{value}} aiuto",
+        "hints_many": "{{value}} aiuti",
+        "hints_other": "{{value}} aiuti",
+        "extraTubes_one": "{{value}} +Tubo",
+        "extraTubes_many": "{{value}} +Tubi",
+        "extraTubes_other": "{{value}} +Tubi",
+        "undos_one": "{{value}} annullamento",
+        "undos_many": "{{value}} annullamenti",
+        "undos_other": "{{value}} annullamenti"
+      },
+      "pack": "Un pacchetto da {{name}}",
+      "owned": "Ne hai {{value}}",
+      "confirmTitle": "Acquistare {{name}} a {{price}}?",
+      "confirm": "Acquista"
     },
     "removeAds": {
       "description": "Niente più annunci tra i livelli. I video con premio restano facoltativi per i bonus."

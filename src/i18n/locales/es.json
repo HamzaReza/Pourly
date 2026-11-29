@@ -258,7 +258,8 @@
       "coins": "Monedas",
       "removeAds": "Sin anuncios",
       "vip": "VIP",
-      "purchases": "Tus compras"
+      "purchases": "Tus compras",
+      "powerUps": "Potenciadores"
     },
     "coinsAmount_one": "{{value}} moneda",
     "coinsAmount_many": "{{value}} de monedas",
@@ -293,6 +294,34 @@
       "granted_one": "+{{value}} moneda",
       "granted_many": "+{{value}} de monedas",
       "granted_other": "+{{value}} monedas"
+    },
+    "powerUps": {
+      "titles": {
+        "hints_one": "{{value}} pista",
+        "hints_many": "{{value}} de pistas",
+        "hints_other": "{{value}} pistas",
+        "extraTubes_one": "{{value}} +Tubo",
+        "extraTubes_many": "{{value}} de +Tubos",
+        "extraTubes_other": "{{value}} +Tubos",
+        "undos_one": "{{value}} deshacer",
+        "undos_many": "{{value}} deshacer",
+        "undos_other": "{{value}} deshacer"
+      },
+      "names": {
+        "hints_one": "{{value}} pista",
+        "hints_many": "{{value}} de pistas",
+        "hints_other": "{{value}} pistas",
+        "extraTubes_one": "{{value}} +Tubo",
+        "extraTubes_many": "{{value}} de +Tubos",
+        "extraTubes_other": "{{value}} +Tubos",
+        "undos_one": "{{value}} deshacer",
+        "undos_many": "{{value}} deshacer",
+        "undos_other": "{{value}} deshacer"
+      },
+      "pack": "Un paquete de {{name}}",
+      "owned": "Tienes {{value}}",
+      "confirmTitle": "¿Comprar {{name}} por {{price}}?",
+      "confirm": "Comprar"
     },
     "removeAds": {
       "description": "Se acabaron los anuncios entre niveles. Los anuncios con recompensa siguen siendo opcionales."

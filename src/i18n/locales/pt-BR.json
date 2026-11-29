@@ -258,7 +258,8 @@
       "coins": "Moedas",
       "removeAds": "Sem anúncios",
       "vip": "VIP",
-      "purchases": "Suas compras"
+      "purchases": "Suas compras",
+      "powerUps": "Power-ups"
     },
     "coinsAmount_one": "{{value}} moeda",
     "coinsAmount_many": "{{value}} de moedas",
@@ -293,6 +294,34 @@
       "granted_one": "+{{value}} moeda",
       "granted_many": "+{{value}} de moedas",
       "granted_other": "+{{value}} moedas"
+    },
+    "powerUps": {
+      "titles": {
+        "hints_one": "{{value}} dica",
+        "hints_many": "{{value}} de dicas",
+        "hints_other": "{{value}} dicas",
+        "extraTubes_one": "{{value}} +Tubo",
+        "extraTubes_many": "{{value}} de +Tubos",
+        "extraTubes_other": "{{value}} +Tubos",
+        "undos_one": "{{value}} desfazer",
+        "undos_many": "{{value}} desfazer",
+        "undos_other": "{{value}} desfazer"
+      },
+      "names": {
+        "hints_one": "{{value}} dica",
+        "hints_many": "{{value}} de dicas",
+        "hints_other": "{{value}} dicas",
+        "extraTubes_one": "{{value}} +Tubo",
+        "extraTubes_many": "{{value}} de +Tubos",
+        "extraTubes_other": "{{value}} +Tubos",
+        "undos_one": "{{value}} desfazer",
+        "undos_many": "{{value}} desfazer",
+        "undos_other": "{{value}} desfazer"
+      },
+      "pack": "Um pacote de {{name}}",
+      "owned": "Você tem {{value}}",
+      "confirmTitle": "Comprar {{name}} por {{price}}?",
+      "confirm": "Comprar"
     },
     "removeAds": {
       "description": "Chega de anúncios entre os níveis. Anúncios premiados continuam opcionais para bônus."

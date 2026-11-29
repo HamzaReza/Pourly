@@ -224,7 +224,8 @@
       "coins": "코인",
       "removeAds": "광고 없음",
       "vip": "VIP",
-      "purchases": "내 구매"
+      "purchases": "내 구매",
+      "powerUps": "파워업"
     },
     "coinsAmount_other": "{{value}}코인",
     "loading": "가격 불러오는 중…",
@@ -249,6 +250,22 @@
       "cooldownA11y": "{{minutes}}분 {{seconds}}초 후 무료 코인을 다시 받을 수 있어요",
       "capped": "오늘은 여기까지예요. 내일 또 오세요!",
       "granted_other": "+{{value}}코인"
+    },
+    "powerUps": {
+      "titles": {
+        "hints_other": "힌트 {{value}}개",
+        "extraTubes_other": "+튜브 {{value}}개",
+        "undos_other": "되돌리기 {{value}}회"
+      },
+      "names": {
+        "hints_other": "힌트 {{value}}개",
+        "extraTubes_other": "+튜브 {{value}}개",
+        "undos_other": "되돌리기 {{value}}회"
+      },
+      "pack": "{{name}} 묶음",
+      "owned": "보유: {{value}}",
+      "confirmTitle": "{{name}}을(를) {{price}}에 구매할까요?",
+      "confirm": "구매"
     },
     "removeAds": {
       "description": "레벨 사이 광고가 더 이상 나오지 않아요. 보너스용 보상형 광고는 원할 때만 볼 수 있어요."

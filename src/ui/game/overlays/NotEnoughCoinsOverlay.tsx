@@ -13,13 +13,14 @@ interface CommonProps {
   cost: number;
   coins: number;
   busy: boolean;
-  onShop: () => void;
+  /** Opens the Shop. Omit it when the player is already in the Shop: only Close is shown. */
+  onShop?: () => void;
   onClose: () => void;
 }
 
 /**
- * A power-up: the matching rewarded ad is offered next to the Shop. Without `onWatchAd` (the +Tube
- * after the level's one ad tube is used) only the Shop is offered.
+ * A power-up: the matching rewarded ad is offered next to the Shop. Without `onWatchAd` (the +Tube,
+ * which has no ad) only the Shop is offered.
  */
 interface PowerUpProps extends CommonProps {
   powerUp: PowerUp;
@@ -75,13 +76,20 @@ const NotEnoughCoinsOverlayComponent = (props: NotEnoughCoinsOverlayProps) => {
           ui={ui}
         />
       ) : null}
+      {onShop !== undefined ? (
+        <Button
+          variant={onWatchAd !== undefined ? 'secondary' : 'primary'}
+          label={t('notEnough.shop')}
+          onPress={onShop}
+          ui={ui}
+        />
+      ) : null}
       <Button
-        variant={onWatchAd !== undefined ? 'secondary' : 'primary'}
-        label={t('notEnough.shop')}
-        onPress={onShop}
+        variant={onShop === undefined && onWatchAd === undefined ? 'primary' : 'ghost'}
+        label={t('common.close')}
+        onPress={onClose}
         ui={ui}
       />
-      <Button variant="ghost" label={t('common.close')} onPress={onClose} ui={ui} />
     </Overlay>
   );
 };

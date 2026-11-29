@@ -1,9 +1,9 @@
 /**
  * Meta-game actions behind Home, Shop, Themes and Settings: daily gift (with the DAILY_GIFT_X2 ad),
- * VIP daily bonus, free coins (FREE_COINS ad), theme unlocks and the progress reset. No React; screens render the typed results.
+ * VIP daily bonus, free coins (FREE_COINS ad), theme unlocks, power-up bundles and the progress reset. No React; screens render the typed results.
  */
 import { REWARDED_PLACEMENTS } from '@/config/ads';
-import type { RewardBundle } from '@/config/economy';
+import { ECONOMY, type PowerUpBundleId, type RewardBundle } from '@/config/economy';
 import { freeCoinsStatus } from '@/game/freeCoins';
 import type { GiftClaim, VipBonusClaim } from '@/game/gifts';
 import { themeStatus } from '@/game/themeUnlocks';
@@ -67,6 +67,26 @@ export const unlockThemeWithCoins = (
   if (!owner.unlockTheme(themeId, now)) return { kind: 'notEnoughCoins', price: status.price };
   track('theme_unlocked', { themeId, via: 'coins' });
   return { kind: 'unlocked' };
+};
+
+export type PowerUpBundleResult =
+  | { readonly kind: 'bought'; readonly count: number }
+  | { readonly kind: 'notEnoughCoins'; readonly price: number };
+
+/**
+ * Shop power-ups: buys a bundle (`ECONOMY.powerUpBundles`) with coins, spending the coins and
+ * adding the items in one update (emits `power_up_bundle_bought`).
+ */
+export const buyPowerUpBundle = (
+  item: PowerUpBundleId,
+  now: number = Date.now(),
+): PowerUpBundleResult => {
+  const { count, coins } = ECONOMY.powerUpBundles[item];
+  if (!progress().buyItems(item, count, coins, now)) {
+    return { kind: 'notEnoughCoins', price: coins };
+  }
+  track('power_up_bundle_bought', { item, count, coins });
+  return { kind: 'bought', count };
 };
 
 /**

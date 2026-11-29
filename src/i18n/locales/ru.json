@@ -275,7 +275,8 @@
       "coins": "Монеты",
       "removeAds": "Без рекламы",
       "vip": "VIP",
-      "purchases": "Твои покупки"
+      "purchases": "Твои покупки",
+      "powerUps": "Бонусы"
     },
     "coinsAmount_one": "{{value}} монета",
     "coinsAmount_few": "{{value}} монеты",
@@ -315,6 +316,40 @@
       "granted_few": "+{{value}} монеты",
       "granted_many": "+{{value}} монет",
       "granted_other": "+{{value}} монеты"
+    },
+    "powerUps": {
+      "titles": {
+        "hints_one": "{{value}} подсказка",
+        "hints_few": "{{value}} подсказки",
+        "hints_many": "{{value}} подсказок",
+        "hints_other": "{{value}} подсказки",
+        "extraTubes_one": "{{value}} +Колба",
+        "extraTubes_few": "{{value}} +Колбы",
+        "extraTubes_many": "{{value}} +Колб",
+        "extraTubes_other": "{{value}} +Колбы",
+        "undos_one": "{{value}} отмена хода",
+        "undos_few": "{{value}} отмены хода",
+        "undos_many": "{{value}} отмен хода",
+        "undos_other": "{{value}} отмены хода"
+      },
+      "names": {
+        "hints_one": "{{value}} подсказка",
+        "hints_few": "{{value}} подсказки",
+        "hints_many": "{{value}} подсказок",
+        "hints_other": "{{value}} подсказки",
+        "extraTubes_one": "{{value}} +Колба",
+        "extraTubes_few": "{{value}} +Колбы",
+        "extraTubes_many": "{{value}} +Колб",
+        "extraTubes_other": "{{value}} +Колбы",
+        "undos_one": "{{value}} отмена хода",
+        "undos_few": "{{value}} отмены хода",
+        "undos_many": "{{value}} отмен хода",
+        "undos_other": "{{value}} отмены хода"
+      },
+      "pack": "Набор: {{name}}",
+      "owned": "У тебя: {{value}}",
+      "confirmTitle": "Купить {{name}} за {{price}}?",
+      "confirm": "Купить"
     },
     "removeAds": {
       "description": "Больше никакой рекламы между уровнями. Реклама за бонусы остаётся по желанию."
