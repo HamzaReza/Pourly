@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdMob Setup</title>
+<style>
+:root {
+  --bg: #f6f7fb; --surface: #ffffff; --surface-2: #eef1f7; --text: #18202f; --muted: #5b6577;
+  --border: #d9dee8; --accent: #2f6fe4; --accent-soft: #e3ecfd; --warn-bg: #fff6e0; --warn-border: #e9b949;
+  --ok: #1f9d55; --ok-soft: #e3f6eb; --code-bg: #0f172a; --code-text: #e2e8f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1320; --surface: #161d2e; --surface-2: #1e2740; --text: #e6eaf2; --muted: #9aa5ba;
+    --border: #2a3450; --accent: #6b9bff; --accent-soft: #1d2a4d; --warn-bg: #2b2412; --warn-border: #a7832c;
+    --ok: #4ade80; --ok-soft: #14301f; --code-bg: #0a0f1c; --code-text: #e2e8f0;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1320; --surface: #161d2e; --surface-2: #1e2740; --text: #e6eaf2; --muted: #9aa5ba;
+  --border: #2a3450; --accent: #6b9bff; --accent-soft: #1d2a4d; --warn-bg: #2b2412; --warn-border: #a7832c;
+  --ok: #4ade80; --ok-soft: #14301f; --code-bg: #0a0f1c; --code-text: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 80px; }
+header h1 { margin: 0 0 4px; font-size: 28px; }
+header p { margin: 0; color: var(--muted); }
+nav.toc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin: 20px 0; }
+nav.toc ol { margin: 6px 0 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+nav.toc a { color: var(--accent); text-decoration: none; }
+@media (max-width: 640px) { nav.toc ol { columns: 1; } }
+section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 20px 0; }
+section h2 { margin: 0 0 4px; font-size: 20px; }
+section .sub { color: var(--muted); margin: 0 0 12px; font-size: 14px; }
+h3 { font-size: 16px; margin: 20px 0 8px; }
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+ol.steps > li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; counter-increment: step; }
+ol.steps > li + li { border-top: 1px solid var(--surface-2); }
+ol.steps > li > .body { flex: 1; min-width: 0; }
+ol.steps > li > .body::before { content: counter(step) ". "; font-weight: 700; color: var(--muted); }
+label.ck { position: relative; flex: none; margin-top: 2px; cursor: pointer; }
+label.ck input { position: absolute; opacity: 0; width: 22px; height: 22px; margin: 0; cursor: pointer; }
+label.ck .box { display: block; width: 22px; height: 22px; border: 2px solid var(--border); border-radius: 6px; background: var(--surface); transition: background .15s, border-color .15s; }
+label.ck input:checked + .box { background: var(--ok); border-color: var(--ok); }
+label.ck input:checked + .box::after { content: ""; position: absolute; left: 8px; top: 3px; width: 6px; height: 12px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+label.ck input:focus-visible + .box { border-color: var(--accent); }
+ol.steps > li.checked > .body { opacity: .55; }
+.progress { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 8px; margin-top: 12px; }
+.bar { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.bar > div { height: 100%; width: 0; background: var(--ok); transition: width .3s; }
+.progress-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); margin-top: 6px; gap: 8px; }
+.progress-row button { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 2px 10px; font-size: 12px; cursor: pointer; }
+section h2 .count { float: right; font-size: 13px; font-weight: 600; color: var(--muted); }
+section.complete h2 .count { color: var(--ok); }
+section.complete { border-color: var(--ok); }
+nav.toc li.complete a { color: var(--ok); }
+nav.toc li.complete a::after { content: " ✓"; }
+code { background: var(--surface-2); padding: 1px 6px; border-radius: 5px; font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-word; }
+.cmd { background: var(--code-bg); color: var(--code-text); border-radius: 8px; padding: 12px 14px; margin: 8px 0; font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-all; }
+.cmd .c { color: #7c8aa5; }
+.note { background: var(--warn-bg); border-left: 4px solid var(--warn-border); border-radius: 6px; padding: 10px 14px; margin: 12px 0; font-size: 14px; }
+.tip { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin: 12px 0; font-size: 14px; }
+.done { background: var(--ok-soft); border-left: 4px solid var(--ok); border-radius: 6px; padding: 10px 14px; margin: 12px 0; font-size: 14px; }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 13px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--surface-2); color: var(--muted); margin-left: 6px; vertical-align: middle; }
+.badge.req { background: #fde2e2; color: #9b1c1c; }
+.badge.later { background: var(--accent-soft); color: var(--accent); }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; margin: 8px 0; }
+.flow span { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; }
+.flow i { color: var(--muted); font-style: normal; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>AdMob setup for Pourly</h1>
+  <p>Step by step: app, the two ad units, content blocking, GDPR consent message, app-ads.txt, EAS variables, safe testing and payments. Package <code>com.pourly.water.app</code>, hosting <code>https://pourly-1c779.web.app</code>.</p>
+  <div class="progress" id="progress">
+    <div class="bar"><div id="bar"></div></div>
+    <div class="progress-row"><span id="barLabel">0 of 0 steps done</span><button type="button" id="resetBtn">Reset ticks</button></div>
+  </div>
+</header>
+
+<nav class="toc">
+  <strong>Order to follow</strong>
+  <ol>
+    <li><a href="#before">Before you start</a></li>
+    <li><a href="#account">Create / open the AdMob account</a></li>
+    <li><a href="#app">Add the Pourly app</a></li>
+    <li><a href="#units">Create the two ad units</a></li>
+    <li><a href="#blocking">Blocking controls</a></li>
+    <li><a href="#gdpr">Privacy &amp; messaging (GDPR consent)</a></li>
+    <li><a href="#appads">app-ads.txt</a></li>
+    <li><a href="#link">Link the Play listing when the listing is public</a></li>
+    <li><a href="#env">Put the IDs into EAS → rebuild</a></li>
+    <li><a href="#test">Test safely</a></li>
+    <li><a href="#payments">Payments</a></li>
+    <li><a href="#trouble">Troubleshooting</a></li>
+  </ol>
+</nav>
+
+<section id="before">
+  <h2>1. Before you start</h2>
+  <p class="sub">What Pourly uses, so you only create what is needed.</p>
+<div class="tbl"><table><tr><th>Item</th><th>Pourly</th></tr><tr><td>Ad formats</td><td><strong>Rewarded</strong> (player chooses to watch) and <strong>Interstitial</strong> (full screen between levels). <strong>No banners</strong>, no app open ads, no native ads.</td></tr><tr><td>Rewarded placements (one ad unit serves all)</td><td>Hint, Undo, Double coins (win screen), Daily gift ×2, Free coins (shop), Skip level</td></tr><tr><td>Interstitial rules (in code)</td><td>Never before level 6; at most every 3 completed levels; at least 2 min after the last interstitial and 1 min after a rewarded ad; none in the first 5 min of the very first session; never for Remove Ads or VIP owners</td></tr><tr><td>Ad content rating</td><td>Max <strong>PG</strong>, not child-directed (set in code: <code>src/services/consent.ts</code>)</td></tr><tr><td>Consent</td><td>Google UMP (User Messaging Platform): the GDPR message is shown in the EEA, UK and Switzerland; Settings → "Ad privacy options" reopens it</td></tr><tr><td>Env variables</td><td><code>EXPO_PUBLIC_ADMOB_ANDROID_APP_ID</code>, <code>EXPO_PUBLIC_ADMOB_REWARDED_ANDROID</code>, <code>EXPO_PUBLIC_ADMOB_INTERSTITIAL_ANDROID</code></td></tr><tr><td>Test ads</td><td>Dev builds and the <code>preview</code> EAS profile always use Google's test ads (<code>eas.json</code>). Only <code>production</code> builds use your real units.</td></tr></table></div>  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="a1"><span class="box" aria-hidden="true"></span></label><div class="body">You have a Google account for AdMob (use the same one as Play Console / Firebase to keep things simple).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a2"><span class="box" aria-hidden="true"></span></label><div class="body">Pourly exists in Play Console (it does), so it can be linked once the listing is live.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a3"><span class="box" aria-hidden="true"></span></label><div class="body">Payments: AdMob pays out only after you add payment details and a tax form; ads still serve before that, so you can do it later (step 9).</div></li>
+  </ol>
+</section>
+
+<section id="account">
+  <h2>2. Create / open the AdMob account</h2>
+  <p class="sub">Skip if you already have one.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="a4"><span class="box" aria-hidden="true"></span></label><div class="body">Go to <code>admob.google.com</code> → <strong>Get started</strong> → sign in → choose your country and time zone (can't be changed later) and billing currency.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a5"><span class="box" aria-hidden="true"></span></label><div class="body">Accept the AdMob terms. Your publisher id appears under <strong>Settings → Account information</strong> as <code>pub-XXXXXXXXXXXXXXXX</code>; you need it for <code>app-ads.txt</code> (step 7).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a6"><span class="box" aria-hidden="true"></span></label><div class="body">Verify the account if AdMob asks (phone/PIN or identity). New accounts can show "limited ad serving" for a few days to weeks; that is normal.</div></li>
+  </ol>
+</section>
+
+<section id="app">
+  <h2>3. Add the Pourly app</h2>
+  <p class="sub">This creates the App ID that goes into the build.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="a7"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Apps → Add app</strong> → Platform <strong>Android</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a8"><span class="box" aria-hidden="true"></span></label><div class="body">"Is the app listed on a supported app store?" → if the Play listing is public: <strong>Yes</strong> → search <code>com.pourly.water.app</code> / "Pourly". If it is only in closed testing (not searchable yet): <strong>No</strong> → App name <code>Pourly: Water Sort Puzzle</code>. You link the store listing later (step 8).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a9"><span class="box" aria-hidden="true"></span></label><div class="body">"Enable user metrics" → <strong>Off</strong> is fine (Pourly has no Firebase Analytics). Click <strong>Add app</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a10"><span class="box" aria-hidden="true"></span></label><div class="body">Copy the <strong>App ID</strong>, which contains a <code>~</code>: <code>ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY</code>. This is <code>EXPO_PUBLIC_ADMOB_ANDROID_APP_ID</code>.</div></li>
+  </ol>
+  <div class="note">The App ID (with <code>~</code>) and ad unit IDs (with <code>/</code>) are different things. Mixing them up crashes ads at start-up or loads nothing.</div>
+</section>
+
+<section id="units">
+  <h2>4. Create the two ad units</h2>
+  <p class="sub">Apps → Pourly → <strong>Ad units → Add ad unit</strong>.</p>
+  <h3>4a. Rewarded</h3>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="a11"><span class="box" aria-hidden="true"></span></label><div class="body">Choose <strong>Rewarded</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a12"><span class="box" aria-hidden="true"></span></label><div class="body">Ad unit name: <code>Pourly Rewarded</code>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a13"><span class="box" aria-hidden="true"></span></label><div class="body">Reward settings: Reward amount <code>1</code>, Reward item <code>reward</code>. (The app decides the real reward per placement, so these values are not used.)</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a14"><span class="box" aria-hidden="true"></span></label><div class="body">Advanced settings: leave <strong>Server-side verification off</strong>; leave frequency capping off (the app paces ads itself).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a15"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Create ad unit</strong> → copy the id <code>ca-app-pub-XXXXXXXXXXXXXXXX/NNNNNNNNNN</code> → this is <code>EXPO_PUBLIC_ADMOB_REWARDED_ANDROID</code>.</div></li>
+  </ol>
+  <h3>4b. Interstitial</h3>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="a16"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Add ad unit</strong> → <strong>Interstitial</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a17"><span class="box" aria-hidden="true"></span></label><div class="body">Ad unit name: <code>Pourly Interstitial</code>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a18"><span class="box" aria-hidden="true"></span></label><div class="body">Ad type: keep <strong>Display and video</strong> (higher fill). Frequency capping: off (the app enforces its own rules, see step 1).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a19"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Create ad unit</strong> → copy the id → this is <code>EXPO_PUBLIC_ADMOB_INTERSTITIAL_ANDROID</code>.</div></li>
+  </ol>
+  <div class="tip">Don't create banner, app open or native units: Pourly has no place for them, and unused units only clutter reports.</div>
+</section>
+
+<section id="blocking">
+  <h2>5. Blocking controls</h2>
+  <p class="sub">Keeps ads suitable for a relaxing puzzle game rated for everyone.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="a20"><span class="box" aria-hidden="true"></span></label><div class="body">Apps → Pourly → <strong>Blocking controls</strong> (or Blocking controls → All apps) → <strong>Content</strong> → <strong>Maximum ad content rating</strong>: <strong>PG</strong> (matches what the app requests).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a21"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Sensitive categories</strong>: block at least <em>Gambling &amp; betting</em>, <em>Dating</em>, <em>Sexual &amp; reproductive health</em>, <em>Drugs &amp; supplements</em>, <em>Religion</em> and <em>Politics</em> (optional but recommended; slightly lowers fill).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a22"><span class="box" aria-hidden="true"></span></label><div class="body">Leave <strong>Ad serving</strong> categories otherwise default. Don't block your own Play listing.</div></li>
+  </ol>
+</section>
+
+<section id="gdpr">
+  <h2>6. Privacy &amp; messaging (GDPR consent)</h2>
+  <p class="sub">Required to show ads in the EEA, UK and Switzerland. Without a published message, ads there are limited or not served.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="a23"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Privacy &amp; messaging</strong> → <strong>European regulations</strong> → <strong>Create message</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a24"><span class="box" aria-hidden="true"></span></label><div class="body">Apps: select <strong>Pourly</strong>. Languages: English plus the app languages you want (Spanish, Portuguese, French, German, Italian, Russian, Turkish, Indonesian, Arabic, Hindi, Japanese, Korean).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a25"><span class="box" aria-hidden="true"></span></label><div class="body">User consent options: <strong>Consent</strong>, <strong>Manage options</strong> (and optionally <em>Close (do not consent)</em>).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a26"><span class="box" aria-hidden="true"></span></label><div class="body">Privacy policy URL: <code>https://pourly-1c779.web.app/privacy-policy</code>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a27"><span class="box" aria-hidden="true"></span></label><div class="body">Ad partners: keep Google's <strong>commonly used ad partners</strong> list (or add the partners you mediate; Pourly uses AdMob only).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a28"><span class="box" aria-hidden="true"></span></label><div class="body">Style the message if you like (dark background, app icon) → <strong>Publish</strong>. It goes live within minutes.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a29"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>US state regulations</strong> → Create message → Pourly → publish. This adds a "Do not sell or share my personal information" option for users in US states that require it (matches the privacy policy's CCPA note).</div></li>
+  </ol>
+  <div class="tip">To check the EEA message on your phone, build with <code>EXPO_PUBLIC_UMP_DEBUG_EEA=true</code> (dev/preview only). In production the message only appears to users actually in those regions.</div>
+</section>
+
+<section id="appads">
+  <h2>7. app-ads.txt</h2>
+  <p class="sub">Tells advertisers your app's ads are authorized. Unverified apps earn noticeably less.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="a30"><span class="box" aria-hidden="true"></span></label><div class="body">AdMob → <strong>Apps</strong> → <strong>View all apps</strong> → <strong>app-ads.txt</strong> tab → <strong>How to set up app-ads.txt</strong> → copy your line. It looks like:<div class="cmd">google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0</div></div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a31"><span class="box" aria-hidden="true"></span></label><div class="body">Send me that line (the pub id is public, not a secret) and I add <code>public/app-ads.txt</code> and redeploy Hosting, or do it yourself: create <code>public/app-ads.txt</code> with that single line, then run <div class="cmd">firebase deploy --only hosting</div></div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a32"><span class="box" aria-hidden="true"></span></label><div class="body">Open <code>https://pourly-1c779.web.app/app-ads.txt</code> in a browser: it must show exactly that line.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a33"><span class="box" aria-hidden="true"></span></label><div class="body">Play Console → Pourly → <strong>Store settings</strong> (Store presence → Store settings) → <strong>Website</strong>: <code>https://pourly-1c779.web.app</code>. AdMob finds app-ads.txt through the developer website in the Play listing, at the root of that domain.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a34"><span class="box" aria-hidden="true"></span></label><div class="body">AdMob → app-ads.txt tab → <strong>Check for updates</strong>. Status becomes "Verified" within ~24 h (only after the Play listing is public).</div></li>
+  </ol>
+</section>
+
+<section id="link">
+  <h2>8. Link the Play listing <span class="badge later">when the listing is public</span></h2>
+  <p class="sub">Only possible once Pourly is published (production or open testing) and searchable.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="a35"><span class="box" aria-hidden="true"></span></label><div class="body">AdMob → Apps → Pourly → <strong>App settings</strong> → <strong>App store details</strong> → <strong>Add</strong> → search "Pourly" / <code>com.pourly.water.app</code> → select it.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a36"><span class="box" aria-hidden="true"></span></label><div class="body">After linking, AdMob re-checks app-ads.txt and the app moves out of "Requires review" once approved (app review usually takes a few days).</div></li>
+  </ol>
+</section>
+
+<section id="env">
+  <h2>9. Put the IDs into EAS → rebuild</h2>
+  <p class="sub">Production builds read these at build time.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="a37"><span class="box" aria-hidden="true"></span></label><div class="body">Set the three production values (run from the Pourly folder, replace the placeholders):<div class="cmd">eas env:create --environment production --name EXPO_PUBLIC_ADMOB_ANDROID_APP_ID \
+  --value "ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY" --visibility plaintext
+eas env:create --environment production --name EXPO_PUBLIC_ADMOB_REWARDED_ANDROID \
+  --value "ca-app-pub-XXXXXXXXXXXXXXXX/NNNNNNNNNN" --visibility plaintext
+eas env:create --environment production --name EXPO_PUBLIC_ADMOB_INTERSTITIAL_ANDROID \
+  --value "ca-app-pub-XXXXXXXXXXXXXXXX/MMMMMMMMMM" --visibility plaintext</div>If a variable already exists, use <code>eas env:update</code> with the same flags, or edit it on expo.dev → project → Environment variables.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a38"><span class="box" aria-hidden="true"></span></label><div class="body">Make sure <code>EXPO_PUBLIC_ADS_USE_TEST_IDS</code> and <code>EXPO_PUBLIC_UMP_DEBUG_EEA</code> are <strong>not</strong> set for production (they belong to dev/preview only).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a39"><span class="box" aria-hidden="true"></span></label><div class="body">Check: <div class="cmd">eas env:list --environment production</div></div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a40"><span class="box" aria-hidden="true"></span></label><div class="body">Build and upload: <code>yarn build</code> → upload <code>dist/pourly.aab</code> to the testing track.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a41"><span class="box" aria-hidden="true"></span></label><div class="body">Local <code>.env</code>: you can keep Google's sample App ID there; dev builds always use test ads anyway.</div></li>
+  </ol>
+  <div class="note">The App ID is baked into the native Android manifest. Changing it always needs a new build; it can't be updated over the air.</div>
+</section>
+
+<section id="test">
+  <h2>10. Test safely</h2>
+  <p class="sub">Never click or repeatedly view your own real ads: AdMob can suspend the account for invalid traffic.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="a42"><span class="box" aria-hidden="true"></span></label><div class="body">AdMob → <strong>Settings → Test devices → Add test device</strong> → Platform Android, name "My phone", Advertising ID from the phone (Settings → Google → Ads, or the id AdMob logs). Real ads on that device are then served as test ads.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a43"><span class="box" aria-hidden="true"></span></label><div class="body">Install the Play build from the testing track. Play through to level 6+ and finish a few levels: an interstitial with a "Test Ad" label should appear (not after every level).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a44"><span class="box" aria-hidden="true"></span></label><div class="body">Tap a rewarded button (e.g. Hint with none left → watch ad): the reward must arrive after the ad closes.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a45"><span class="box" aria-hidden="true"></span></label><div class="body">Settings → <strong>Ad privacy options</strong> opens the consent form (in EEA) or says it is not required.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a46"><span class="box" aria-hidden="true"></span></label><div class="body">With Remove Ads or VIP active, no interstitials appear; rewarded ads stay available as optional bonuses.</div></li>
+  </ol>
+</section>
+
+<section id="payments">
+  <h2>11. Payments</h2>
+  <p class="sub">Can be done any time before the first payout.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="a47"><span class="box" aria-hidden="true"></span></label><div class="body">AdMob → <strong>Payments</strong> → <strong>Payment info</strong>: add the payee name, address and a bank account.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a48"><span class="box" aria-hidden="true"></span></label><div class="body">Tax info: complete the US tax form (W-8BEN for individuals outside the US) so earnings aren't over-withheld.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="a49"><span class="box" aria-hidden="true"></span></label><div class="body">Payouts happen monthly once earnings reach the payment threshold (US$100 or local equivalent). A small test deposit may be sent first to verify the bank.</div></li>
+  </ol>
+</section>
+
+<section id="trouble">
+  <h2>12. Troubleshooting</h2>
+  <p class="sub"></p>
+<div class="tbl"><table><tr><th>Symptom</th><th>Cause and fix</th></tr><tr><td>App crashes at start-up in production</td><td>Wrong or missing App ID (must contain <code>~</code>). Fix the EAS variable and rebuild.</td></tr><tr><td>No ads load in production (rewarded buttons say ad unavailable)</td><td>Ad unit ids missing/typo, new account still in limited serving, or app awaiting review. The app then falls back to coins (by design). Check the ids with <code>eas env:list</code>.</td></tr><tr><td>"Limited ad serving" banner</td><td>Normal for new accounts and new apps; lifts as AdMob assesses traffic. Make sure the account is verified and app-ads.txt is verified.</td></tr><tr><td>app-ads.txt "not found"</td><td>Play listing Website must be exactly <code>https://pourly-1c779.web.app</code>, the file must be at the root, and the listing must be public. Wait 24 h after fixing.</td></tr><tr><td>EEA users see no consent form</td><td>GDPR message not published or not attached to Pourly.</td></tr><tr><td>Interstitials never show</td><td>Expected before level 6, within 3 levels of the last one, within 5 min of the first session, and never for Remove Ads/VIP owners.</td></tr><tr><td>Account warning about invalid traffic</td><td>Stop opening your own ads; add your phone as a test device; never ask testers to click ads.</td></tr></table></div></section>
+
+</div>
+<script>
+(function () {
+  var KEY = 'pourly-admob-setup';
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('ol.steps input[type=checkbox]'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section'));
+  sections.forEach(function (sec) {
+    var h = sec.querySelector('h2');
+    if (h && sec.querySelector('ol.steps input')) { var c = document.createElement('span'); c.className = 'count'; h.appendChild(c); }
+  });
+  var refresh = function () {
+    var done = 0;
+    boxes.forEach(function (b) { b.closest('li').classList.toggle('checked', b.checked); if (b.checked) done++; });
+    document.getElementById('bar').style.width = (boxes.length ? (done / boxes.length) * 100 : 0) + '%';
+    document.getElementById('barLabel').textContent = done + ' of ' + boxes.length + ' steps done';
+    sections.forEach(function (sec) {
+      var bs = sec.querySelectorAll('ol.steps input[type=checkbox]');
+      if (!bs.length) return;
+      var d = 0; bs.forEach(function (b) { if (b.checked) d++; });
+      var c = sec.querySelector('h2 .count'); if (c) c.textContent = d + '/' + bs.length;
+      var complete = d === bs.length;
+      sec.classList.toggle('complete', complete);
+      var link = document.querySelector('nav.toc a[href="#' + sec.id + '"]');
+      if (link) link.parentElement.classList.toggle('complete', complete);
+    });
+  };
+  boxes.forEach(function (b) {
+    b.checked = !!store[b.dataset.id];
+    b.addEventListener('change', function () { store[b.dataset.id] = b.checked; save(); refresh(); });
+  });
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    if (!confirm('Untick every step?')) return;
+    store = {}; save(); boxes.forEach(function (b) { b.checked = false; }); refresh();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

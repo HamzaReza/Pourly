@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RevenueCat Setup</title>
+<style>
+:root {
+  --bg: #f6f7fb; --surface: #ffffff; --surface-2: #eef1f7; --text: #18202f; --muted: #5b6577;
+  --border: #d9dee8; --accent: #2f6fe4; --accent-soft: #e3ecfd; --warn-bg: #fff6e0; --warn-border: #e9b949;
+  --ok: #1f9d55; --ok-soft: #e3f6eb; --code-bg: #0f172a; --code-text: #e2e8f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1320; --surface: #161d2e; --surface-2: #1e2740; --text: #e6eaf2; --muted: #9aa5ba;
+    --border: #2a3450; --accent: #6b9bff; --accent-soft: #1d2a4d; --warn-bg: #2b2412; --warn-border: #a7832c;
+    --ok: #4ade80; --ok-soft: #14301f; --code-bg: #0a0f1c; --code-text: #e2e8f0;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1320; --surface: #161d2e; --surface-2: #1e2740; --text: #e6eaf2; --muted: #9aa5ba;
+  --border: #2a3450; --accent: #6b9bff; --accent-soft: #1d2a4d; --warn-bg: #2b2412; --warn-border: #a7832c;
+  --ok: #4ade80; --ok-soft: #14301f; --code-bg: #0a0f1c; --code-text: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 80px; }
+header h1 { margin: 0 0 4px; font-size: 28px; }
+header p { margin: 0; color: var(--muted); }
+nav.toc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin: 20px 0; }
+nav.toc ol { margin: 6px 0 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+nav.toc a { color: var(--accent); text-decoration: none; }
+@media (max-width: 640px) { nav.toc ol { columns: 1; } }
+section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 20px 0; }
+section h2 { margin: 0 0 4px; font-size: 20px; }
+section .sub { color: var(--muted); margin: 0 0 12px; font-size: 14px; }
+h3 { font-size: 16px; margin: 20px 0 8px; }
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+ol.steps > li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; counter-increment: step; }
+ol.steps > li + li { border-top: 1px solid var(--surface-2); }
+ol.steps > li > .body { flex: 1; min-width: 0; }
+ol.steps > li > .body::before { content: counter(step) ". "; font-weight: 700; color: var(--muted); }
+label.ck { position: relative; flex: none; margin-top: 2px; cursor: pointer; }
+label.ck input { position: absolute; opacity: 0; width: 22px; height: 22px; margin: 0; cursor: pointer; }
+label.ck .box { display: block; width: 22px; height: 22px; border: 2px solid var(--border); border-radius: 6px; background: var(--surface); transition: background .15s, border-color .15s; }
+label.ck input:checked + .box { background: var(--ok); border-color: var(--ok); }
+label.ck input:checked + .box::after { content: ""; position: absolute; left: 8px; top: 3px; width: 6px; height: 12px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+label.ck input:focus-visible + .box { border-color: var(--accent); }
+ol.steps > li.checked > .body { opacity: .55; }
+.progress { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 8px; margin-top: 12px; }
+.bar { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.bar > div { height: 100%; width: 0; background: var(--ok); transition: width .3s; }
+.progress-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); margin-top: 6px; gap: 8px; }
+.progress-row button { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 2px 10px; font-size: 12px; cursor: pointer; }
+section h2 .count { float: right; font-size: 13px; font-weight: 600; color: var(--muted); }
+section.complete h2 .count { color: var(--ok); }
+section.complete { border-color: var(--ok); }
+nav.toc li.complete a { color: var(--ok); }
+nav.toc li.complete a::after { content: " ✓"; }
+code { background: var(--surface-2); padding: 1px 6px; border-radius: 5px; font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-word; }
+.cmd { background: var(--code-bg); color: var(--code-text); border-radius: 8px; padding: 12px 14px; margin: 8px 0; font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-all; }
+.cmd .c { color: #7c8aa5; }
+.note { background: var(--warn-bg); border-left: 4px solid var(--warn-border); border-radius: 6px; padding: 10px 14px; margin: 12px 0; font-size: 14px; }
+.tip { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin: 12px 0; font-size: 14px; }
+.done { background: var(--ok-soft); border-left: 4px solid var(--ok); border-radius: 6px; padding: 10px 14px; margin: 12px 0; font-size: 14px; }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 13px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--surface-2); color: var(--muted); margin-left: 6px; vertical-align: middle; }
+.badge.req { background: #fde2e2; color: #9b1c1c; }
+.badge.later { background: var(--accent-soft); color: var(--accent); }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; margin: 8px 0; }
+.flow span { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; }
+.flow i { color: var(--muted); font-style: normal; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>RevenueCat setup for Pourly</h1>
+  <p>Step by step: Google Cloud service account, Play Console permissions, RevenueCat products, entitlements, offering, API key, real-time notifications and the Firebase webhook. Package <code>com.pourly.water.app</code>, Firebase project <code>pourly-1c779</code>.</p>
+  <div class="progress" id="progress">
+    <div class="bar"><div id="bar"></div></div>
+    <div class="progress-row"><span id="barLabel">0 of 0 steps done</span><button type="button" id="resetBtn">Reset ticks</button></div>
+  </div>
+</header>
+
+<nav class="toc">
+  <strong>Order to follow</strong>
+  <ol>
+    <li><a href="#before">Before you start</a></li>
+    <li><a href="#gcp">Google Cloud: APIs + service account</a></li>
+    <li><a href="#play">Play Console: invite the service account</a></li>
+    <li><a href="#rcapp">RevenueCat: project, app, credentials</a></li>
+    <li><a href="#rtdn">Real-time developer notifications</a></li>
+    <li><a href="#products">Products (and their types)</a></li>
+    <li><a href="#entitlements">Entitlements</a></li>
+    <li><a href="#offering">Offering <code>default</code></a></li>
+    <li><a href="#apikey">API key → EAS → rebuild</a></li>
+    <li><a href="#restore">Restore / transfer behaviour</a></li>
+    <li><a href="#webhook">Webhook to Firebase</a></li>
+    <li><a href="#test">Test a purchase</a></li>
+    <li><a href="#trouble">Troubleshooting</a></li>
+  </ol>
+</nav>
+
+<section id="before">
+  <h2>1. Before you start</h2>
+  <p class="sub">RevenueCat reads products from Google Play, so Play has to be ready first.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="s1"><span class="box" aria-hidden="true"></span></label><div class="body">A build with the billing permission is uploaded to a Play testing track (internal or closed). Play only allows products after it has seen <code>com.android.vending.BILLING</code>. <span class="badge">done if you uploaded the AAB</span></div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s2"><span class="box" aria-hidden="true"></span></label><div class="body">All products exist in Play and are <strong>Active</strong>:
+      <div class="tbl"><table>
+        <tr><th>Play id</th><th>Kind in Play</th><th>Price</th></tr>
+        <tr><td><code>coins_500</code></td><td>One-time product, purchase option <code>buy</code></td><td>US$0.99</td></tr>
+        <tr><td><code>coins_1500</code></td><td>One-time product, purchase option <code>buy</code></td><td>US$2.99</td></tr>
+        <tr><td><code>coins_4000</code></td><td>One-time product, purchase option <code>buy</code></td><td>US$6.99</td></tr>
+        <tr><td><code>remove_ads</code></td><td>One-time product, purchase option <code>buy</code></td><td>US$9.99</td></tr>
+        <tr><td><code>starter_pack</code></td><td>One-time product, purchase option <code>buy</code></td><td>US$2.49</td></tr>
+        <tr><td><code>vip_weekly</code></td><td>Subscription, base plan <code>weekly</code> (auto-renewing, 1 week)</td><td>US$2.99</td></tr>
+        <tr><td><code>vip_monthly</code></td><td>Subscription, base plan <code>monthly</code> (auto-renewing, 1 month)</td><td>US$7.99</td></tr>
+      </table></div>
+    </div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s3"><span class="box" aria-hidden="true"></span></label><div class="body">You can sign in to <strong>Google Cloud Console</strong> (console.cloud.google.com) with the same Google account that owns the Firebase project and is an admin of the Play developer account.</div></li>
+  </ol>
+  <div class="tip">Consumable vs non-consumable is <strong>not</strong> set in Play. Play has no such option; it is set in RevenueCat in step 6.</div>
+</section>
+
+<section id="gcp">
+  <h2>2. Google Cloud: enable APIs and create the service account</h2>
+  <p class="sub">A service account is a robot Google account. RevenueCat uses its key to check purchases with Google Play.</p>
+
+  <h3>2a. Pick the project</h3>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="s4"><span class="box" aria-hidden="true"></span></label><div class="body">Open <code>console.cloud.google.com</code>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s5"><span class="box" aria-hidden="true"></span></label><div class="body">In the project picker at the top, select <strong>Pourly</strong> (<code>pourly-1c779</code>). Firebase projects are Google Cloud projects, so it is already there.</div></li>
+  </ol>
+
+  <h3>2b. Enable three APIs</h3>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="s6"><span class="box" aria-hidden="true"></span></label><div class="body">Menu → <strong>APIs &amp; Services → Library</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s7"><span class="box" aria-hidden="true"></span></label><div class="body">Search <strong>Google Play Android Developer API</strong> → open it → <strong>Enable</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s8"><span class="box" aria-hidden="true"></span></label><div class="body">Search <strong>Google Play Developer Reporting API</strong> → <strong>Enable</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s9"><span class="box" aria-hidden="true"></span></label><div class="body">Search <strong>Cloud Pub/Sub API</strong> → <strong>Enable</strong> (needed for real-time notifications in step 5).</div></li>
+  </ol>
+
+  <h3>2c. Create the service account</h3>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="s10"><span class="box" aria-hidden="true"></span></label><div class="body">Menu → <strong>IAM &amp; Admin → Service Accounts</strong> → <strong>+ Create service account</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s11"><span class="box" aria-hidden="true"></span></label><div class="body">Fill in:
+      <div class="tbl"><table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Service account name</td><td><code>RevenueCat Play</code></td></tr>
+        <tr><td>Service account ID</td><td><code>revenuecat-play</code> (filled in automatically)</td></tr>
+        <tr><td>Description</td><td><code>Lets RevenueCat read Pourly's Google Play purchases and subscriptions</code></td></tr>
+      </table></div>
+      Click <strong>Create and continue</strong>.
+    </div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s12"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Grant this service account access to project</strong>: add these two roles, then <strong>Continue</strong>:
+      <div class="tbl"><table>
+        <tr><th>Role</th><th>Why</th></tr>
+        <tr><td><strong>Pub/Sub Admin</strong></td><td>RevenueCat creates the Pub/Sub topic and adds Google Play as its publisher (needs permission to change the topic's access; <em>Pub/Sub Editor</em> is not enough)</td></tr>
+        <tr><td><strong>Monitoring Viewer</strong></td><td>RevenueCat checks that notifications are being delivered</td></tr>
+      </table></div>
+    </div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s13"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Grant users access</strong>: leave empty → <strong>Done</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s14"><span class="box" aria-hidden="true"></span></label><div class="body">Copy the service account <strong>email</strong> from the list. It looks like <code>revenuecat-play@pourly-1c779.iam.gserviceaccount.com</code>. You need it in step 3.</div></li>
+  </ol>
+
+  <h3>2d. Create the JSON key</h3>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="s15"><span class="box" aria-hidden="true"></span></label><div class="body">Click the new service account → <strong>Keys</strong> tab → <strong>Add key → Create new key</strong> → <strong>JSON</strong> → <strong>Create</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s16"><span class="box" aria-hidden="true"></span></label><div class="body">A <code>.json</code> file downloads. Move it somewhere safe <strong>outside</strong> the Pourly folder (for example <code>~/Documents/keys/</code>).</div></li>
+  </ol>
+  <div class="note"><strong>This file is a secret.</strong> Never commit it, email it or paste it in chats. If it leaks: Service account → Keys → delete the key and create a new one, then upload the new one in RevenueCat.</div>
+  <div class="tip">Keep this account for RevenueCat only. For <code>eas submit</code> (uploading builds) create a <strong>separate</strong> service account, for example <code>eas-submit</code>, with release permissions, so neither key has more access than it needs.</div>
+</section>
+
+<section id="play">
+  <h2>3. Play Console: invite the service account</h2>
+  <p class="sub">Google Play only answers RevenueCat if the service account is a Play Console user with the right permissions.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="s17"><span class="box" aria-hidden="true"></span></label><div class="body">Play Console (the developer account home, not inside the app) → <strong>Users and permissions</strong> → <strong>Invite new users</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s18"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Email address</strong>: paste the service account email from step 2c.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s19"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>App permissions</strong> tab → <strong>Add app</strong> → select <strong>Pourly</strong> → tick only these three:
+      <div class="tbl"><table>
+        <tr><th>Permission</th><th>Why</th></tr>
+        <tr><td><strong>View app information and download bulk reports (read-only)</strong></td><td>See the app and its products</td></tr>
+        <tr><td><strong>View financial data, orders, and cancellation survey responses</strong></td><td>Verify purchases and refunds</td></tr>
+        <tr><td><strong>Manage orders and subscriptions</strong></td><td>Acknowledge purchases, handle cancellations and refunds</td></tr>
+      </table></div>
+      Click <strong>Apply</strong>.
+    </div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s20"><span class="box" aria-hidden="true"></span></label><div class="body">Leave every <strong>Account permission</strong> unticked (no release, store listing or admin rights).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s21"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Invite user</strong> → confirm. Service accounts don't need to accept an email; they are active immediately.</div></li>
+  </ol>
+</section>
+
+<section id="rcapp">
+  <h2>4. RevenueCat: project, Android app and credentials</h2>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="s22"><span class="box" aria-hidden="true"></span></label><div class="body">Sign in at <code>app.revenuecat.com</code>. If it shows the <strong>"Let's get com.pourly.water.app ready!"</strong> wizard, click <strong>Go to dashboard</strong>. Don't use the wizard: it creates a "Pro" entitlement and Monthly/Yearly/Lifetime products that don't match Pourly.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s23"><span class="box" aria-hidden="true"></span></label><div class="body">Project (create one named <code>Pourly</code> if needed) → <strong>Apps &amp; providers</strong> → the Google Play app. If none exists: <strong>+ New</strong> → <strong>Google Play Store</strong> → App name <code>Pourly</code>, package <code>com.pourly.water.app</code>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s24"><span class="box" aria-hidden="true"></span></label><div class="body">In the app's settings find <strong>Service account credentials JSON</strong> → upload the <code>.json</code> key from step 2d → <strong>Save changes</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s25"><span class="box" aria-hidden="true"></span></label><div class="body">RevenueCat shows the credential status. "Valid credentials" can take <strong>up to 36 hours</strong> after the Play invite; this is a Google delay, not an error. You can continue with the next steps meanwhile.</div></li>
+  </ol>
+  <div class="note">Until the credentials are valid, importing products from Play (step 6) and verifying purchases won't work. Purchases made in that window are retried by RevenueCat later.</div>
+</section>
+
+<section id="rtdn">
+  <h2>5. Real-time developer notifications <span class="badge">recommended</span></h2>
+  <p class="sub">Google pushes renewals, cancellations and refunds to RevenueCat within seconds instead of RevenueCat polling.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="s26"><span class="box" aria-hidden="true"></span></label><div class="body">RevenueCat → the Google Play app settings → <strong>Google developer notifications</strong> → <strong>Connect to Google</strong> (needs valid credentials and the <strong>Pub/Sub Admin</strong> role from step 2c). Pick the Pourly Cloud project; RevenueCat creates the topic.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s27"><span class="box" aria-hidden="true"></span></label><div class="body">Copy the <strong>topic id</strong> it shows (like <code>projects/pourly-1c779/topics/Pourly-…</code>).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s28"><span class="box" aria-hidden="true"></span></label><div class="body">Play Console → Pourly → <strong>Monetize with Play → Monetization setup</strong> → <strong>Google Play Billing</strong> → <strong>Real-time developer notifications</strong>: tick <strong>Enable real-time notifications</strong>, paste the topic name, choose <strong>Subscriptions, voided purchases, and all one-time products</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s29"><span class="box" aria-hidden="true"></span></label><div class="body">Click <strong>Send test notification</strong> → then <strong>Save changes</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s30"><span class="box" aria-hidden="true"></span></label><div class="body">Back in RevenueCat the notifications section should show a recent "last received" time.</div></li>
+  </ol>
+</section>
+
+<section id="products">
+  <h2>6. Products <span class="badge req">ids must match exactly</span></h2>
+  <p class="sub">The app's product table is <code>shared/products.ts</code>. RevenueCat product identifiers must be the Play ids.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="s31"><span class="box" aria-hidden="true"></span></label><div class="body">RevenueCat → <strong>Product catalog → Products</strong> → <strong>Import</strong> (Google Play). Select all seven. If import isn't available yet (credentials pending), use <strong>+ New</strong> and type each id.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s32"><span class="box" aria-hidden="true"></span></label><div class="body">Subscriptions appear with their base plan: <code>vip_weekly:weekly</code>, <code>vip_monthly:monthly</code>. One-time products may appear as <code>coins_500:buy</code> or <code>coins_500</code>; both are fine, the app keeps only the part before <code>:</code>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s33"><span class="box" aria-hidden="true"></span></label><div class="body">Set the <strong>type</strong> of every one-time product (open the product → Type):
+      <div class="tbl"><table>
+        <tr><th>Product</th><th>Type in RevenueCat</th><th>Effect</th></tr>
+        <tr><td><code>coins_500</code>, <code>coins_1500</code>, <code>coins_4000</code></td><td><strong>Consumable</strong></td><td>Consumed after granting, can be bought again</td></tr>
+        <tr><td><code>remove_ads</code></td><td><strong>Non-consumable</strong></td><td>Owned forever, restorable</td></tr>
+        <tr><td><code>starter_pack</code></td><td><strong>Non-consumable</strong></td><td>Required: otherwise Restore can't bring back the Aurora theme and Play would sell it twice</td></tr>
+        <tr><td><code>vip_weekly:weekly</code>, <code>vip_monthly:monthly</code></td><td>Subscription (automatic)</td><td>Renews until cancelled</td></tr>
+      </table></div>
+    </div></li>
+  </ol>
+</section>
+
+<section id="entitlements">
+  <h2>7. Entitlements <span class="badge req">identifiers exact</span></h2>
+  <p class="sub">An entitlement is "what the user has access to". The app checks exactly two identifiers: <code>no_ads</code> and <code>vip</code>. The display name is only a label in RevenueCat.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="s34"><span class="box" aria-hidden="true"></span></label><div class="body">Open <strong>Product catalog</strong> (left menu) → <strong>Entitlements</strong> tab.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="e7-noads-create"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>+ New entitlement</strong> → fill the <em>Add entitlement</em> form:
+      <div class="tbl"><table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Identifier</td><td><code>no_ads</code> (lowercase, underscore, nothing else)</td></tr>
+        <tr><td>Display Name</td><td><code>No Ads</code></td></tr>
+      </table></div>
+      Click <strong>Add</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="e7-noads-attach"><span class="box" aria-hidden="true"></span></label><div class="body">Open <strong>no_ads</strong> → <strong>Attach</strong> (or "Associated products → Attach") → tick <code>remove_ads</code> under the Pourly Android app → <strong>Attach</strong>. Don't attach anything from <em>Test Store</em>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="e7-vip-create"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>+ New entitlement</strong> again:
+      <div class="tbl"><table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Identifier</td><td><code>vip</code></td></tr>
+        <tr><td>Display Name</td><td><code>VIP</code></td></tr>
+      </table></div>
+      Click <strong>Add</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="e7-vip-attach"><span class="box" aria-hidden="true"></span></label><div class="body">Open <strong>vip</strong> → <strong>Attach</strong> → tick <code>vip_weekly:weekly</code> <strong>and</strong> <code>vip_monthly:monthly</code> → <strong>Attach</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s36"><span class="box" aria-hidden="true"></span></label><div class="body">Coins (<code>coins_500</code>, <code>coins_1500</code>, <code>coins_4000</code>) and <code>starter_pack</code> get <strong>no</strong> entitlement. The app grants their coins, hints, undos and theme itself.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="e7-check"><span class="box" aria-hidden="true"></span></label><div class="body">Check the Entitlements list shows exactly:
+      <div class="tbl"><table>
+        <tr><th>Identifier</th><th>Display name</th><th>Products</th></tr>
+        <tr><td><code>no_ads</code></td><td>No Ads</td><td>1 (<code>remove_ads</code>)</td></tr>
+        <tr><td><code>vip</code></td><td>VIP</td><td>2 (<code>vip_weekly:weekly</code>, <code>vip_monthly:monthly</code>)</td></tr>
+      </table></div></div></li>
+  </ol>
+  <div class="note">Delete any auto-created entitlement such as <code>com.pourly.water.app Pro</code> or <code>premium</code> if the wizard made one (open it → ⋯ → Delete). The app ignores it, and leaving products attached to it only causes confusion.</div>
+</section>
+
+<section id="offering">
+  <h2>8. Offering <code>default</code> and its 7 packages</h2>
+  <p class="sub">The offering is what the app's shop loads: it reads the <strong>current</strong> offering (id <code>default</code>) and finds each item by its <strong>Android product</strong>. The package identifier and description are labels; the product you pick in the Android row is what matters.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="s37"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Product catalog → Offerings → + New offering</strong>:
+      <div class="tbl"><table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Identifier</td><td><code>default</code></td></tr>
+        <tr><td>Display Name</td><td><code>Shop</code></td></tr>
+      </table></div>
+      Click <strong>Add</strong>, then open the new <code>default</code> offering. (If a <code>default</code> offering already exists, just open it and remove any wizard packages like Monthly / Yearly / Lifetime with the 🗑 icon.)</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="o8-howto"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>How the package form works</strong> (read once, then add the 7 packages below):
+      <ul>
+        <li><strong>Identifier</strong>: click <em>Select an option</em> and scroll to the <strong>bottom</strong> of the list, past <code>$rc_lifetime</code>, <code>$rc_annual</code>, <code>$rc_monthly</code>, <code>$rc_weekly</code>… → choose <strong>Custom</strong> → a text box appears → type the id. If there is no "Custom" entry, type the id straight into the dropdown and pick the "use / create" option it offers.</li>
+        <li><strong>Description</strong> (required): a label for you, never shown to players.</li>
+        <li><strong>Products</strong>: the <strong>Pourly: Water Sort Puzzle</strong> (Android) row → pick the product from its dropdown. The <strong>Test Store</strong> row is RevenueCat's fake store: leave it empty, don't click <em>+ New Product</em>.</li>
+        <li><strong>Save</strong> after each package. Packages can be reordered with the ⋮⋮ handle; order doesn't matter to the app.</li>
+      </ul></div></li>
+    <li><label class="ck"><input type="checkbox" data-id="o8-coins500"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Handful of Coins</strong>: <strong>+ New package</strong> →
+      <div class="tbl"><table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Identifier</td><td>Custom → <code>coins_500</code></td></tr>
+        <tr><td>Description</td><td><code>Handful of Coins</code></td></tr>
+        <tr><td>Products → Pourly (Android)</td><td><code>coins_500</code></td></tr>
+        <tr><td>Products → Test Store</td><td>leave empty</td></tr>
+      </table></div>
+      Click <strong>Save</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="o8-coins1500"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Bag of Coins</strong>: <strong>+ New package</strong> →
+      <div class="tbl"><table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Identifier</td><td>Custom → <code>coins_1500</code></td></tr>
+        <tr><td>Description</td><td><code>Bag of Coins</code></td></tr>
+        <tr><td>Products → Pourly (Android)</td><td><code>coins_1500</code></td></tr>
+        <tr><td>Products → Test Store</td><td>leave empty</td></tr>
+      </table></div>
+      Click <strong>Save</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="o8-coins4000"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Chest of Coins</strong>: <strong>+ New package</strong> →
+      <div class="tbl"><table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Identifier</td><td>Custom → <code>coins_4000</code></td></tr>
+        <tr><td>Description</td><td><code>Chest of Coins</code></td></tr>
+        <tr><td>Products → Pourly (Android)</td><td><code>coins_4000</code></td></tr>
+        <tr><td>Products → Test Store</td><td>leave empty</td></tr>
+      </table></div>
+      Click <strong>Save</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="o8-removeads"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Remove Ads</strong>: <strong>+ New package</strong> →
+      <div class="tbl"><table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Identifier</td><td>Custom → <code>remove_ads</code></td></tr>
+        <tr><td>Description</td><td><code>Remove Ads</code></td></tr>
+        <tr><td>Products → Pourly (Android)</td><td><code>remove_ads</code></td></tr>
+        <tr><td>Products → Test Store</td><td>leave empty</td></tr>
+      </table></div>
+      Click <strong>Save</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="o8-starter"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Starter Pack</strong>: <strong>+ New package</strong> →
+      <div class="tbl"><table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Identifier</td><td>Custom → <code>starter_pack</code></td></tr>
+        <tr><td>Description</td><td><code>Starter Pack</code></td></tr>
+        <tr><td>Products → Pourly (Android)</td><td><code>starter_pack</code></td></tr>
+        <tr><td>Products → Test Store</td><td>leave empty</td></tr>
+      </table></div>
+      Click <strong>Save</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="o8-vipweekly"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>VIP Weekly</strong>: <strong>+ New package</strong> →
+      <div class="tbl"><table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Identifier</td><td><code>$rc_weekly</code> from the list (or Custom → <code>vip_weekly</code>)</td></tr>
+        <tr><td>Description</td><td><code>VIP Weekly</code></td></tr>
+        <tr><td>Products → Pourly (Android)</td><td><code>vip_weekly:weekly</code></td></tr>
+        <tr><td>Products → Test Store</td><td>leave empty</td></tr>
+      </table></div>
+      <br>Pick the subscription with its base plan (<code>:weekly</code>).
+      Click <strong>Save</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="o8-vipmonthly"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>VIP Monthly</strong>: <strong>+ New package</strong> →
+      <div class="tbl"><table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Identifier</td><td><code>$rc_monthly</code> from the list (or Custom → <code>vip_monthly</code>)</td></tr>
+        <tr><td>Description</td><td><code>VIP Monthly</code></td></tr>
+        <tr><td>Products → Pourly (Android)</td><td><code>vip_monthly:monthly</code></td></tr>
+        <tr><td>Products → Test Store</td><td>leave empty</td></tr>
+      </table></div>
+      <br>Pick the subscription with its base plan (<code>:monthly</code>).
+      Click <strong>Save</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s38"><span class="box" aria-hidden="true"></span></label><div class="body">Check the <code>default</code> offering now lists exactly <strong>7 packages</strong>, each with an Android product and nothing in Test Store:
+      <div class="tbl"><table>
+        <tr><th>Package</th><th>Description</th><th>Android product</th></tr>
+        <tr><td><code>coins_500</code></td><td>Handful of Coins</td><td><code>coins_500</code></td></tr>
+        <tr><td><code>coins_1500</code></td><td>Bag of Coins</td><td><code>coins_1500</code></td></tr>
+        <tr><td><code>coins_4000</code></td><td>Chest of Coins</td><td><code>coins_4000</code></td></tr>
+        <tr><td><code>remove_ads</code></td><td>Remove Ads</td><td><code>remove_ads</code></td></tr>
+        <tr><td><code>starter_pack</code></td><td>Starter Pack</td><td><code>starter_pack</code></td></tr>
+        <tr><td><code>$rc_weekly</code></td><td>VIP Weekly</td><td><code>vip_weekly:weekly</code></td></tr>
+        <tr><td><code>$rc_monthly</code></td><td>VIP Monthly</td><td><code>vip_monthly:monthly</code></td></tr>
+      </table></div></div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s39"><span class="box" aria-hidden="true"></span></label><div class="body">Go back to the <strong>Offerings</strong> list → on <code>default</code> click <strong>⋯ → Make current</strong>. It must show the <strong>Current</strong> badge (only one offering can be current; the app loads only that one).</div></li>
+  </ol>
+  <div class="tip">A package missing here means that item shows as unavailable in the shop, even if the product exists in Play. A wrong Android product in a package sells the wrong item, so double-check the last column.</div>
+</section>
+
+<section id="apikey">
+  <h2>9. Public API key → EAS → rebuild</h2>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="s40"><span class="box" aria-hidden="true"></span></label><div class="body">RevenueCat → <strong>Project settings → API keys</strong> → copy the <strong>Google Play public key</strong> (starts with <code>goog_</code>). It is public (it ships inside the app); it is not the secret key.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s41"><span class="box" aria-hidden="true"></span></label><div class="body">Put it in EAS for the production and preview environments (or expo.dev → project → Environment variables):
+      <div class="cmd">eas env:create --environment production --environment preview \
+  --name EXPO_PUBLIC_REVENUECAT_ANDROID_KEY --value "goog_xxxxxxxx" --visibility plaintext</div>
+      If it already exists, use <code>eas env:update</code> with the same flags.
+    </div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s42"><span class="box" aria-hidden="true"></span></label><div class="body">For local dev builds also add it to your <code>.env</code>: <code>EXPO_PUBLIC_REVENUECAT_ANDROID_KEY=goog_xxxxxxxx</code>. Without a key the app uses its mock store (fake prices, nothing charged).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s43"><span class="box" aria-hidden="true"></span></label><div class="body">Make a new build so the key is baked in: <code>yarn build</code>, then upload it to the testing track.</div></li>
+  </ol>
+</section>
+
+<section id="restore">
+  <h2>10. Restore / transfer behaviour</h2>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="s44"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Project settings → General → Restore behavior</strong>: <strong>Transfer to new App User ID</strong> (the default).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s45"><span class="box" aria-hidden="true"></span></label><div class="body">What it means for Pourly: a guest's purchases follow the player into the Google account they sign in to; restoring on another account moves them. Transfers never grant items twice (the webhook ignores <code>TRANSFER</code> events).</div></li>
+  </ol>
+</section>
+
+<section id="webhook">
+  <h2>11. Webhook to Firebase <span class="badge later">after Functions are deployed</span></h2>
+  <p class="sub">Signed-in players are granted purchases by the server (<code>USE_SERVER_FULFILLMENT</code> is on), so this webhook must work before real sales. Needs Firebase on the Blaze plan.</p>
+  <div class="flow"><span>Play purchase</span><i>→</i><span>RevenueCat</span><i>→</i><span>revenuecatWebhook (Cloud Function)</span><i>→</i><span>Firestore users/{uid}/grants</span><i>→</i><span>app adds coins</span></div>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="s46"><span class="box" aria-hidden="true"></span></label><div class="body">Make a random secret (in Terminal):
+      <div class="cmd">echo "Bearer $(openssl rand -hex 32)"</div>
+      Copy the whole output, including <code>Bearer </code>.
+    </div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s47"><span class="box" aria-hidden="true"></span></label><div class="body">Store it as the Functions secret, then deploy (from the Pourly folder):
+      <div class="cmd">firebase functions:secrets:set REVENUECAT_WEBHOOK_SECRET
+<span class="c"># paste the full "Bearer …" value when asked</span>
+firebase deploy --only functions,firestore</div>
+    </div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s48"><span class="box" aria-hidden="true"></span></label><div class="body">RevenueCat → <strong>Integrations → Webhooks → + Add new webhook</strong>:
+      <div class="tbl"><table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Name</td><td><code>Firebase fulfillment</code></td></tr>
+        <tr><td>Webhook URL</td><td><code>https://us-central1-pourly-1c779.cloudfunctions.net/revenuecatWebhook</code></td></tr>
+        <tr><td>Authorization header value</td><td>Exactly the same <code>Bearer …</code> string as the secret (character for character)</td></tr>
+        <tr><td>Environment</td><td>Production and Sandbox</td></tr>
+        <tr><td>App</td><td>The Google Play app</td></tr>
+        <tr><td>Events</td><td>All events</td></tr>
+      </table></div>
+    </div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s49"><span class="box" aria-hidden="true"></span></label><div class="body">Click <strong>Send test event</strong>. It must answer <strong>200</strong>. A <strong>401</strong> means the header and the secret differ; a <strong>404</strong> means the function isn't deployed or the URL is wrong.</div></li>
+  </ol>
+</section>
+
+<section id="test">
+  <h2>12. Test a purchase</h2>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="s50"><span class="box" aria-hidden="true"></span></label><div class="body">Play Console → <strong>Settings → License testing</strong>: add your testers' Gmail addresses and set response <strong>RESPOND_NORMALLY</strong>. License testers pay nothing; subscriptions renew every few minutes (weekly ≈ 5 min).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s51"><span class="box" aria-hidden="true"></span></label><div class="body">The tester joins the testing track via its opt-in link and installs Pourly <strong>from the Play Store</strong> (not a sideloaded APK; Play Billing only works for Play-installed builds signed by Play).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s52"><span class="box" aria-hidden="true"></span></label><div class="body">In the app: Shop → buy <code>coins_500</code>. The Play sheet must say <em>"Test card, always approves"</em>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="s53"><span class="box" aria-hidden="true"></span></label><div class="body">Check:
+      <ul>
+        <li>Coins arrive in the app.</li>
+        <li>RevenueCat → <strong>Customers</strong>: the purchase shows under the tester (sandbox).</li>
+        <li>Signed in? Firestore → <code>users/{uid}/grants/{orderId}</code> exists and RevenueCat → webhook shows a 200 delivery.</li>
+        <li>Buy <code>remove_ads</code> → interstitials stop; reinstall → <strong>Restore purchases</strong> brings it back.</li>
+        <li>Buy VIP weekly → VIP badge and perks appear; cancel in Play → VIP ends at period end.</li>
+      </ul>
+    </div></li>
+  </ol>
+  <div class="done">When these pass, RevenueCat is fully set up. Tick section 4 of <code>docs/STORE_CHECKLIST.md</code>.</div>
+</section>
+
+<section id="trouble">
+  <h2>13. Troubleshooting</h2>
+  <div class="tbl"><table>
+    <tr><th>Symptom</th><th>Cause and fix</th></tr>
+    <tr><td>RevenueCat says credentials invalid</td><td>Wait up to 36 h after the Play invite. Check the three Play permissions on the Pourly app and that both Play APIs are enabled in the same Cloud project as the key.</td></tr>
+    <tr><td>"Credentials do not have permission to add Google Play as a publisher to your Pub/Sub topic"</td><td>The service account has <em>Pub/Sub Editor</em>, which can't change a topic's access. Google Cloud → IAM → edit the service account → change the role to <strong>Pub/Sub Admin</strong>, wait a minute, then <strong>Connect to Google</strong> again. Alternative: Pub/Sub → Topics → the topic → Permissions → Add principal <code>google-play-developer-notifications@system.gserviceaccount.com</code> with role <strong>Pub/Sub Publisher</strong>.</td></tr>
+    <tr><td>Import shows no products</td><td>Products not <strong>Active</strong> in Play, or credentials not valid yet. Add them by id meanwhile.</td></tr>
+    <tr><td>Shop shows no prices / "store unavailable"</td><td>No <code>goog_</code> key in the build, offering <code>default</code> not <strong>current</strong>, a package missing, or the app was sideloaded instead of installed from Play.</td></tr>
+    <tr><td>Shop shows fake prices</td><td>The build has no RevenueCat key, so the mock store is used. Set the EAS variable and rebuild.</td></tr>
+    <tr><td>"Item not available for purchase"</td><td>Tester isn't on the testing track / license list, or the product isn't active, or Play hasn't propagated it yet (can take a few hours after creation).</td></tr>
+    <tr><td>Remove Ads or Starter Pack lost after reinstall</td><td>The product is typed <strong>Consumable</strong> in RevenueCat. Change to Non-consumable.</td></tr>
+    <tr><td>VIP doesn't unlock</td><td>Entitlement identifier isn't exactly <code>vip</code>, or the subscription isn't attached to it.</td></tr>
+    <tr><td>Signed-in user paid but no coins</td><td>Webhook failing: check RevenueCat → Webhooks delivery log (401 = header mismatch, 404/5xx = function not deployed or Firebase not on Blaze).</td></tr>
+  </table></div>
+</section>
+</div>
+<script>
+(function () {
+  var KEY = 'pourly-revenuecat-setup';
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('ol.steps input[type=checkbox]'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section'));
+  sections.forEach(function (sec) {
+    var h = sec.querySelector('h2');
+    if (h && sec.querySelector('ol.steps input')) { var c = document.createElement('span'); c.className = 'count'; h.appendChild(c); }
+  });
+  var refresh = function () {
+    var done = 0;
+    boxes.forEach(function (b) { b.closest('li').classList.toggle('checked', b.checked); if (b.checked) done++; });
+    document.getElementById('bar').style.width = (boxes.length ? (done / boxes.length) * 100 : 0) + '%';
+    document.getElementById('barLabel').textContent = done + ' of ' + boxes.length + ' steps done';
+    sections.forEach(function (sec) {
+      var bs = sec.querySelectorAll('ol.steps input[type=checkbox]');
+      if (!bs.length) return;
+      var d = 0; bs.forEach(function (b) { if (b.checked) d++; });
+      var c = sec.querySelector('h2 .count'); if (c) c.textContent = d + '/' + bs.length;
+      var complete = d === bs.length;
+      sec.classList.toggle('complete', complete);
+      var link = document.querySelector('nav.toc a[href="#' + sec.id + '"]');
+      if (link) link.parentElement.classList.toggle('complete', complete);
+    });
+  };
+  boxes.forEach(function (b) {
+    b.checked = !!store[b.dataset.id];
+    b.addEventListener('change', function () { store[b.dataset.id] = b.checked; save(); refresh(); });
+  });
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    if (!confirm('Untick every step?')) return;
+    store = {}; save(); boxes.forEach(function (b) { b.checked = false; }); refresh();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

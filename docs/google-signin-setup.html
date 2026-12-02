@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Sign-In Setup</title>
+<style>
+:root {
+  --bg: #f6f7fb; --surface: #ffffff; --surface-2: #eef1f7; --text: #18202f; --muted: #5b6577;
+  --border: #d9dee8; --accent: #2f6fe4; --accent-soft: #e3ecfd; --warn-bg: #fff6e0; --warn-border: #e9b949;
+  --ok: #1f9d55; --ok-soft: #e3f6eb; --code-bg: #0f172a; --code-text: #e2e8f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1320; --surface: #161d2e; --surface-2: #1e2740; --text: #e6eaf2; --muted: #9aa5ba;
+    --border: #2a3450; --accent: #6b9bff; --accent-soft: #1d2a4d; --warn-bg: #2b2412; --warn-border: #a7832c;
+    --ok: #4ade80; --ok-soft: #14301f; --code-bg: #0a0f1c; --code-text: #e2e8f0;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1320; --surface: #161d2e; --surface-2: #1e2740; --text: #e6eaf2; --muted: #9aa5ba;
+  --border: #2a3450; --accent: #6b9bff; --accent-soft: #1d2a4d; --warn-bg: #2b2412; --warn-border: #a7832c;
+  --ok: #4ade80; --ok-soft: #14301f; --code-bg: #0a0f1c; --code-text: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 80px; }
+header h1 { margin: 0 0 4px; font-size: 28px; }
+header p { margin: 0; color: var(--muted); }
+nav.toc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin: 20px 0; }
+nav.toc ol { margin: 6px 0 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+nav.toc a { color: var(--accent); text-decoration: none; }
+@media (max-width: 640px) { nav.toc ol { columns: 1; } }
+section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 20px 0; }
+section h2 { margin: 0 0 4px; font-size: 20px; }
+section .sub { color: var(--muted); margin: 0 0 12px; font-size: 14px; }
+h3 { font-size: 16px; margin: 20px 0 8px; }
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+ol.steps > li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; counter-increment: step; }
+ol.steps > li + li { border-top: 1px solid var(--surface-2); }
+ol.steps > li > .body { flex: 1; min-width: 0; }
+ol.steps > li > .body::before { content: counter(step) ". "; font-weight: 700; color: var(--muted); }
+label.ck { position: relative; flex: none; margin-top: 2px; cursor: pointer; }
+label.ck input { position: absolute; opacity: 0; width: 22px; height: 22px; margin: 0; cursor: pointer; }
+label.ck .box { display: block; width: 22px; height: 22px; border: 2px solid var(--border); border-radius: 6px; background: var(--surface); transition: background .15s, border-color .15s; }
+label.ck input:checked + .box { background: var(--ok); border-color: var(--ok); }
+label.ck input:checked + .box::after { content: ""; position: absolute; left: 8px; top: 3px; width: 6px; height: 12px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+label.ck input:focus-visible + .box { border-color: var(--accent); }
+ol.steps > li.checked > .body { opacity: .55; }
+.progress { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 8px; margin-top: 12px; }
+.bar { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.bar > div { height: 100%; width: 0; background: var(--ok); transition: width .3s; }
+.progress-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); margin-top: 6px; gap: 8px; }
+.progress-row button { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 2px 10px; font-size: 12px; cursor: pointer; }
+section h2 .count { float: right; font-size: 13px; font-weight: 600; color: var(--muted); }
+section.complete h2 .count { color: var(--ok); }
+section.complete { border-color: var(--ok); }
+nav.toc li.complete a { color: var(--ok); }
+nav.toc li.complete a::after { content: " ✓"; }
+code { background: var(--surface-2); padding: 1px 6px; border-radius: 5px; font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-word; }
+.cmd { background: var(--code-bg); color: var(--code-text); border-radius: 8px; padding: 12px 14px; margin: 8px 0; font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-all; }
+.cmd .c { color: #7c8aa5; }
+.note { background: var(--warn-bg); border-left: 4px solid var(--warn-border); border-radius: 6px; padding: 10px 14px; margin: 12px 0; font-size: 14px; }
+.tip { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin: 12px 0; font-size: 14px; }
+.done { background: var(--ok-soft); border-left: 4px solid var(--ok); border-radius: 6px; padding: 10px 14px; margin: 12px 0; font-size: 14px; }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 13px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--surface-2); color: var(--muted); margin-left: 6px; vertical-align: middle; }
+.badge.req { background: #fde2e2; color: #9b1c1c; }
+.badge.later { background: var(--accent-soft); color: var(--accent); }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; margin: 8px 0; }
+.flow span { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; }
+.flow i { color: var(--muted); font-style: normal; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Google sign-in setup for Pourly</h1>
+  <p>Verify every piece Google sign-in needs: Firebase Auth, SHA-1 fingerprints, the Web client ID, the OAuth consent screen, then test. Package <code>com.pourly.water.app</code>, Firebase project <code>pourly-1c779</code>.</p>
+  <div class="progress" id="progress">
+    <div class="bar"><div id="bar"></div></div>
+    <div class="progress-row"><span id="barLabel">0 of 0 steps done</span><button type="button" id="resetBtn">Reset ticks</button></div>
+  </div>
+</header>
+
+<nav class="toc">
+  <strong>Order to follow</strong>
+  <ol>
+    <li><a href="#how">How Pourly signs in</a></li>
+    <li><a href="#status">What I already checked (from this Mac)</a></li>
+    <li><a href="#auth">Firebase Authentication</a></li>
+    <li><a href="#sha">SHA-1 fingerprints (most common cause)</a></li>
+    <li><a href="#client">Web client ID</a></li>
+    <li><a href="#consent">OAuth consent screen</a></li>
+    <li><a href="#test">Test on the phone</a></li>
+    <li><a href="#trouble">Error → cause</a></li>
+  </ol>
+</nav>
+
+<section id="how">
+  <h2>1. How Pourly signs in</h2>
+  <p class="sub">Four things must line up. If any one is wrong, Google shows an error or the sign-in sheet closes with nothing happening.</p>
+<div class="tbl"><table><tr><th>Piece</th><th>What it is</th><th>Where it lives</th></tr><tr><td>Package name</td><td><code>com.pourly.water.app</code></td><td>Firebase Android app, Play Console, <code>ANDROID_PACKAGE</code></td></tr><tr><td>SHA-1 of the signing key</td><td>The certificate of the key that signed <em>the copy installed on the phone</em>. Play-installed copies are signed by Google's <strong>App signing key</strong>; <code>yarn preview</code> APKs by your <strong>upload key</strong>.</td><td>Firebase → Project settings → Your apps → Android app → SHA certificate fingerprints</td></tr><tr><td>Web client ID</td><td>The OAuth "Web client" of the <em>same</em> Firebase project. The app asks Google for an ID token for this client, then gives it to Firebase.</td><td><code>EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID</code> (EAS env, baked in at build time)</td></tr><tr><td>Google provider + consent screen</td><td>Firebase Auth must have Google enabled; the Google OAuth consent screen must allow the account signing in.</td><td>Firebase → Authentication → Sign-in method; Google Cloud → Google Auth Platform</td></tr></table></div><p class="sub" style="margin-top:12px">Flow in code: <code>src/services/googleSignIn.ts</code> → <code>GoogleSignin.configure({ webClientId })</code> → <code>GoogleSignin.signIn()</code> → ID token → <code>signInWithCredential(auth, GoogleAuthProvider.credential(idToken))</code> in <code>src/services/auth.ts</code>. No <code>google-services.json</code> is used.</p></section>
+
+<section id="status">
+  <h2>2. What I already checked (from this Mac)</h2>
+  <p class="sub">Checked with the Firebase CLI, EAS CLI and the built files on 29 Nov 2026.</p>
+<div class="tbl"><table><tr><th>Check</th><th>Result</th></tr><tr><td>Firebase Android app exists for <code>com.pourly.water.app</code></td><td>✅ Yes (app id <code>1:311462439704:android:ddc9…</code>)</td></tr><tr><td>SHA-1 fingerprints registered</td><td>4: <code>3b049c54…3aeb</code>, <code>eef8a042…cd29</code>, <code>605efa86…4924</code>, <code>a7ffc600…7b6a</code></td></tr><tr><td>Debug keystore SHA-1 <code>3b04…3aeb</code></td><td>✅ Registered (local dev builds)</td></tr><tr><td>Upload key SHA-1 <code>eef8…cd29</code> (signs <code>dist/pourly-preview.apk</code> and <code>dist/pourly.aab</code>)</td><td>✅ Registered → the <strong>preview APK</strong> should work</td></tr><tr><td>Play App Signing key (signs the copy testers install from Play)</td><td>❓ <strong>Can't be read from here.</strong> It must be one of <code>605efa86…4924</code> or <code>a7ffc600…7b6a</code>, otherwise Play-installed copies fail. Check it in step 3.</td></tr><tr><td><code>EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID</code> in EAS <em>production</em> and <em>preview</em></td><td>✅ Set, and it belongs to this project (starts with <code>311462439704-</code>). Exact match checked in step 4.</td></tr><tr><td>All <code>EXPO_PUBLIC_FIREBASE_*</code> in EAS production and preview</td><td>✅ Set</td></tr></table></div></section>
+
+<section id="auth">
+  <h2>3. Firebase Authentication</h2>
+  <p class="sub">Firebase console → project <code>pourly-1c779</code>.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="g1"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Build → Authentication → Sign-in method → Google</strong> shows <strong>Enabled</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="g2"><span class="box" aria-hidden="true"></span></label><div class="body">In the same Google provider panel: <strong>Public-facing name</strong> = <code>Pourly</code> and <strong>Project support email</strong> is set (without a support email Google returns error 12500).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="g3"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Authentication → Settings → Authorized domains</strong> contains <code>pourly-1c779.firebaseapp.com</code> and <code>pourly-1c779.web.app</code> (the second is needed by the delete-account web page).</div></li>
+  </ol>
+</section>
+
+<section id="sha">
+  <h2>4. SHA-1 fingerprints (most common cause)</h2>
+  <p class="sub">A missing fingerprint gives <code>DEVELOPER_ERROR</code> (code 10): the Google sheet closes immediately or the app says sign-in failed.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="g4"><span class="box" aria-hidden="true"></span></label><div class="body">Play Console → Pourly → <strong>Test and release → App integrity → App signing</strong>. Under <strong>App signing key certificate</strong>, copy the <strong>SHA-1</strong>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="g5"><span class="box" aria-hidden="true"></span></label><div class="body">Compare it with the list in Firebase → <strong>Project settings → General → Your apps → Android (com.pourly.water.app) → SHA certificate fingerprints</strong>. It must be there. If not: <strong>Add fingerprint</strong> → paste → Save.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="g6"><span class="box" aria-hidden="true"></span></label><div class="body">On the same Play page, <strong>Upload key certificate</strong> SHA-1 should be <code>EE:F8:A0:42:0B:F2:7E:0E:C9:71:21:9C:82:24:AA:3E:63:D0:CD:29</code> (already in Firebase). If Play shows a different upload key, the builds are not signed with the key EAS uses — tell me.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="g7"><span class="box" aria-hidden="true"></span></label><div class="body">Optional but recommended: also add the <strong>SHA-256</strong> of the App signing key (same Play page) to Firebase.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="g8"><span class="box" aria-hidden="true"></span></label><div class="body">Wait ~5 minutes after adding a fingerprint, then force-stop Pourly and try again. <strong>No rebuild is needed</strong> for fingerprint changes.</div></li>
+  </ol>
+</section>
+
+<section id="client">
+  <h2>5. Web client ID</h2>
+  <p class="sub">Must be the Web client of this same project, not the Android client.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="g9"><span class="box" aria-hidden="true"></span></label><div class="body">Firebase → Authentication → Sign-in method → Google → expand <strong>Web SDK configuration</strong> → copy the <strong>Web client ID</strong> (ends in <code>.apps.googleusercontent.com</code>).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="g10"><span class="box" aria-hidden="true"></span></label><div class="body">Compare with EAS: run <code>eas env:list --environment production</code> in the project and check <code>EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID</code> is <strong>exactly</strong> the same. Do the same for <code>--environment preview</code>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="g11"><span class="box" aria-hidden="true"></span></label><div class="body">Google Cloud console (project <code>pourly-1c779</code>) → <strong>APIs &amp; Services → Credentials → OAuth 2.0 Client IDs</strong>: you should see "Web client (auto created by Google Service)" and one <strong>Android</strong> client per SHA-1 with package <code>com.pourly.water.app</code>. If the Android clients are missing, re-save the fingerprints in Firebase.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="g12"><span class="box" aria-hidden="true"></span></label><div class="body">If you had to change the env value: <code>eas env:update</code> (or delete + create) for both environments, then <strong>rebuild</strong> (<code>yarn preview</code> / <code>yarn build</code>) — env values are baked into the app.</div></li>
+  </ol>
+</section>
+
+<section id="consent">
+  <h2>6. OAuth consent screen</h2>
+  <p class="sub">Google Cloud console → <strong>Google Auth Platform</strong> (older UI: APIs &amp; Services → OAuth consent screen).</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="g13"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Branding</strong>: App name <code>Pourly</code>, user support email set, app logo optional (a logo can trigger Google verification — leave it empty for now).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="g14"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Branding → Authorized domains</strong> include <code>pourly-1c779.firebaseapp.com</code> and <code>web.app</code> / <code>pourly-1c779.web.app</code>; privacy policy <code>https://pourly-1c779.web.app/privacy</code>, terms <code>https://pourly-1c779.web.app/terms</code>.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="g15"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Audience → Publishing status</strong>: if it says <strong>Testing</strong>, only accounts listed under <strong>Test users</strong> can sign in — everyone else gets an error. Either add each tester's Gmail as a test user, or click <strong>Publish app</strong> (moves to "In production"; Pourly only asks for the basic email/profile scopes, so no Google verification is needed).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="g16"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Data access / Scopes</strong>: only <code>email</code>, <code>profile</code>, <code>openid</code>. Nothing sensitive.</div></li>
+  </ol>
+</section>
+
+<section id="test">
+  <h2>7. Test on the phone</h2>
+  <p class="sub">Know which copy you are testing — it decides which SHA-1 matters.</p>
+  <ol class="steps">
+    <li><label class="ck"><input type="checkbox" data-id="g17"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Preview APK</strong> (<code>dist/pourly-preview.apk</code> via USB): signed by the upload key → already registered. If sign-in fails here, the problem is <em>not</em> the SHA-1 (look at steps 4–6).</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="g18"><span class="box" aria-hidden="true"></span></label><div class="body"><strong>Play closed-testing copy</strong>: signed by Google's App signing key → needs step 4.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="g19"><span class="box" aria-hidden="true"></span></label><div class="body">Settings → Account → <strong>Sign in with Google</strong> → pick the account. Expected: the toast/card shows you're signed in and the Account section shows your email.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="g20"><span class="box" aria-hidden="true"></span></label><div class="body">Close and reopen the app: you stay signed in. Sign out works and progress stays on the phone.</div></li>
+    <li><label class="ck"><input type="checkbox" data-id="g21"><span class="box" aria-hidden="true"></span></label><div class="body">If it still fails: plug the phone in over USB and tell me — I'll read the exact error code from the device log (no screenshots of codes needed).</div></li>
+  </ol>
+</section>
+
+<section id="trouble">
+  <h2>8. Error → cause</h2>
+  <p class="sub">What the error usually means.</p>
+<div class="tbl"><table><tr><th>What you see</th><th>Likely cause</th><th>Fix</th></tr><tr><td>Sheet closes instantly / "DEVELOPER_ERROR" / code <strong>10</strong></td><td>SHA-1 of the installed copy not registered, or wrong Web client ID</td><td>Step 4 (Play App signing SHA-1), step 5</td></tr><tr><td>Code <strong>12500</strong> "sign in failed"</td><td>Consent screen incomplete or no support email</td><td>Steps 3 and 6</td></tr><tr><td>Only some accounts fail (e.g. yours works, a tester's doesn't)</td><td>Consent screen in <strong>Testing</strong> and the account isn't a test user</td><td>Step 6: add test users or Publish app</td></tr><tr><td>Account picked, then "couldn't sign in" from Firebase (<code>auth/invalid-credential</code>)</td><td>ID token is for a different client / project</td><td>Step 5: exact Web client ID, then rebuild</td></tr><tr><td>Code <strong>7</strong> / network toast</td><td>No internet or Google Play services blocked</td><td>Retry on Wi-Fi</td></tr><tr><td>"Google Play services not available" toast</td><td>Old/missing Play services (emulators without Play)</td><td>Update Play services or use a real phone</td></tr><tr><td>Sign-in button missing / app says cloud is off</td><td>A Firebase env value or the Web client ID was empty at build time</td><td>Check <code>eas env:list</code>, rebuild</td></tr></table></div></section>
+
+</div>
+<script>
+(function () {
+  var KEY = 'pourly-google-signin-setup';
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('ol.steps input[type=checkbox]'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section'));
+  sections.forEach(function (sec) {
+    var h = sec.querySelector('h2');
+    if (h && sec.querySelector('ol.steps input')) { var c = document.createElement('span'); c.className = 'count'; h.appendChild(c); }
+  });
+  var refresh = function () {
+    var done = 0;
+    boxes.forEach(function (b) { b.closest('li').classList.toggle('checked', b.checked); if (b.checked) done++; });
+    document.getElementById('bar').style.width = (boxes.length ? (done / boxes.length) * 100 : 0) + '%';
+    document.getElementById('barLabel').textContent = done + ' of ' + boxes.length + ' steps done';
+    sections.forEach(function (sec) {
+      var bs = sec.querySelectorAll('ol.steps input[type=checkbox]');
+      if (!bs.length) return;
+      var d = 0; bs.forEach(function (b) { if (b.checked) d++; });
+      var c = sec.querySelector('h2 .count'); if (c) c.textContent = d + '/' + bs.length;
+      var complete = d === bs.length;
+      sec.classList.toggle('complete', complete);
+      var link = document.querySelector('nav.toc a[href="#' + sec.id + '"]');
+      if (link) link.parentElement.classList.toggle('complete', complete);
+    });
+  };
+  boxes.forEach(function (b) {
+    b.checked = !!store[b.dataset.id];
+    b.addEventListener('change', function () { store[b.dataset.id] = b.checked; save(); refresh(); });
+  });
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    if (!confirm('Untick every step?')) return;
+    store = {}; save(); boxes.forEach(function (b) { b.checked = false; }); refresh();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

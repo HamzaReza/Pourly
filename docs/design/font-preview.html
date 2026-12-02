@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pourly Title Fonts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Baloo+2:wght@700;800&family=Lilita+One&family=Nunito:wght@900&family=Quicksand:wght@700&family=Righteous&family=Comfortaa:wght@700&family=Grandstander:wght@800&family=Sniglet:wght@800&family=Chewy&family=Outfit:wght@800&family=Poppins:wght@800&family=Paytone+One&family=Concert+One&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Inter:wght@400;600;700&family=Nunito:wght@400;600;800&family=Rubik:wght@400;500;700&family=Manrope:wght@400;600;800&family=Onest:wght@400;600;700&family=Montserrat:wght@400;600;700&family=M+PLUS+Rounded+1c:wght@400;500;800&family=DM+Sans:wght@400;600;700&family=Outfit:wght@400;600;700&family=Figtree:wght@400;600;800&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0E1A2B; --bg2: #16294A; --card: #1B2C47; --hair: rgba(255,255,255,0.08);
+  --text: #F2F6FF; --muted: #9AAAC4; --accent: #2EC4FF; --gold: #FFC83D;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #0a1220; color: var(--text); font: 15px/1.5 Inter, system-ui, sans-serif; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 28px 16px 60px; }
+h1 { margin: 0 0 4px; font-size: 24px; }
+.lead { color: var(--muted); margin: 0 0 18px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 22px; }
+.controls label { color: var(--muted); font-size: 13px; }
+.seg { display: inline-flex; background: var(--card); border: 1px solid var(--hair); border-radius: 999px; padding: 3px; }
+.seg button { background: none; border: 0; color: var(--muted); padding: 6px 12px; border-radius: 999px; font: 600 13px Inter, sans-serif; cursor: pointer; }
+.seg button.on { background: var(--accent); color: #06202e; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.opt { background: transparent; border: 0; padding: 0; text-align: left; color: inherit; cursor: pointer; }
+.phone { position: relative; aspect-ratio: 9 / 16; border-radius: 26px; overflow: hidden;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%); border: 1px solid var(--hair);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 18px; }
+.opt.picked .phone { outline: 3px solid var(--gold); outline-offset: 2px; }
+.top { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; }
+.pill { font-size: 11px; color: var(--text); background: var(--card); border: 1px solid var(--hair); border-radius: 999px; padding: 4px 10px; }
+.title { font-size: 52px; line-height: 1; letter-spacing: 0.5px; }
+.title .ly { color: var(--accent); }
+.plain .title .ly { color: inherit; }
+.tubes { display: flex; gap: 10px; }
+.tube { width: 22px; height: 64px; border: 2px solid rgba(255,255,255,0.35); border-top: 0; border-radius: 0 0 12px 12px; position: relative; overflow: hidden; }
+.tube i { position: absolute; left: 0; right: 0; bottom: 0; }
+.cta { background: var(--accent); color: #06202e; font: 700 14px Inter, sans-serif; border-radius: 999px; padding: 10px 26px; }
+.menu { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 80%; }
+.menu span { background: var(--card); border: 1px solid var(--hair); border-radius: 10px; font-size: 10px; color: var(--muted); text-align: center; padding: 6px 0; }
+.meta { padding: 10px 4px 0; }
+.meta b { font-size: 15px; }
+.meta small { display: block; color: var(--muted); font-size: 12.5px; }
+.tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; background: rgba(46,196,255,.15); color: var(--accent); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
+.picked-bar { position: sticky; bottom: 0; margin-top: 26px; background: var(--card); border: 1px solid var(--hair); border-radius: 14px; padding: 12px 16px; color: var(--muted); }
+.picked-bar b { color: var(--text); }
+@media (max-width: 560px) { .title { font-size: 46px; } }
+
+h2 { margin: 44px 0 4px; font-size: 20px; }
+.ugrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.ui { background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%); border: 1px solid var(--hair); border-radius: 22px; padding: 16px; }
+.uopt.picked .ui { outline: 3px solid var(--gold); outline-offset: 2px; }
+.ui .hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.ui .hdr .h { font-size: 18px; font-weight: 700; }
+.ui .coins { font-size: 13px; font-weight: 700; background: var(--card); border: 1px solid var(--hair); border-radius: 999px; padding: 3px 10px; font-variant-numeric: tabular-nums; }
+.ui .sec { font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); margin: 10px 2px 6px; }
+.ui .card { background: var(--card); border: 1px solid var(--hair); border-radius: 14px; }
+.ui .row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.ui .row + .row { border-top: 1px solid var(--hair); }
+.ui .ic { width: 28px; height: 28px; border-radius: 8px; background: rgba(46,196,255,.14); flex: none; }
+.ui .rt { flex: 1; min-width: 0; }
+.ui .rt b { display: block; font-size: 15px; font-weight: 600; }
+.ui .rt small { display: block; font-size: 12.5px; color: var(--muted); }
+.ui .sw { width: 36px; height: 20px; border-radius: 999px; background: var(--accent); position: relative; flex: none; }
+.ui .sw::after { content: ""; position: absolute; right: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+.ui .btns { display: flex; gap: 8px; margin-top: 12px; }
+.ui .btn { flex: 1; text-align: center; font-size: 14px; font-weight: 700; border-radius: 999px; padding: 9px 0; }
+.ui .btn.p { background: var(--accent); color: #06202e; }
+.ui .btn.s { background: rgba(255,255,255,.08); color: var(--text); }
+.ui .intl { margin-top: 12px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+.ui .num { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.uopt { background: transparent; border: 0; padding: 0; text-align: left; color: inherit; cursor: pointer; }
+.note { background: var(--card); border: 1px solid var(--hair); border-radius: 12px; padding: 12px 14px; color: var(--muted); font-size: 13.5px; margin: 8px 0 18px; }
+.note b { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pourly fonts: options</h1>
+  <p class="lead">Each card is a mock of the Home screen with the title in a different font. All are free Google Fonts that can be bundled in the app. Click a card to mark your pick, then tell me its number.</p>
+  <div class="controls">
+    <label>Title style</label>
+    <div class="seg" id="style">
+      <button data-v="accent" class="on">“Pour” + accent “ly”</button>
+      <button data-v="plain">Single colour</button>
+    </div>
+  </div>
+  <div class="grid" id="grid">
+    <button class="opt" data-n="1" type="button">
+      <div class="phone">
+        <div class="top"><span class="pill">Gift</span><span class="pill">146 coins</span></div>
+        <div class="title" style="font-family:'Fredoka', sans-serif;font-weight:600">Pour<span class="ly">ly</span></div>
+        <div class="tubes"><div class="tube"><i style="height:40px;background:#FF5D7A"></i></div><div class="tube"></div><div class="tube"><i style="height:40px;background:#22C7A9"></i></div></div>
+        <div class="cta">Continue level 4 &#9654;</div>
+        <div class="menu"><span>Levels</span><span>Shop</span><span>Themes</span><span>Settings</span></div>
+      </div>
+      <div class="meta"><b>1. Fredoka</b><span class="tag">Suggested</span><small>Rounded, friendly, clean. Closest to casual puzzle hits.</small></div>
+    </button>
+    <button class="opt" data-n="2" type="button">
+      <div class="phone">
+        <div class="top"><span class="pill">Gift</span><span class="pill">146 coins</span></div>
+        <div class="title" style="font-family:'Baloo 2', sans-serif;font-weight:800">Pour<span class="ly">ly</span></div>
+        <div class="tubes"><div class="tube"><i style="height:40px;background:#FF5D7A"></i></div><div class="tube"></div><div class="tube"><i style="height:40px;background:#22C7A9"></i></div></div>
+        <div class="cta">Continue level 4 &#9654;</div>
+        <div class="menu"><span>Levels</span><span>Shop</span><span>Themes</span><span>Settings</span></div>
+      </div>
+      <div class="meta"><b>2. Baloo 2</b><span class="tag">Suggested</span><small>Soft and bubbly, very readable, good weight.</small></div>
+    </button>
+    <button class="opt" data-n="3" type="button">
+      <div class="phone">
+        <div class="top"><span class="pill">Gift</span><span class="pill">146 coins</span></div>
+        <div class="title" style="font-family:'Lilita One', sans-serif;font-weight:400">Pour<span class="ly">ly</span></div>
+        <div class="tubes"><div class="tube"><i style="height:40px;background:#FF5D7A"></i></div><div class="tube"></div><div class="tube"><i style="height:40px;background:#22C7A9"></i></div></div>
+        <div class="cta">Continue level 4 &#9654;</div>
+        <div class="menu"><span>Levels</span><span>Shop</span><span>Themes</span><span>Settings</span></div>
+      </div>
+      <div class="meta"><b>3. Lilita One</b><span class="tag">Suggested</span><small>Bold, punchy display face. Strong logo feel.</small></div>
+    </button>
+    <button class="opt" data-n="4" type="button">
+      <div class="phone">
+        <div class="top"><span class="pill">Gift</span><span class="pill">146 coins</span></div>
+        <div class="title" style="font-family:'Nunito', sans-serif;font-weight:900">Pour<span class="ly">ly</span></div>
+        <div class="tubes"><div class="tube"><i style="height:40px;background:#FF5D7A"></i></div><div class="tube"></div><div class="tube"><i style="height:40px;background:#22C7A9"></i></div></div>
+        <div class="cta">Continue level 4 &#9654;</div>
+        <div class="menu"><span>Levels</span><span>Shop</span><span>Themes</span><span>Settings</span></div>
+      </div>
+      <div class="meta"><b>4. Nunito Black</b><small>Rounded sans, calm and modern.</small></div>
+    </button>
+    <button class="opt" data-n="5" type="button">
+      <div class="phone">
+        <div class="top"><span class="pill">Gift</span><span class="pill">146 coins</span></div>
+        <div class="title" style="font-family:'Quicksand', sans-serif;font-weight:700">Pour<span class="ly">ly</span></div>
+        <div class="tubes"><div class="tube"><i style="height:40px;background:#FF5D7A"></i></div><div class="tube"></div><div class="tube"><i style="height:40px;background:#22C7A9"></i></div></div>
+        <div class="cta">Continue level 4 &#9654;</div>
+        <div class="menu"><span>Levels</span><span>Shop</span><span>Themes</span><span>Settings</span></div>
+      </div>
+      <div class="meta"><b>5. Quicksand</b><small>Light, airy, geometric rounded.</small></div>
+    </button>
+    <button class="opt" data-n="6" type="button">
+      <div class="phone">
+        <div class="top"><span class="pill">Gift</span><span class="pill">146 coins</span></div>
+        <div class="title" style="font-family:'Righteous', sans-serif;font-weight:400">Pour<span class="ly">ly</span></div>
+        <div class="tubes"><div class="tube"><i style="height:40px;background:#FF5D7A"></i></div><div class="tube"></div><div class="tube"><i style="height:40px;background:#22C7A9"></i></div></div>
+        <div class="cta">Continue level 4 &#9654;</div>
+        <div class="menu"><span>Levels</span><span>Shop</span><span>Themes</span><span>Settings</span></div>
+      </div>
+      <div class="meta"><b>6. Righteous</b><small>Retro-modern, distinctive letter shapes.</small></div>
+    </button>
+    <button class="opt" data-n="7" type="button">
+      <div class="phone">
+        <div class="top"><span class="pill">Gift</span><span class="pill">146 coins</span></div>
+        <div class="title" style="font-family:'Comfortaa', sans-serif;font-weight:700">Pour<span class="ly">ly</span></div>
+        <div class="tubes"><div class="tube"><i style="height:40px;background:#FF5D7A"></i></div><div class="tube"></div><div class="tube"><i style="height:40px;background:#22C7A9"></i></div></div>
+        <div class="cta">Continue level 4 &#9654;</div>
+        <div class="menu"><span>Levels</span><span>Shop</span><span>Themes</span><span>Settings</span></div>
+      </div>
+      <div class="meta"><b>7. Comfortaa</b><small>Geometric rounded, soft and liquid-like.</small></div>
+    </button>
+    <button class="opt" data-n="8" type="button">
+      <div class="phone">
+        <div class="top"><span class="pill">Gift</span><span class="pill">146 coins</span></div>
+        <div class="title" style="font-family:'Grandstander', sans-serif;font-weight:800">Pour<span class="ly">ly</span></div>
+        <div class="tubes"><div class="tube"><i style="height:40px;background:#FF5D7A"></i></div><div class="tube"></div><div class="tube"><i style="height:40px;background:#22C7A9"></i></div></div>
+        <div class="cta">Continue level 4 &#9654;</div>
+        <div class="menu"><span>Levels</span><span>Shop</span><span>Themes</span><span>Settings</span></div>
+      </div>
+      <div class="meta"><b>8. Grandstander</b><small>Playful, slightly hand-made.</small></div>
+    </button>
+    <button class="opt" data-n="9" type="button">
+      <div class="phone">
+        <div class="top"><span class="pill">Gift</span><span class="pill">146 coins</span></div>
+        <div class="title" style="font-family:'Sniglet', sans-serif;font-weight:800">Pour<span class="ly">ly</span></div>
+        <div class="tubes"><div class="tube"><i style="height:40px;background:#FF5D7A"></i></div><div class="tube"></div><div class="tube"><i style="height:40px;background:#22C7A9"></i></div></div>
+        <div class="cta">Continue level 4 &#9654;</div>
+        <div class="menu"><span>Levels</span><span>Shop</span><span>Themes</span><span>Settings</span></div>
+      </div>
+      <div class="meta"><b>9. Sniglet</b><small>Chunky and round, very game-like.</small></div>
+    </button>
+    <button class="opt" data-n="10" type="button">
+      <div class="phone">
+        <div class="top"><span class="pill">Gift</span><span class="pill">146 coins</span></div>
+        <div class="title" style="font-family:'Chewy', sans-serif;font-weight:400">Pour<span class="ly">ly</span></div>
+        <div class="tubes"><div class="tube"><i style="height:40px;background:#FF5D7A"></i></div><div class="tube"></div><div class="tube"><i style="height:40px;background:#22C7A9"></i></div></div>
+        <div class="cta">Continue level 4 &#9654;</div>
+        <div class="menu"><span>Levels</span><span>Shop</span><span>Themes</span><span>Settings</span></div>
+      </div>
+      <div class="meta"><b>10. Chewy</b><small>Cartoon/hand-drawn; most playful.</small></div>
+    </button>
+    <button class="opt" data-n="11" type="button">
+      <div class="phone">
+        <div class="top"><span class="pill">Gift</span><span class="pill">146 coins</span></div>
+        <div class="title" style="font-family:'Paytone One', sans-serif;font-weight:400">Pour<span class="ly">ly</span></div>
+        <div class="tubes"><div class="tube"><i style="height:40px;background:#FF5D7A"></i></div><div class="tube"></div><div class="tube"><i style="height:40px;background:#22C7A9"></i></div></div>
+        <div class="cta">Continue level 4 &#9654;</div>
+        <div class="menu"><span>Levels</span><span>Shop</span><span>Themes</span><span>Settings</span></div>
+      </div>
+      <div class="meta"><b>11. Paytone One</b><small>Heavy rounded sans, confident.</small></div>
+    </button>
+    <button class="opt" data-n="12" type="button">
+      <div class="phone">
+        <div class="top"><span class="pill">Gift</span><span class="pill">146 coins</span></div>
+        <div class="title" style="font-family:'Concert One', sans-serif;font-weight:400">Pour<span class="ly">ly</span></div>
+        <div class="tubes"><div class="tube"><i style="height:40px;background:#FF5D7A"></i></div><div class="tube"></div><div class="tube"><i style="height:40px;background:#22C7A9"></i></div></div>
+        <div class="cta">Continue level 4 &#9654;</div>
+        <div class="menu"><span>Levels</span><span>Shop</span><span>Themes</span><span>Settings</span></div>
+      </div>
+      <div class="meta"><b>12. Concert One</b><small>Rounded condensed, friendly.</small></div>
+    </button>
+    <button class="opt" data-n="13" type="button">
+      <div class="phone">
+        <div class="top"><span class="pill">Gift</span><span class="pill">146 coins</span></div>
+        <div class="title" style="font-family:'Outfit', sans-serif;font-weight:800">Pour<span class="ly">ly</span></div>
+        <div class="tubes"><div class="tube"><i style="height:40px;background:#FF5D7A"></i></div><div class="tube"></div><div class="tube"><i style="height:40px;background:#22C7A9"></i></div></div>
+        <div class="cta">Continue level 4 &#9654;</div>
+        <div class="menu"><span>Levels</span><span>Shop</span><span>Themes</span><span>Settings</span></div>
+      </div>
+      <div class="meta"><b>13. Outfit</b><small>Sleek geometric sans; most "app-like".</small></div>
+    </button>
+    <button class="opt" data-n="14" type="button">
+      <div class="phone">
+        <div class="top"><span class="pill">Gift</span><span class="pill">146 coins</span></div>
+        <div class="title" style="font-family:'Poppins', sans-serif;font-weight:800">Pour<span class="ly">ly</span></div>
+        <div class="tubes"><div class="tube"><i style="height:40px;background:#FF5D7A"></i></div><div class="tube"></div><div class="tube"><i style="height:40px;background:#22C7A9"></i></div></div>
+        <div class="cta">Continue level 4 &#9654;</div>
+        <div class="menu"><span>Levels</span><span>Shop</span><span>Themes</span><span>Settings</span></div>
+      </div>
+      <div class="meta"><b>14. Poppins ExtraBold</b><small>Clean geometric, very popular.</small></div>
+    </button>
+  </div>
+
+  <h2>App-wide UI font: options</h2>
+  <p class="lead">The font for everything else: buttons, settings, dialogs, numbers. Each card is the same mock UI. Click to mark your pick.</p>
+  <div class="note"><b>Languages:</b> these fonts cover Latin (English, Spanish, Portuguese, French, German, Italian, Turkish, Indonesian); most also cover Russian (Cyrillic). Arabic, Hindi, Japanese and Korean would automatically keep using the phone's own font for their script, which is normal. If the Russian line in a card looks different from the rest, that font lacks Cyrillic. <b>Good pairings:</b> Fredoka or Baloo 2 title + Nunito or Rubik body (rounded family), or Lilita One title + Inter body (crisp contrast).</div>
+  <div class="ugrid" id="ugrid">
+    <button class="uopt" data-n="1" type="button">
+      <div class="ui" style="font-family:'Roboto', sans-serif">
+        <div class="hdr"><span class="h">Settings</span><span class="coins">&#9679; 1,500</span></div>
+        <div class="sec">Sound and feel</div>
+        <div class="card">
+          <div class="row"><span class="ic"></span><span class="rt"><b>Sound</b><small>Effects follow media volume</small></span><span class="sw"></span></div>
+          <div class="row"><span class="ic"></span><span class="rt"><b>Daily reminders</b><small>Daily challenge and gift reminders</small></span><span class="sw"></span></div>
+        </div>
+        <div class="btns"><span class="btn p">Buy tube</span><span class="btn s">Cancel</span></div>
+        <div class="intl"><span class="num">3,072</span> moves &middot; Level 128<br>Русский: Ежедневное испытание<br>Türkçe: Günlük görev · Español: Monedas</div>
+      </div>
+      <div class="meta"><b>1. System (Roboto)</b><small>What the app uses now. Native, zero download. Cyrillic: Yes.</small></div>
+    </button>
+    <button class="uopt" data-n="2" type="button">
+      <div class="ui" style="font-family:'Inter', sans-serif">
+        <div class="hdr"><span class="h">Settings</span><span class="coins">&#9679; 1,500</span></div>
+        <div class="sec">Sound and feel</div>
+        <div class="card">
+          <div class="row"><span class="ic"></span><span class="rt"><b>Sound</b><small>Effects follow media volume</small></span><span class="sw"></span></div>
+          <div class="row"><span class="ic"></span><span class="rt"><b>Daily reminders</b><small>Daily challenge and gift reminders</small></span><span class="sw"></span></div>
+        </div>
+        <div class="btns"><span class="btn p">Buy tube</span><span class="btn s">Cancel</span></div>
+        <div class="intl"><span class="num">3,072</span> moves &middot; Level 128<br>Русский: Ежедневное испытание<br>Türkçe: Günlük görev · Español: Monedas</div>
+      </div>
+      <div class="meta"><b>2. Inter</b><span class="tag">Suggested</span><small>The modern UI standard. Very crisp numbers and small text. Cyrillic: Yes.</small></div>
+    </button>
+    <button class="uopt" data-n="3" type="button">
+      <div class="ui" style="font-family:'Nunito', sans-serif">
+        <div class="hdr"><span class="h">Settings</span><span class="coins">&#9679; 1,500</span></div>
+        <div class="sec">Sound and feel</div>
+        <div class="card">
+          <div class="row"><span class="ic"></span><span class="rt"><b>Sound</b><small>Effects follow media volume</small></span><span class="sw"></span></div>
+          <div class="row"><span class="ic"></span><span class="rt"><b>Daily reminders</b><small>Daily challenge and gift reminders</small></span><span class="sw"></span></div>
+        </div>
+        <div class="btns"><span class="btn p">Buy tube</span><span class="btn s">Cancel</span></div>
+        <div class="intl"><span class="num">3,072</span> moves &middot; Level 128<br>Русский: Ежедневное испытание<br>Türkçe: Günlük görev · Español: Monedas</div>
+      </div>
+      <div class="meta"><b>3. Nunito</b><span class="tag">Suggested</span><small>Rounded and friendly; pairs naturally with a rounded title. Cyrillic: Yes.</small></div>
+    </button>
+    <button class="uopt" data-n="4" type="button">
+      <div class="ui" style="font-family:'Rubik', sans-serif">
+        <div class="hdr"><span class="h">Settings</span><span class="coins">&#9679; 1,500</span></div>
+        <div class="sec">Sound and feel</div>
+        <div class="card">
+          <div class="row"><span class="ic"></span><span class="rt"><b>Sound</b><small>Effects follow media volume</small></span><span class="sw"></span></div>
+          <div class="row"><span class="ic"></span><span class="rt"><b>Daily reminders</b><small>Daily challenge and gift reminders</small></span><span class="sw"></span></div>
+        </div>
+        <div class="btns"><span class="btn p">Buy tube</span><span class="btn s">Cancel</span></div>
+        <div class="intl"><span class="num">3,072</span> moves &middot; Level 128<br>Русский: Ежедневное испытание<br>Türkçe: Günlük görev · Español: Monedas</div>
+      </div>
+      <div class="meta"><b>4. Rubik</b><span class="tag">Suggested</span><small>Slightly rounded corners, playful but clean. Common in games. Cyrillic: Yes.</small></div>
+    </button>
+    <button class="uopt" data-n="5" type="button">
+      <div class="ui" style="font-family:'Manrope', sans-serif">
+        <div class="hdr"><span class="h">Settings</span><span class="coins">&#9679; 1,500</span></div>
+        <div class="sec">Sound and feel</div>
+        <div class="card">
+          <div class="row"><span class="ic"></span><span class="rt"><b>Sound</b><small>Effects follow media volume</small></span><span class="sw"></span></div>
+          <div class="row"><span class="ic"></span><span class="rt"><b>Daily reminders</b><small>Daily challenge and gift reminders</small></span><span class="sw"></span></div>
+        </div>
+        <div class="btns"><span class="btn p">Buy tube</span><span class="btn s">Cancel</span></div>
+        <div class="intl"><span class="num">3,072</span> moves &middot; Level 128<br>Русский: Ежедневное испытание<br>Türkçe: Günlük görev · Español: Monedas</div>
+      </div>
+      <div class="meta"><b>5. Manrope</b><small>Sleek, modern geometric; premium feel. Cyrillic: Yes.</small></div>
+    </button>
+    <button class="uopt" data-n="6" type="button">
+      <div class="ui" style="font-family:'Onest', sans-serif">
+        <div class="hdr"><span class="h">Settings</span><span class="coins">&#9679; 1,500</span></div>
+        <div class="sec">Sound and feel</div>
+        <div class="card">
+          <div class="row"><span class="ic"></span><span class="rt"><b>Sound</b><small>Effects follow media volume</small></span><span class="sw"></span></div>
+          <div class="row"><span class="ic"></span><span class="rt"><b>Daily reminders</b><small>Daily challenge and gift reminders</small></span><span class="sw"></span></div>
+        </div>
+        <div class="btns"><span class="btn p">Buy tube</span><span class="btn s">Cancel</span></div>
+        <div class="intl"><span class="num">3,072</span> moves &middot; Level 128<br>Русский: Ежедневное испытание<br>Türkçe: Günlük görev · Español: Monedas</div>
+      </div>
+      <div class="meta"><b>6. Onest</b><small>Fresh, neutral, very readable. Cyrillic: Yes.</small></div>
+    </button>
+    <button class="uopt" data-n="7" type="button">
+      <div class="ui" style="font-family:'Montserrat', sans-serif">
+        <div class="hdr"><span class="h">Settings</span><span class="coins">&#9679; 1,500</span></div>
+        <div class="sec">Sound and feel</div>
+        <div class="card">
+          <div class="row"><span class="ic"></span><span class="rt"><b>Sound</b><small>Effects follow media volume</small></span><span class="sw"></span></div>
+          <div class="row"><span class="ic"></span><span class="rt"><b>Daily reminders</b><small>Daily challenge and gift reminders</small></span><span class="sw"></span></div>
+        </div>
+        <div class="btns"><span class="btn p">Buy tube</span><span class="btn s">Cancel</span></div>
+        <div class="intl"><span class="num">3,072</span> moves &middot; Level 128<br>Русский: Ежедневное испытание<br>Türkçe: Günlük görev · Español: Monedas</div>
+      </div>
+      <div class="meta"><b>7. Montserrat</b><small>Wide geometric; bold and confident. Cyrillic: Yes.</small></div>
+    </button>
+    <button class="uopt" data-n="8" type="button">
+      <div class="ui" style="font-family:'M PLUS Rounded 1c', sans-serif">
+        <div class="hdr"><span class="h">Settings</span><span class="coins">&#9679; 1,500</span></div>
+        <div class="sec">Sound and feel</div>
+        <div class="card">
+          <div class="row"><span class="ic"></span><span class="rt"><b>Sound</b><small>Effects follow media volume</small></span><span class="sw"></span></div>
+          <div class="row"><span class="ic"></span><span class="rt"><b>Daily reminders</b><small>Daily challenge and gift reminders</small></span><span class="sw"></span></div>
+        </div>
+        <div class="btns"><span class="btn p">Buy tube</span><span class="btn s">Cancel</span></div>
+        <div class="intl"><span class="num">3,072</span> moves &middot; Level 128<br>Русский: Ежедневное испытание<br>Türkçe: Günlük görev · Español: Monedas</div>
+      </div>
+      <div class="meta"><b>8. M PLUS Rounded 1c</b><small>Rounded; also covers Japanese. Cyrillic: Yes (+ Japanese).</small></div>
+    </button>
+    <button class="uopt" data-n="9" type="button">
+      <div class="ui" style="font-family:'DM Sans', sans-serif">
+        <div class="hdr"><span class="h">Settings</span><span class="coins">&#9679; 1,500</span></div>
+        <div class="sec">Sound and feel</div>
+        <div class="card">
+          <div class="row"><span class="ic"></span><span class="rt"><b>Sound</b><small>Effects follow media volume</small></span><span class="sw"></span></div>
+          <div class="row"><span class="ic"></span><span class="rt"><b>Daily reminders</b><small>Daily challenge and gift reminders</small></span><span class="sw"></span></div>
+        </div>
+        <div class="btns"><span class="btn p">Buy tube</span><span class="btn s">Cancel</span></div>
+        <div class="intl"><span class="num">3,072</span> moves &middot; Level 128<br>Русский: Ежедневное испытание<br>Türkçe: Günlük görev · Español: Monedas</div>
+      </div>
+      <div class="meta"><b>9. DM Sans</b><small>Clean geometric low-contrast. Cyrillic: Check sample.</small></div>
+    </button>
+    <button class="uopt" data-n="10" type="button">
+      <div class="ui" style="font-family:'Outfit', sans-serif">
+        <div class="hdr"><span class="h">Settings</span><span class="coins">&#9679; 1,500</span></div>
+        <div class="sec">Sound and feel</div>
+        <div class="card">
+          <div class="row"><span class="ic"></span><span class="rt"><b>Sound</b><small>Effects follow media volume</small></span><span class="sw"></span></div>
+          <div class="row"><span class="ic"></span><span class="rt"><b>Daily reminders</b><small>Daily challenge and gift reminders</small></span><span class="sw"></span></div>
+        </div>
+        <div class="btns"><span class="btn p">Buy tube</span><span class="btn s">Cancel</span></div>
+        <div class="intl"><span class="num">3,072</span> moves &middot; Level 128<br>Русский: Ежедневное испытание<br>Türkçe: Günlük görev · Español: Monedas</div>
+      </div>
+      <div class="meta"><b>10. Outfit</b><small>Geometric, airy, very "app". Cyrillic: Check sample.</small></div>
+    </button>
+    <button class="uopt" data-n="11" type="button">
+      <div class="ui" style="font-family:'Figtree', sans-serif">
+        <div class="hdr"><span class="h">Settings</span><span class="coins">&#9679; 1,500</span></div>
+        <div class="sec">Sound and feel</div>
+        <div class="card">
+          <div class="row"><span class="ic"></span><span class="rt"><b>Sound</b><small>Effects follow media volume</small></span><span class="sw"></span></div>
+          <div class="row"><span class="ic"></span><span class="rt"><b>Daily reminders</b><small>Daily challenge and gift reminders</small></span><span class="sw"></span></div>
+        </div>
+        <div class="btns"><span class="btn p">Buy tube</span><span class="btn s">Cancel</span></div>
+        <div class="intl"><span class="num">3,072</span> moves &middot; Level 128<br>Русский: Ежедневное испытание<br>Türkçe: Günlük görev · Español: Monedas</div>
+      </div>
+      <div class="meta"><b>11. Figtree</b><small>Friendly geometric, great at small sizes. Cyrillic: Check sample.</small></div>
+    </button>
+    <button class="uopt" data-n="12" type="button">
+      <div class="ui" style="font-family:'Lexend', sans-serif">
+        <div class="hdr"><span class="h">Settings</span><span class="coins">&#9679; 1,500</span></div>
+        <div class="sec">Sound and feel</div>
+        <div class="card">
+          <div class="row"><span class="ic"></span><span class="rt"><b>Sound</b><small>Effects follow media volume</small></span><span class="sw"></span></div>
+          <div class="row"><span class="ic"></span><span class="rt"><b>Daily reminders</b><small>Daily challenge and gift reminders</small></span><span class="sw"></span></div>
+        </div>
+        <div class="btns"><span class="btn p">Buy tube</span><span class="btn s">Cancel</span></div>
+        <div class="intl"><span class="num">3,072</span> moves &middot; Level 128<br>Русский: Ежедневное испытание<br>Türkçe: Günlük görev · Español: Monedas</div>
+      </div>
+      <div class="meta"><b>12. Lexend</b><small>Built for readability; wide and calm. Cyrillic: Check sample.</small></div>
+    </button>
+  </div>
+  <div class="picked-bar"><div id="picked">Title font: no pick yet.</div><div id="picked2">UI font: no pick yet.</div></div>
+</div>
+<script>
+(function () {
+  var grid = document.getElementById('grid');
+  var bar = document.getElementById('picked');
+  function mark(n) {
+    var cards = grid.querySelectorAll('.opt');
+    for (var i = 0; i < cards.length; i++) {
+      var on = Number(cards[i].getAttribute('data-n')) === n;
+      cards[i].classList.toggle('picked', on);
+      if (on) bar.innerHTML = 'Title font pick: <b>' + cards[i].querySelector('.meta b').textContent + '</b>';
+    }
+  }
+  try { var saved = Number(localStorage.getItem('pourly-font-pick')); if (saved) mark(saved); } catch (e) {}
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('.opt'); if (!b) return;
+    var n = Number(b.getAttribute('data-n'));
+    try { localStorage.setItem('pourly-font-pick', String(n)); } catch (err) {}
+    mark(n);
+  });
+  document.getElementById('style').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var kids = e.currentTarget.children;
+    for (var i = 0; i < kids.length; i++) kids[i].classList.toggle('on', kids[i] === b);
+    document.body.classList.toggle('plain', b.getAttribute('data-v') === 'plain');
+  });
+})();
+
+(function () {
+  var grid = document.getElementById('ugrid');
+  var bar = document.getElementById('picked2');
+  function mark(n) {
+    var cards = grid.querySelectorAll('.uopt');
+    for (var i = 0; i < cards.length; i++) {
+      var on = Number(cards[i].getAttribute('data-n')) === n;
+      cards[i].classList.toggle('picked', on);
+      if (on) bar.innerHTML = 'UI font pick: <b>' + cards[i].querySelector('.meta b').textContent + '</b>';
+    }
+  }
+  try { var saved = Number(localStorage.getItem('pourly-ui-font-pick')); if (saved) mark(saved); } catch (e) {}
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('.uopt'); if (!b) return;
+    var n = Number(b.getAttribute('data-n'));
+    try { localStorage.setItem('pourly-ui-font-pick', String(n)); } catch (err) {}
+    mark(n);
+  });
+})();
+</script>
+</body>
+</html>
