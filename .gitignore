@@ -49,3 +49,7 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 .firebase/
+
+# Promo video: phone captures and render scratch (scripts/promo/build-promo.sh)
+/scripts/promo/raw/
+/scripts/promo/work/
