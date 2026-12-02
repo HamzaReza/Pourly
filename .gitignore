@@ -50,6 +50,5 @@ yarn-error.*
 *.tsbuildinfo
 .firebase/
 
-# Promo video: phone captures and render scratch (scripts/promo/build-promo.sh)
-/scripts/promo/raw/
+# Promo video render scratch (scripts/promo/build-promo.sh regenerates it)
 /scripts/promo/work/

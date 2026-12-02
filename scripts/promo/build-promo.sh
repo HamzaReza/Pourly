@@ -7,7 +7,7 @@
 # Usage: scripts/promo/build-promo.sh   (run from anywhere)
 #   PROMO_RAW  folder with the phone captures pourly_clip1..6.mp4 (default scripts/promo/raw)
 #   PROMO_WORK scratch folder for layers and scene clips (default scripts/promo/work)
-# raw/ and work/ are gitignored: the captures are large and work/ is regenerated.
+# raw/ holds the committed phone captures; work/ is gitignored (regenerated on every run).
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
