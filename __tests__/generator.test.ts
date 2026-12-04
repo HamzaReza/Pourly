@@ -146,14 +146,16 @@ describe('levelCodec', () => {
 });
 
 describe('stars', () => {
-  it('uses ceil(par × 1.3) and ceil(par × 1.8) thresholds', () => {
-    expect(computeStars(13, 10)).toBe(3);
-    expect(computeStars(14, 10)).toBe(2);
-    expect(computeStars(18, 10)).toBe(2);
-    expect(computeStars(19, 10)).toBe(1);
+  it('uses ceil(par × 1.15) and ceil(par × 1.3) thresholds', () => {
+    expect(computeStars(12, 10)).toBe(3);
+    expect(computeStars(13, 10)).toBe(2);
+    expect(computeStars(14, 10)).toBe(1);
+    expect(computeStars(23, 20)).toBe(3);
+    expect(computeStars(24, 20)).toBe(2);
+    expect(computeStars(26, 20)).toBe(2);
+    expect(computeStars(27, 20)).toBe(1);
+    // Small par: both thresholds round up to the same move count, so 2★ has no band of its own.
     expect(computeStars(4, 3)).toBe(3);
-    expect(computeStars(5, 3)).toBe(2);
-    expect(computeStars(6, 3)).toBe(2);
-    expect(computeStars(7, 3)).toBe(1);
+    expect(computeStars(5, 3)).toBe(1);
   });
 });
