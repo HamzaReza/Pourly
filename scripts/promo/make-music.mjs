@@ -4,6 +4,7 @@
  *
  * Usage: node make-music.mjs <out.wav> <durationSeconds>
  */
+import { Buffer } from 'node:buffer';
 import { writeFileSync } from 'node:fs';
 
 const [, , OUT = 'music.wav', DUR_ARG = '36'] = process.argv;
